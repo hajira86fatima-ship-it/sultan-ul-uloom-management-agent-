@@ -45,7 +45,7 @@ footer { visibility: hidden !important; }
   border-radius: 20px;
   padding: 16px 22px;
   box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .hero-left { display: flex; align-items: center; gap: 16px; }
 .hero-logo {
@@ -57,6 +57,23 @@ footer { visibility: hidden !important; }
 .hero-pill {
   background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 12px;
   padding: 7px 14px; border-radius: 999px; border: 1px solid #93c5fd;
+}
+.sub-agent-card {
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 10px 8px 6px 8px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  margin-bottom: 6px;
+}
+.sub-agent-card img {
+  width: 68px; height: 68px; border-radius: 50%;
+  object-fit: cover; object-position: top center;
+  border: 2px solid #1d4ed8; background: #f8fafc;
+}
+.sub-agent-name {
+  font-size: 12px; font-weight: 800; color: #0f172a; margin-top: 6px;
 }
 .msg-row { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0; }
 .msg-row.user { justify-content: flex-end; }
@@ -302,12 +319,12 @@ def load_knowledge():
 
 
 AGENT_ASSETS = {
-    "Management Agent": ["management_agent.png.png", "assets/management_agent.png"],
-    "Admission Agent": ["admission_agent.png.png", "management_agent.png.png", "assets/admission_agent.png"],
-    "Library Agent": ["library_agent.png.png", "management_agent.png.png", "assets/library_agent.png"],
-    "Academic Agent": ["academic_agent.png.png", "management_agent.png.png", "assets/academic_agent.png"],
-    "Transport Agent": ["transport_agent.png.png", "management_agent.png.png", "assets/transport_agent.png"],
-    "Principal / Staff Agent": ["management_agent.png.png", "assets/management_agent.png"],
+    "Management Agent": ["management_agent.png.png", "management_agent.png", "assets/management_agent.png"],
+    "Admission Agent": ["admission_agent.png.png", "admission_agent.png", "management_agent.png.png", "assets/admission_agent.png"],
+    "Library Agent": ["library_agent.png.png", "library_agent.png", "management_agent.png.png", "assets/library_agent.png"],
+    "Academic Agent": ["academic_agent.png.png", "academic_agent.png", "management_agent.png.png", "assets/academic_agent.png"],
+    "Transport Agent": ["transport_agent.png.png", "transport_agent.png", "management_agent.png.png", "assets/transport_agent.png"],
+    "Principal / Staff Agent": ["principal_agent.png.png", "staff_agent.png.png", "management_agent.png.png", "assets/management_agent.png"],
 }
 
 
@@ -319,6 +336,16 @@ def img_to_uri(paths):
             ext = "jpeg" if path.lower().endswith((".jpg", ".jpeg")) else "png"
             return f"data:image/{ext};base64,{b64}"
     return None
+
+
+def fallback_logo_uri():
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'
+        '<rect width="96" height="96" rx="20" fill="#1d4ed8"/>'
+        '<text x="48" y="57" font-size="34" font-family="Arial,sans-serif" font-weight="800" fill="#ffffff" text-anchor="middle">SU</text>'
+        '</svg>'
+    )
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("utf-8")
 
 
 def format_staff_card(person: dict) -> str:
@@ -396,7 +423,7 @@ def route_query(query: str, db: dict):
         doc_str = "\n• " + "\n• ".join(docs)
         return "Admission Agent", f"Admission Documents Required:{doc_str}\n\n(Note: Original TC & verification office mein check honge.)"
 
-    # 3. Single Teacher / Principal Lookup (NO full table dump)
+    # 3. Single Teacher / Principal Lookup
     staff_triggers = [
         "principal", "head", "vp", "vice principal", "teacher", "staff", "mail", "email",
         "contact", "phone", "mobile", "qualification", "degree", "naheeda", "zehra",
@@ -419,9 +446,7 @@ def route_query(query: str, db: dict):
             return "Principal / Staff Agent", format_staff_card(name_matches[0])
 
         class_map = {
-            "nursery": "nursery",
-            "lkg": "lkg",
-            "ukg": "ukg",
+            "nursery": "nursery", "lkg": "lkg", "ukg": "ukg",
             "1": "class 1", "1st": "class 1", "class 1": "class 1",
             "2": "class 2", "2nd": "class 2", "class 2": "class 2",
             "3": "class 3", "3rd": "class 3", "class 3": "class 3",
@@ -455,7 +480,7 @@ def route_query(query: str, db: dict):
     if any(k in q for k in ["kit", "combo", "uniform", "stationery", "book cost", "books cost", "school books"]):
         return "Admission Agent", f"Combo Kit: Rs.{policy['combo_kit']} | Books & Stationery: Rs.{policy['books_stationery']}."
 
-    # 6. Fees (Single class table by default; full table only if "all"/"full"/"sab"/"poora"/"list" asked)
+    # 6. Fees (Single class table by default)
     if any(k in q for k in ["fee", "fees", "registration", "discount", "tuition", "payment", "pay", "admission", "due"]):
         matched_class = None
         for cls_name in fees_table.keys():
@@ -464,16 +489,11 @@ def route_query(query: str, db: dict):
                 break
         if not matched_class:
             num_map = {
-                "1": "Class 1", "1st": "Class 1",
-                "2": "Class 2", "2nd": "Class 2",
-                "3": "Class 3", "3rd": "Class 3",
-                "4": "Class 4", "4th": "Class 4",
-                "5": "Class 5", "5th": "Class 5",
-                "6": "Class 6", "6th": "Class 6",
-                "7": "Class 7", "7th": "Class 7",
-                "8": "Class 8", "8th": "Class 8",
-                "9": "Class 9", "9th": "Class 9",
-                "10": "Class 10", "10th": "Class 10",
+                "1": "Class 1", "1st": "Class 1", "2": "Class 2", "2nd": "Class 2",
+                "3": "Class 3", "3rd": "Class 3", "4": "Class 4", "4th": "Class 4",
+                "5": "Class 5", "5th": "Class 5", "6": "Class 6", "6th": "Class 6",
+                "7": "Class 7", "7th": "Class 7", "8": "Class 8", "8th": "Class 8",
+                "9": "Class 9", "9th": "Class 9", "10": "Class 10", "10th": "Class 10",
             }
             for token, cname in num_map.items():
                 if f" {token} " in f" {q} " and cname in fees_table:
@@ -539,25 +559,27 @@ if "messages" not in st.session_state:
         }
     ]
 
-logo_uri = img_to_uri(["school_logo.png", "school_logo.jpg", "school_logo.jpeg", "assets/school_logo.png"])
-logo_html = f'<img class="hero-logo" src="{logo_uri}" alt="Logo" />' if logo_uri else ""
+logo_uri = img_to_uri([
+    "school_logo.png", "school_logo.png.png", "school_logo.jpg", "school_logo.jpeg",
+    "assets/school_logo.png", "logo.png",
+]) or fallback_logo_uri()
 school_name = html.escape(db.get("school", "Bandlaguda, Hyderabad"))
 
 st.markdown(
-    f'<div class="hero-card"><div class="hero-left">{logo_html}<div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{school_name} • Multi-Agent Desk</div></div></div><div class="hero-pill">3D Avatar + Voice Ready</div></div>',
+    f'<div class="hero-card"><div class="hero-left"><img class="hero-logo" src="{logo_uri}" alt="School Logo" /><div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{school_name} • Multi-Agent Desk</div></div></div><div class="hero-pill">3D Avatar + Voice Ready</div></div>',
     unsafe_allow_html=True,
 )
 
 latest = st.session_state.messages[-1]
 active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agent"
 active_text = latest["text"]
-desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"]))
+desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"])) or fallback_logo_uri()
 safe_speech = json.dumps(active_text[:280])
 
 components.html(
     f"""
 <div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(15,23,42,0.18);">
-  <img id="desk-img" src="{desk_uri or ''}" alt="{html.escape(active_agent)}" style="width:92px;height:92px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;" />
+  <img id="desk-img" src="{desk_uri}" alt="{html.escape(active_agent)}" style="width:92px;height:92px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;" />
   <div style="flex:1;min-width:220px;">
     <div style="font-size:20px;font-weight:800;">{html.escape(active_agent)}</div>
     <div style="font-size:13px;color:#cbd5e1;margin-top:2px;">Active Department Desk</div>
@@ -584,19 +606,27 @@ function speakNow() {{
     height=142,
 )
 
-c1, c2, c3, c4 = st.columns(4)
-samples = [
-    ("Class 10 Fee", "Class 10 fee"),
-    ("Class 3 Documents", "Class 3 documents"),
-    ("Principal Details", "Principal"),
-    ("Library Books", "Library"),
+# Sub-Agents Image Strip (Red sample buttons removed)
+sub_agents = [
+    ("Admission", "Admission Agent", "Class 10 fee"),
+    ("Library", "Library Agent", "Library"),
+    ("Academic", "Academic Agent", "Class 10-A attendance"),
+    ("Transport", "Transport Agent", "Bus 1 route"),
+    ("Principal", "Principal / Staff Agent", "Principal"),
 ]
-for col, (label, q_text) in zip([c1, c2, c3, c4], samples):
-    if col.button(label, use_container_width=True):
-        st.session_state.messages.append({"agent": "You", "text": q_text})
-        agent, reply = route_query(q_text, db)
-        st.session_state.messages.append({"agent": agent, "text": reply})
-        st.rerun()
+cols = st.columns(len(sub_agents))
+for col, (short_label, agent_key, q_text) in zip(cols, sub_agents):
+    a_uri = img_to_uri(AGENT_ASSETS.get(agent_key, ["management_agent.png.png"])) or fallback_logo_uri()
+    with col:
+        st.markdown(
+            f'<div class="sub-agent-card"><img src="{a_uri}" alt="{html.escape(short_label)}" /><div class="sub-agent-name">{html.escape(short_label)}</div></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button(f"Ask {short_label}", key=f"sub_{short_label}", use_container_width=True):
+            st.session_state.messages.append({"agent": "You", "text": q_text})
+            agent, reply = route_query(q_text, db)
+            st.session_state.messages.append({"agent": agent, "text": reply})
+            st.rerun()
 
 for msg in st.session_state.messages:
     agent = msg["agent"]
@@ -607,8 +637,8 @@ for msg in st.session_state.messages:
             unsafe_allow_html=True,
         )
     else:
-        uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"]))
-        av_html = f'<img src="{uri}" alt="{html.escape(agent)}" />' if uri else ""
+        uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"])) or fallback_logo_uri()
+        av_html = f'<img src="{uri}" alt="{html.escape(agent)}" />'
         if "| Class |" in msg["text"]:
             st.markdown(
                 f'<div class="msg-row"><div class="avatar-ring">{av_html}</div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div></div></div>',
@@ -626,8 +656,7 @@ with st.form("chat_form", clear_on_submit=True):
     with in_col:
         user_query = st.text_input("Question", value="", placeholder="", label_visibility="collapsed")
     with av_col:
-        av_img = f'<img src="{desk_uri}" alt="Agent" />' if desk_uri else ""
-        st.markdown(f'<div class="input-avatar">{av_img}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="input-avatar"><img src="{desk_uri}" alt="Agent" /></div>', unsafe_allow_html=True)
     with btn_col:
         submitted = st.form_submit_button("Send", use_container_width=True)
 
