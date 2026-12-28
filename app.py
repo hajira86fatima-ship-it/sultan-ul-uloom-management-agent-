@@ -67,7 +67,7 @@ footer { visibility: hidden !important; }
 }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .cloud-msg {
-  max-width: 78%; background: #ffffff; color: #0f172a;
+  max-width: 82%; background: #ffffff; color: #0f172a;
   border: 1.5px solid #93c5fd; border-radius: 24px 24px 24px 6px;
   padding: 13px 18px; box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
   white-space: pre-wrap;
@@ -111,19 +111,29 @@ footer { visibility: hidden !important; }
 
 DEFAULT_DB = {
     "school": "Sultan-ul-Uloom High School, Bandlaguda, Hyderabad",
-    "admission": {
+    "fee_policy": {
+        "monthly_due_day": 10,
+        "due_note": "Every month by the 10th (next working day if holiday)",
+        "one_time_discount_pct": 10,
         "admission_fee": 0,
         "registration_fee": 500,
-        "one_time_discount_pct": 15,
-        "fees": {
-            "Nursery-UKG": 16800,
-            "Class 1-5": 22800,
-            "Class 6-8": 28800,
-            "Class 9": 34800,
-            "Class 10": 40800,
-        },
         "combo_kit": 2500,
         "books_stationery": 3200,
+    },
+    "fees_table": {
+        "Nursery": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
+        "LKG": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
+        "UKG": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
+        "Class 1": {"monthly": 1600, "yearly": 19200, "one_time_10pct_off": 17280},
+        "Class 2": {"monthly": 1600, "yearly": 19200, "one_time_10pct_off": 17280},
+        "Class 3": {"monthly": 1600, "yearly": 19200, "one_time_10pct_off": 17280},
+        "Class 4": {"monthly": 1600, "yearly": 19200, "one_time_10pct_off": 17280},
+        "Class 5": {"monthly": 1600, "yearly": 19200, "one_time_10pct_off": 17280},
+        "Class 6": {"monthly": 2000, "yearly": 24000, "one_time_10pct_off": 21600},
+        "Class 7": {"monthly": 2000, "yearly": 24000, "one_time_10pct_off": 21600},
+        "Class 8": {"monthly": 2000, "yearly": 24000, "one_time_10pct_off": 21600},
+        "Class 9": {"monthly": 2500, "yearly": 30000, "one_time_10pct_off": 27000},
+        "Class 10": {"monthly": 3000, "yearly": 36000, "one_time_10pct_off": 32400},
     },
     "admission_documents": [
         "Birth Certificate (copy)",
@@ -132,6 +142,39 @@ DEFAULT_DB = {
         "Student & Parents Aadhaar Copy",
         "Passport-size Photographs (Student + Parents)",
         "Address Proof",
+    ],
+    "principal": {
+        "name": "Mrs. Naheeda Afroz",
+        "designation": "Principal",
+        "qualification": "M.A., B.Ed.",
+        "email": "principal@sultanululoom.edu.in",
+        "contact": "+91 98480 10001",
+    },
+    "staff_directory": [
+        {"sno": 1, "name": "Mrs. Naheeda Afroz", "designation": "Principal", "class": "Administration", "qualification": "M.A., B.Ed.", "email": "principal@sultanululoom.edu.in", "contact": "+91 98480 10001"},
+        {"sno": 2, "name": "Mrs. Zehra Roohi", "designation": "Teacher", "class": "Nursery", "qualification": "D.El.Ed., Montessori", "email": "zehra.roohi@sultanululoom.edu.in", "contact": "+91 98480 10101"},
+        {"sno": 3, "name": "Mrs. Waheedunnisa", "designation": "Teacher", "class": "LKG", "qualification": "B.A., D.El.Ed.", "email": "waheedunnisa@sultanululoom.edu.in", "contact": "+91 98480 10102"},
+        {"sno": 4, "name": "Mrs. Najmunnisa Begum", "designation": "Teacher", "class": "UKG", "qualification": "B.A., B.Ed.", "email": "najmunnisa@sultanululoom.edu.in", "contact": "+91 98480 10103"},
+        {"sno": 5, "name": "Rayees Unissa", "designation": "Teacher", "class": "Class 1", "qualification": "B.Sc., B.Ed.", "email": "rayees.unissa@sultanululoom.edu.in", "contact": "+91 98480 10104"},
+        {"sno": 6, "name": "Mr. Md. Shafeeq Ahmed", "designation": "Teacher", "class": "Class 2", "qualification": "B.A., B.Ed.", "email": "shafeeq.ahmed@sultanululoom.edu.in", "contact": "+91 98480 10105"},
+        {"sno": 7, "name": "Mrs. M. Sunitha", "designation": "Teacher", "class": "Class 3", "qualification": "B.Sc., B.Ed.", "email": "m.sunitha@sultanululoom.edu.in", "contact": "+91 98480 10106"},
+        {"sno": 8, "name": "Mrs. Saba Nikhat", "designation": "Teacher", "class": "Class 4", "qualification": "M.A., B.Ed.", "email": "saba.nikhat@sultanululoom.edu.in", "contact": "+91 98480 10107"},
+        {"sno": 9, "name": "Ms. Asma Siddiqua", "designation": "Teacher", "class": "Class 5", "qualification": "B.Sc., B.Ed.", "email": "asma.siddiqua@sultanululoom.edu.in", "contact": "+91 98480 10108"},
+        {"sno": 10, "name": "Mrs. Nazera Begum", "designation": "Teacher", "class": "Class 6", "qualification": "B.A., B.Ed.", "email": "nazera.begum@sultanululoom.edu.in", "contact": "+91 98480 10109"},
+        {"sno": 11, "name": "Mrs. Anjum Sultana", "designation": "VP/Teacher", "class": "Vice Principal", "qualification": "M.Sc., B.Ed.", "email": "vp.anjum@sultanululoom.edu.in", "contact": "+91 98480 10002"},
+        {"sno": 12, "name": "Mr. Mohd Mustafa Ali", "designation": "Teacher", "class": "Class 7", "qualification": "B.Sc., B.Ed.", "email": "mustafa.ali@sultanululoom.edu.in", "contact": "+91 98480 10110"},
+        {"sno": 13, "name": "Ms. B. Balamani", "designation": "Teacher", "class": "Class 8", "qualification": "M.A., B.Ed.", "email": "b.balamani@sultanululoom.edu.in", "contact": "+91 98480 10111"},
+        {"sno": 14, "name": "Ms. Ruksana Jabeen", "designation": "Teacher", "class": "Class 9", "qualification": "M.Sc., B.Ed.", "email": "ruksana.jabeen@sultanululoom.edu.in", "contact": "+91 98480 10112"},
+        {"sno": 15, "name": "Yasmeen Sultana", "designation": "Teacher", "class": "Class 10", "qualification": "M.A., B.Ed.", "email": "yasmeen.sultana@sultanululoom.edu.in", "contact": "+91 98480 10113"},
+        {"sno": 16, "name": "Ms. Syeda Zaib Unnisa", "designation": "Teacher", "class": "Class 1 (Sec B)", "qualification": "B.A., D.El.Ed.", "email": "zaib.unnisa@sultanululoom.edu.in", "contact": "+91 98480 10114"},
+        {"sno": 17, "name": "Ms. Farhat Saira", "designation": "Teacher", "class": "Class 2 (Sec B)", "qualification": "B.Com., B.Ed.", "email": "farhat.saira@sultanululoom.edu.in", "contact": "+91 98480 10115"},
+        {"sno": 18, "name": "Mrs. Farheen Naaz", "designation": "Teacher", "class": "Class 3 (Sec B)", "qualification": "B.Sc., B.Ed.", "email": "farheen.naaz@sultanululoom.edu.in", "contact": "+91 98480 10116"},
+        {"sno": 19, "name": "Mrs. Syeda Amtul Siraj", "designation": "Teacher", "class": "Class 4 (Sec B)", "qualification": "M.A., B.Ed.", "email": "amtul.siraj@sultanululoom.edu.in", "contact": "+91 98480 10117"},
+        {"sno": 20, "name": "Mrs. Sana Sobia", "designation": "Teacher", "class": "Class 5 (Sec B)", "qualification": "B.Sc., B.Ed.", "email": "sana.sobia@sultanululoom.edu.in", "contact": "+91 98480 10118"},
+        {"sno": 21, "name": "Mr. Syed Sajid Ali", "designation": "PT Teacher", "class": "Physical Education", "qualification": "B.P.Ed.", "email": "syed.sajid@sultanululoom.edu.in", "contact": "+91 98480 10119"},
+        {"sno": 22, "name": "MOHAMMED SAJID", "designation": "Teacher", "class": "Class 6 (Sec B)", "qualification": "B.Sc., B.Ed.", "email": "mohd.sajid@sultanululoom.edu.in", "contact": "+91 98480 10120"},
+        {"sno": 23, "name": "Mrs. Sameena Begum", "designation": "Teacher", "class": "Class 7 (Sec B)", "qualification": "M.A., B.Ed.", "email": "sameena.begum@sultanululoom.edu.in", "contact": "+91 98480 10121"},
+        {"sno": 24, "name": "Mrs. Wajida Tasneem", "designation": "Teacher", "class": "Class 8 (Sec B)", "qualification": "M.Sc., B.Ed.", "email": "wajida.tasneem@sultanululoom.edu.in", "contact": "+91 98480 10122"},
     ],
     "subjects": {
         "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic Desk par available hain.",
@@ -278,18 +321,31 @@ def img_to_uri(paths):
     return None
 
 
+def format_staff_card(person: dict) -> str:
+    return (
+        f"Name: {person.get('name', '-')}\n"
+        f"Designation: {person.get('designation', '-')}\n"
+        f"Class / Desk: {person.get('class', '-')}\n"
+        f"Qualification: {person.get('qualification', '-')}\n"
+        f"Email: {person.get('email', '-')}\n"
+        f"Contact: {person.get('contact', '-')}"
+    )
+
+
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
     if not q:
         return (
             "Management Agent",
-            "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, Books/Kit, Subjects, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, Teacher/Principal details, Bus 1, Attendance, ya Leave pooch sakti hain.",
         )
 
-    adm = db.get("admission", DEFAULT_DB["admission"])
+    staff = db.get("staff_directory", DEFAULT_DB["staff_directory"])
+    policy = db.get("fee_policy", DEFAULT_DB["fee_policy"])
+    fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
     subjects = db.get("subjects", DEFAULT_DB["subjects"])
 
-    # 1. Library FIRST (Rack, Row, Col, Stock, Student Issue/Return)
+    # 1. Library FIRST
     library_items = db.get("library", DEFAULT_DB["library"])
     library_keywords = [
         "library", "rack", "row", "col", "column", "issue", "issued", "return",
@@ -334,16 +390,60 @@ def route_query(query: str, db: dict):
                 lines.append(f"{header}\nIssued to: Abhi koi issue nahi hai")
         return "Library Agent", "\n\n".join(lines)
 
-    # 2. Admission Documents (before Fees so "Class 3 documents" never shows fees)
+    # 2. Admission Documents (before Fees)
     if any(k in q for k in ["document", "documents", "doc", "docs", "tc", "transfer certificate", "birth certificate", "bonafide", "adhar", "aadhaar", "checklist"]):
         docs = db.get("admission_documents", DEFAULT_DB["admission_documents"])
         doc_str = "\n• " + "\n• ".join(docs)
-        return (
-            "Admission Agent",
-            f"Admission Documents Required:{doc_str}\n\n(Note: Original TC & verification office mein check honge.)",
-        )
+        return "Admission Agent", f"Admission Documents Required:{doc_str}\n\n(Note: Original TC & verification office mein check honge.)"
 
-    # 3. Subject-specific routing
+    # 3. Single Teacher / Principal Lookup (NO full table dump)
+    staff_triggers = [
+        "principal", "head", "vp", "vice principal", "teacher", "staff", "mail", "email",
+        "contact", "phone", "mobile", "qualification", "degree", "naheeda", "zehra",
+        "waheedunnisa", "najmunnisa", "rayees", "shafeeq", "sunitha", "saba", "asma",
+        "nazera", "anjum", "mustafa", "balamani", "ruksana", "yasmeen", "zaib",
+        "farhat", "farheen", "amtul", "sana", "sajid", "sameena", "wajida",
+    ]
+    if any(k in q for k in staff_triggers):
+        if "principal" in q or "naheeda" in q:
+            p = db.get("principal", DEFAULT_DB["principal"])
+            return "Principal / Staff Agent", format_staff_card(p)
+        if "vp" in q or "vice principal" in q or "anjum" in q:
+            vp = next((s for s in staff if "vp" in s.get("designation", "").lower() or "anjum" in s.get("name", "").lower()), None)
+            if vp:
+                return "Principal / Staff Agent", format_staff_card(vp)
+
+        # Match specific name first
+        q_tokens = [t for t in q.replace(".", " ").split() if len(t) >= 3 and t not in {"teacher", "staff", "email", "mail", "contact", "phone", "qualification", "class", "details"}]
+        name_matches = [s for s in staff if any(tok in s.get("name", "").lower() for tok in q_tokens)]
+        if name_matches:
+            return "Principal / Staff Agent", format_staff_card(name_matches[0])
+
+        # Match specific class (e.g., "nursery", "lkg", "ukg", "class 3", "3rd")
+        class_map = {
+            "nursery": "nursery",
+            "lkg": "lkg",
+            "ukg": "ukg",
+            "1": "class 1", "1st": "class 1", "class 1": "class 1",
+            "2": "class 2", "2nd": "class 2", "class 2": "class 2",
+            "3": "class 3", "3rd": "class 3", "class 3": "class 3",
+            "4": "class 4", "4th": "class 4", "class 4": "class 4",
+            "5": "class 5", "5th": "class 5", "class 5": "class 5",
+            "6": "class 6", "6th": "class 6", "class 6": "class 6",
+            "7": "class 7", "7th": "class 7", "class 7": "class 7",
+            "8": "class 8", "8th": "class 8", "class 8": "class 8",
+            "9": "class 9", "9th": "class 9", "class 9": "class 9",
+            "10": "class 10", "10th": "class 10", "class 10": "class 10",
+        }
+        for key, target_cls in class_map.items():
+            if f" {key} " in f" {q} ":
+                cls_match = next((s for s in staff if target_cls in s.get("class", "").lower() and "(sec b)" not in s.get("class", "").lower()), None)
+                if cls_match:
+                    return "Principal / Staff Agent", format_staff_card(cls_match)
+
+        return "Principal / Staff Agent", "Kripya kisi 1 teacher ya class ka naam likhein (jaise: Mrs. Zehra Roohi, Class 3 teacher, ya Principal)."
+
+    # 4. Subjects
     if any(k in q for k in ["social", "socail", "sst", "history", "civics", "geography", "economics"]):
         return "Academic Agent", subjects.get("Social", DEFAULT_DB["subjects"]["Social"])
     if any(k in q for k in ["math", "maths", "mathematics", "algebra", "geometry"]):
@@ -353,45 +453,46 @@ def route_query(query: str, db: dict):
     if any(k in q for k in ["english", "grammar"]):
         return "Academic Agent", subjects.get("English", DEFAULT_DB["subjects"]["English"])
 
-    # 4. Admission Books / Kit / Uniform
+    # 5. Kit / Books Cost
     if any(k in q for k in ["kit", "combo", "uniform", "stationery", "book cost", "books cost", "school books"]):
-        return "Admission Agent", f"Combo Kit: Rs.{adm['combo_kit']} | Books & Stationery: Rs.{adm['books_stationery']}."
+        return "Admission Agent", f"Combo Kit: Rs.{policy['combo_kit']} | Books & Stationery: Rs.{policy['books_stationery']}."
 
-    # 5. Fees / Registration / Discount
-    if any(k in q for k in ["fee", "fees", "registration", "discount", "tuition", "payment", "pay", "admission"]):
-        for cls_name, cls_fee in adm.get("fees", {}).items():
+    # 6. Fees (Class-specific or due date/discount)
+    if any(k in q for k in ["fee", "fees", "registration", "discount", "tuition", "payment", "pay", "admission", "due"]):
+        for cls_name, info in fees_table.items():
             if cls_name.lower() in q:
                 return (
                     "Admission Agent",
-                    f"{cls_name} Fee: Rs.{cls_fee} | Admission Fee: Rs.{adm['admission_fee']} | Registration: Rs.{adm['registration_fee']} | One-Time Discount: {adm['one_time_discount_pct']}%.",
+                    f"{cls_name} Fee — Monthly: Rs.{info['monthly']} | Yearly: Rs.{info['yearly']} | 10% One-Time Off: Rs.{info['one_time_10pct_off']}\n"
+                    f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Registration: Rs.{policy['registration_fee']}",
                 )
-        fees_str = ", ".join([f"{k}: Rs.{v}" for k, v in adm.get("fees", {}).items()])
+        rows = [f"{k}: Rs.{v['monthly']}/mo | Rs.{v['yearly']}/yr | 10% off: Rs.{v['one_time_10pct_off']}" for k, v in fees_table.items()]
         return (
             "Admission Agent",
-            f"Admission Fee: Rs.{adm['admission_fee']} | Registration: Rs.{adm['registration_fee']} | Discount: {adm['one_time_discount_pct']}% | Class Fees: {fees_str}.",
+            f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Discount: {policy['one_time_discount_pct}% one-time\n" + "\n".join(rows),
         )
 
-    # 6. Attendance
+    # 7. Attendance
     if any(k in q for k in ["attendance", "pre-final", "condonation", "bilal", "ayesha", "sara", "imran", "marks"]):
         att = db.get("academics", DEFAULT_DB["academics"])["class_10a_attendance"]
         summary = ", ".join([f"{name}: {info['pct']}% ({info['status']})" for name, info in att.items()])
         steps = " -> ".join(db.get("academics", DEFAULT_DB["academics"])["condonation_steps"])
         return "Academic Agent", f"Class 10-A Attendance: {summary}\n\nSteps: {steps}"
 
-    # 7. Transport / Bus
+    # 8. Transport / Bus
     if any(k in q for k in ["bus", "transport", "driver", "stop", "route", "riyasat", "hashamabad", "bandlaguda"]):
         b = db.get("transport", DEFAULT_DB["transport"])["Bus 1"]
         stops = "\n• ".join([f"{k}: {v}" for k, v in b["stops"].items()])
         return "Transport Agent", f"Bus 1 Driver: {b['driver']}, Incharge: {b['incharge']}.\n\nStops:\n• {stops}"
 
-    # 8. Leave / Gate Pass
-    if any(k in q for k in ["leave", "half-day", "gate pass", "principal", "incharge", "teacher"]):
+    # 9. Leave / Gate Pass
+    if any(k in q for k in ["leave", "half-day", "gate pass", "incharge"]):
         r = db.get("leave_rules", DEFAULT_DB["leave_rules"])
         return "Principal / Staff Agent", f"1-3 Days: {r['1_to_3_days']}\nHalf-Day: {r['half_day']}\n3+ Days: {r['3_plus_days']}"
 
     return (
         "Management Agent",
-        "Main Management Agent hoon. Aap Library, Admission Documents, Social/Maths/Science, Fees, Books/Kit, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
+        "Main Management Agent hoon. Aap Library, Documents, Fees, kisi 1 Teacher/Principal ka naam, Bus 1, Attendance, ya Leave pooch sakti hain.",
     )
 
 
@@ -401,7 +502,7 @@ if "messages" not in st.session_state:
     st.session_state.messages = [
         {
             "agent": "Management Agent",
-            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, Books/Kit, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, kisi 1 Teacher/Principal ka naam, Bus 1, Attendance, ya Leave pooch sakti hain.",
         }
     ]
 
@@ -454,8 +555,8 @@ c1, c2, c3, c4 = st.columns(4)
 samples = [
     ("Class 10 Fee", "Class 10 fee"),
     ("Class 3 Documents", "Class 3 documents"),
+    ("Principal Details", "Principal"),
     ("Library Books", "Library"),
-    ("Bus 1 Route", "Bus 1 Riyasat Nagar"),
 ]
 for col, (label, q_text) in zip([c1, c2, c3, c4], samples):
     if col.button(label, use_container_width=True):
