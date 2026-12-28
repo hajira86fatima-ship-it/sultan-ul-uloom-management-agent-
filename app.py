@@ -455,18 +455,55 @@ def route_query(query: str, db: dict):
     if any(k in q for k in ["kit", "combo", "uniform", "stationery", "book cost", "books cost", "school books"]):
         return "Admission Agent", f"Combo Kit: Rs.{policy['combo_kit']} | Books & Stationery: Rs.{policy['books_stationery']}."
 
-    # 6. Fees (Class-specific or due date/discount)
+    # 6. Fees (Single class table by default; full table only if "all"/"full"/"sab"/"poora"/"list" asked)
     if any(k in q for k in ["fee", "fees", "registration", "discount", "tuition", "payment", "pay", "admission", "due"]):
-        for cls_name, info in fees_table.items():
+        matched_class = None
+        for cls_name in fees_table.keys():
             if cls_name.lower() in q:
-                return (
-                    "Admission Agent",
-                    f"{cls_name} Fee — Monthly: Rs.{info['monthly']} | Yearly: Rs.{info['yearly']} | 10% One-Time Off: Rs.{info['one_time_10pct_off']}\n"
-                    f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Registration: Rs.{policy['registration_fee']}",
-                )
-        rows = [f"{k}: Rs.{v['monthly']}/mo | Rs.{v['yearly']}/yr | 10% off: Rs.{v['one_time_10pct_off']}" for k, v in fees_table.items()]
-        header = f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Discount: {policy['one_time_discount_pct']}% one-time"
-        return "Admission Agent", header + "\n" + "\n".join(rows)
+                matched_class = cls_name
+                break
+        if not matched_class:
+            num_map = {
+                "1": "Class 1", "1st": "Class 1",
+                "2": "Class 2", "2nd": "Class 2",
+                "3": "Class 3", "3rd": "Class 3",
+                "4": "Class 4", "4th": "Class 4",
+                "5": "Class 5", "5th": "Class 5",
+                "6": "Class 6", "6th": "Class 6",
+                "7": "Class 7", "7th": "Class 7",
+                "8": "Class 8", "8th": "Class 8",
+                "9": "Class 9", "9th": "Class 9",
+                "10": "Class 10", "10th": "Class 10",
+            }
+            for token, cname in num_map.items():
+                if f" {token} " in f" {q} " and cname in fees_table:
+                    matched_class = cname
+                    break
+
+        policy_note = (
+            f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | "
+            f"One-Time Discount: {policy['one_time_discount_pct']}% | "
+            f"Registration: Rs.{policy['registration_fee']}"
+        )
+
+        if matched_class and not any(w in q for w in ["all", "full", "sab", "poora", "list"]):
+            info = fees_table[matched_class]
+            table_md = (
+                "| Class | Monthly Fee | Yearly Fee | 10% One-Time Off |\n"
+                "| :--- | :---: | :---: | :---: |\n"
+                f"| {matched_class} | Rs.{info['monthly']} | Rs.{info['yearly']} | Rs.{info['one_time_10pct_off']} |"
+            )
+            return "Admission Agent", f"{policy_note}\n\n{table_md}"
+
+        rows_md = "\n".join(
+            [f"| {k} | Rs.{v['monthly']} | Rs.{v['yearly']} | Rs.{v['one_time_10pct_off']} |" for k, v in fees_table.items()]
+        )
+        table_md = (
+            "| Class | Monthly Fee | Yearly Fee | 10% One-Time Off |\n"
+            "| :--- | :---: | :---: | :---: |\n"
+            f"{rows_md}"
+        )
+        return "Admission Agent", f"{policy_note}\n\n{table_md}"
 
     # 7. Attendance
     if any(k in q for k in ["attendance", "pre-final", "condonation", "bilal", "ayesha", "sara", "imran", "marks"]):
@@ -572,10 +609,17 @@ for msg in st.session_state.messages:
     else:
         uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"]))
         av_html = f'<img src="{uri}" alt="{html.escape(agent)}" />' if uri else ""
-        st.markdown(
-            f'<div class="msg-row"><div class="avatar-ring">{av_html}</div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{safe_text}</div></div></div>',
-            unsafe_allow_html=True,
-        )
+        if "| Class |" in msg["text"]:
+            st.markdown(
+                f'<div class="msg-row"><div class="avatar-ring">{av_html}</div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div></div></div>',
+                unsafe_allow_html=True,
+            )
+            st.markdown(msg["text"])
+        else:
+            st.markdown(
+                f'<div class="msg-row"><div class="avatar-ring">{av_html}</div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{safe_text}</div></div></div>',
+                unsafe_allow_html=True,
+            )
 
 with st.form("chat_form", clear_on_submit=True):
     in_col, av_col, btn_col = st.columns([8, 1, 1.5])
