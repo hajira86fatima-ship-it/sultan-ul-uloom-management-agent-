@@ -413,13 +413,11 @@ def route_query(query: str, db: dict):
             if vp:
                 return "Principal / Staff Agent", format_staff_card(vp)
 
-        # Match specific name first
         q_tokens = [t for t in q.replace(".", " ").split() if len(t) >= 3 and t not in {"teacher", "staff", "email", "mail", "contact", "phone", "qualification", "class", "details"}]
         name_matches = [s for s in staff if any(tok in s.get("name", "").lower() for tok in q_tokens)]
         if name_matches:
             return "Principal / Staff Agent", format_staff_card(name_matches[0])
 
-        # Match specific class (e.g., "nursery", "lkg", "ukg", "class 3", "3rd")
         class_map = {
             "nursery": "nursery",
             "lkg": "lkg",
@@ -467,10 +465,8 @@ def route_query(query: str, db: dict):
                     f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Registration: Rs.{policy['registration_fee']}",
                 )
         rows = [f"{k}: Rs.{v['monthly']}/mo | Rs.{v['yearly']}/yr | 10% off: Rs.{v['one_time_10pct_off']}" for k, v in fees_table.items()]
-        return (
-            "Admission Agent",
-            f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Discount: {policy['one_time_discount_pct}% one-time\n" + "\n".join(rows),
-        )
+        header = f"Due Date: Har mahine ki {policy['monthly_due_day']}th tarikh | Discount: {policy['one_time_discount_pct']}% one-time"
+        return "Admission Agent", header + "\n" + "\n".join(rows)
 
     # 7. Attendance
     if any(k in q for k in ["attendance", "pre-final", "condonation", "bilal", "ayesha", "sara", "imran", "marks"]):
