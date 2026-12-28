@@ -20,162 +20,67 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Clean, bright modern theme (override Streamlit default dark theme conflicts)
 st.markdown(
     """
-    <style>
-      .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-        background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
-        color: #0f172a !important;
-      }
-      footer { visibility: hidden !important; }
-      .block-container {
-        max-width: 1120px !important;
-        padding-top: 1.2rem !important;
-        padding-bottom: 5rem !important;
-      }
-
-      .hero-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        background: #ffffff;
-        border: 1px solid #bfdbfe;
-        border-left: 6px solid #1d4ed8;
-        border-radius: 20px;
-        padding: 16px 22px;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-        margin-bottom: 16px;
-      }
-      .hero-left {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-      .hero-logo {
-        width: 72px;
-        height: 72px;
-        object-fit: contain;
-        border-radius: 16px;
-        background: #f1f5f9;
-        padding: 6px;
-        border: 1px solid #cbd5e1;
-      }
-      .hero-title {
-        font-size: 26px;
-        font-weight: 800;
-        color: #0f172a;
-        margin: 0;
-        line-height: 1.2;
-      }
-      .hero-sub {
-        font-size: 14px;
-        color: #475569;
-        margin-top: 4px;
-      }
-      .hero-pill {
-        background: #dbeafe;
-        color: #1e40af;
-        font-weight: 700;
-        font-size: 12px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid #93c5fd;
-      }
-
-      .desk-card {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        flex-wrap: wrap;
-        background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-        color: #ffffff;
-        border-radius: 20px;
-        padding: 16px 22px;
-        box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
-        margin-bottom: 18px;
-      }
-      .desk-avatar {
-        width: 96px;
-        height: 96px;
-        border-radius: 20px;
-        background: #ffffff;
-        padding: 5px;
-        object-fit: contain;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      }
-
-      .chat-box {
-        background: rgba(255, 255, 255, 0.75);
-        border: 1px solid #cbd5e1;
-        border-radius: 22px;
-        padding: 18px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      }
-      .msg-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin: 14px 0;
-      }
-      .msg-row.user {
-        justify-content: flex-end;
-      }
-      .avatar-ring {
-        width: 60px;
-        height: 60px;
-        flex: 0 0 60px;
-        border-radius: 50%;
-        background: #ffffff;
-        border: 2.5px solid #2563eb;
-        overflow: hidden;
-        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
-      }
-      .avatar-ring img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-      }
-      .cloud-msg {
-        max-width: 78%;
-        background: #ffffff;
-        color: #0f172a;
-        border: 1.5px solid #93c5fd;
-        border-radius: 24px 24px 24px 6px;
-        padding: 13px 18px;
-        box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
-      }
-      .cloud-agent {
-        font-size: 12px;
-        font-weight: 800;
-        color: #1d4ed8;
-        margin-bottom: 4px;
-      }
-      .cloud-body {
-        font-size: 15px;
-        line-height: 1.5;
-        color: #0f172a;
-      }
-      .user-msg {
-        max-width: 72%;
-        background: #1d4ed8;
-        color: #ffffff;
-        border-radius: 22px 22px 6px 22px;
-        padding: 12px 18px;
-        font-size: 15px;
-        box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
-      }
-
-      /* Chat input clean contrast */
-      [data-testid="stChatInput"] textarea {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-    </style>
-    """,
+<style>
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+  background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
+  color: #0f172a !important;
+}
+footer { visibility: hidden !important; }
+.block-container {
+  max-width: 1120px !important;
+  padding-top: 1.2rem !important;
+  padding-bottom: 5rem !important;
+}
+.hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-left: 6px solid #1d4ed8;
+  border-radius: 20px;
+  padding: 16px 22px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  margin-bottom: 16px;
+}
+.hero-left { display: flex; align-items: center; gap: 16px; }
+.hero-logo {
+  width: 72px; height: 72px; object-fit: contain;
+  border-radius: 16px; background: #f1f5f9; padding: 6px; border: 1px solid #cbd5e1;
+}
+.hero-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.2; }
+.hero-sub { font-size: 14px; color: #475569; margin-top: 4px; }
+.hero-pill {
+  background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 12px;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid #93c5fd;
+}
+.msg-row { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0; }
+.msg-row.user { justify-content: flex-end; }
+.avatar-ring {
+  width: 60px; height: 60px; flex: 0 0 60px; border-radius: 50%;
+  background: #ffffff; border: 2.5px solid #2563eb; overflow: hidden;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
+}
+.avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.cloud-msg {
+  max-width: 78%; background: #ffffff; color: #0f172a;
+  border: 1.5px solid #93c5fd; border-radius: 24px 24px 24px 6px;
+  padding: 13px 18px; box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
+}
+.cloud-agent { font-size: 12px; font-weight: 800; color: #1d4ed8; margin-bottom: 4px; }
+.cloud-body { font-size: 15px; line-height: 1.5; color: #0f172a; }
+.user-msg {
+  max-width: 72%; background: #1d4ed8; color: #ffffff;
+  border-radius: 22px 22px 6px 22px; padding: 12px 18px; font-size: 15px;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
+}
+[data-testid="stChatInput"] textarea { background: #ffffff !important; color: #0f172a !important; }
+</style>
+""",
     unsafe_allow_html=True,
 )
 
@@ -348,20 +253,10 @@ if "messages" not in st.session_state:
 
 logo_uri = img_to_uri(["school_logo.png", "school_logo.jpg", "school_logo.jpeg", "assets/school_logo.png"])
 logo_html = f'<img class="hero-logo" src="{logo_uri}" alt="Logo" />' if logo_uri else ""
+school_name = html.escape(db.get("school", "Bandlaguda, Hyderabad"))
 
 st.markdown(
-    f"""
-    <div class="hero-card">
-      <div class="hero-left">
-        {logo_html}
-        <div>
-          <div class="hero-title">Sultan-ul-Uloom High School</div>
-          <div class="hero-sub">{html.escape(db.get("school", "Bandlaguda, Hyderabad"))} • Multi-Agent Desk</div>
-        </div>
-      </div>
-      <div class="hero-pill">3D Avatar + Voice Ready</div>
-    </div>
-    """,
+    f'<div class="hero-card"><div class="hero-left">{logo_html}<div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{school_name} • Multi-Agent Desk</div></div></div><div class="hero-pill">3D Avatar + Voice Ready</div></div>',
     unsafe_allow_html=True,
 )
 
@@ -373,35 +268,34 @@ safe_speech = json.dumps(active_text[:280])
 
 components.html(
     f"""
-    <div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(15,23,42,0.18);">
-      <img id="desk-img" src="{desk_uri or ''}" alt="{html.escape(active_agent)}" style="width:92px;height:92px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;" />
-      <div style="flex:1;min-width:220px;">
-        <div style="font-size:20px;font-weight:800;">{html.escape(active_agent)}</div>
-        <div style="font-size:13px;color:#cbd5e1;margin-top:2px;">Active Department Desk</div>
-        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
-          <span id="st-badge" style="font-size:12px;padding:4px 12px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
-          <button onclick="speakNow()" style="font-size:12px;padding:6px 14px;border:none;border-radius:9px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
-        </div>
-      </div>
+<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(15,23,42,0.18);">
+  <img id="desk-img" src="{desk_uri or ''}" alt="{html.escape(active_agent)}" style="width:92px;height:92px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;" />
+  <div style="flex:1;min-width:220px;">
+    <div style="font-size:20px;font-weight:800;">{html.escape(active_agent)}</div>
+    <div style="font-size:13px;color:#cbd5e1;margin-top:2px;">Active Department Desk</div>
+    <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+      <span id="st-badge" style="font-size:12px;padding:4px 12px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
+      <button onclick="speakNow()" style="font-size:12px;padding:6px 14px;border:none;border-radius:9px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
     </div>
-    <script>
-      const img = document.getElementById("desk-img");
-      const badge = document.getElementById("st-badge");
-      const txt = {safe_speech};
-      function speakNow() {{
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.onstart = () => {{ badge.textContent = "Speaking..."; img.style.transform = "scale(1.06)"; }};
-        u.onend = u.onerror = () => {{ badge.textContent = "Idle"; img.style.transform = "scale(1)"; }};
-        window.speechSynthesis.speak(u);
-      }}
-    </script>
-    """,
+  </div>
+</div>
+<script>
+const img = document.getElementById("desk-img");
+const badge = document.getElementById("st-badge");
+const txt = {safe_speech};
+function speakNow() {{
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.onstart = () => {{ badge.textContent = "Speaking..."; img.style.transform = "scale(1.06)"; }};
+  u.onend = u.onerror = () => {{ badge.textContent = "Idle"; img.style.transform = "scale(1)"; }};
+  window.speechSynthesis.speak(u);
+}}
+</script>
+""",
     height=142,
 )
 
-# Quick sample chips
 c1, c2, c3, c4 = st.columns(4)
 samples = [
     ("Class 10 Fee", "Class 10 fee"),
@@ -416,8 +310,6 @@ for col, (label, q_text) in zip([c1, c2, c3, c4], samples):
         st.session_state.messages.append({"agent": agent, "text": reply})
         st.rerun()
 
-# Cloud chat container
-st.markdown('<div class="chat-box">', unsafe_allow_html=True)
 for msg in st.session_state.messages:
     agent = msg["agent"]
     safe_text = html.escape(msg["text"])
@@ -430,18 +322,9 @@ for msg in st.session_state.messages:
         uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"]))
         av_html = f'<img src="{uri}" alt="{html.escape(agent)}" />' if uri else ""
         st.markdown(
-            f"""
-            <div class="msg-row">
-              <div class="avatar-ring">{av_html}</div>
-              <div class="cloud-msg">
-                <div class="cloud-agent">{html.escape(agent)}</div>
-                <div class="cloud-body">{safe_text}</div>
-              </div>
-            </div>
-            """,
+            f'<div class="msg-row"><div class="avatar-ring">{av_html}</div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{safe_text}</div></div></div>',
             unsafe_allow_html=True,
         )
-st.markdown("</div>", unsafe_allow_html=True)
 
 user_query = st.chat_input("Sawaal likhein (e.g., Class 10 fee, Social, Bus 1 Riyasat Nagar, Bilal attendance)...")
 if user_query:
