@@ -14,9 +14,139 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Sultan-ul-Uloom Management Agent",
+    page_title="Sultan-ul-Uloom High School — Management Agent",
     page_icon="🏫",
     layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+st.markdown(
+    """
+    <style>
+      .stApp {
+        background: radial-gradient(circle at top left, #0f1f3d 0%, #060b14 100%) !important;
+        color: #f8fafc !important;
+        font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+      }
+      header, footer { visibility: hidden !important; }
+      .block-container { padding-top: 1.2rem !important; padding-bottom: 2rem !important; }
+
+      .school-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        backdrop-filter: blur(10px);
+        margin-bottom: 14px;
+      }
+      .school-header img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        border-radius: 14px;
+        background: #ffffff;
+        padding: 6px;
+        border: 1px solid rgba(56, 189, 248, 0.45);
+      }
+      .school-title {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        color: #f8fafc;
+      }
+      .school-sub {
+        color: #94a3b8;
+        font-size: 13px;
+        margin-top: 3px;
+      }
+
+      @keyframes cloudPop {
+        0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes miniFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      .chat-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 14px 0;
+        animation: cloudPop 0.28s ease-out;
+      }
+      .chat-row.user-row {
+        justify-content: flex-end;
+      }
+      .mini-3d-avatar {
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #38bdf8;
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: miniFloat 2.8s ease-in-out infinite;
+      }
+      .mini-3d-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .cloud-bubble {
+        position: relative;
+        max-width: 78%;
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #0f172a;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 24px 24px 24px 6px;
+        padding: 12px 16px;
+        box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+      }
+      .cloud-bubble::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 16px;
+        width: 16px;
+        height: 16px;
+        background: #f1f5f9;
+        border-left: 1.5px solid #cbd5e1;
+        border-bottom: 1.5px solid #cbd5e1;
+        transform: rotate(45deg);
+        border-bottom-left-radius: 4px;
+      }
+      .cloud-agent-name {
+        font-size: 12px;
+        font-weight: 800;
+        color: #0369a1;
+        margin-bottom: 4px;
+      }
+      .cloud-text {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .user-cloud {
+        max-width: 74%;
+        background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+        color: #ffffff;
+        border-radius: 22px 22px 6px 22px;
+        padding: 11px 16px;
+        font-size: 14px;
+        box-shadow: 0 8px 18px rgba(29, 78, 216, 0.35);
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 DEFAULT_DB = {
@@ -105,24 +235,67 @@ def get_avatar_data_uri(agent_name: str):
     return None
 
 
+def get_logo_data_uri():
+    for path in ["school_logo.png", "school_logo.jpg", "school_logo.jpeg", "assets/school_logo.png"]:
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                b64 = base64.b64encode(f.read()).decode("utf-8")
+            ext = "jpeg" if path.lower().endswith((".jpg", ".jpeg")) else "png"
+            return f"data:image/{ext};base64,{b64}"
+    return None
+
+
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
     if not q:
         return (
             "Management Agent",
-            "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
         )
 
-    if any(k in q for k in ["fee", "admission", "registration", "discount", "combo", "uniform", "kit", "book cost"]):
-        adm = db["admission"]
-        text = (
-            f"Admission Fee Rs.{adm['admission_fee']}, Registration Rs.{adm['registration_fee']}, "
-            f"One-Time Discount {adm['one_time_discount_pct']}%. "
-            f"Class 10 fee Rs.{adm['fees']['Class 10']}, Combo Kit Rs.{adm['combo_kit']}, Books Rs.{adm['books_stationery']}."
-        )
-        return "Admission Agent", text
+    adm = db["admission"]
+    subjects = db.get(
+        "subjects",
+        {
+            "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic/Library desk par available hain.",
+            "Social": "Social Studies (History, Civics, Geography, Economics) — Class 10 notes aur map work Academic Desk par available hain.",
+            "Science": "Science (Physics, Chemistry, Biology) — Lab practicals aur NCERT notes available hain.",
+            "English": "English — Grammar, comprehension, aur literature notes available hain.",
+        },
+    )
 
-    if any(k in q for k in ["library", "book", "rack", "ncert", "comic", "coding"]):
+    if any(k in q for k in ["social", "socail", "sst", "history", "civics", "geography", "economics"]):
+        return "Academic Agent", subjects.get("Social", "Social Studies details Academic Desk par available hain.")
+
+    if any(k in q for k in ["math", "maths", "mathematics", "algebra", "geometry"]):
+        return "Academic Agent", subjects.get("Maths", "Mathematics details Academic Desk par available hain.")
+
+    if any(k in q for k in ["science", "physics", "chemistry", "biology"]):
+        return "Academic Agent", subjects.get("Science", "Science details Academic Desk par available hain.")
+
+    if any(k in q for k in ["english", "grammar"]):
+        return "Academic Agent", subjects.get("English", "English details Academic Desk par available hain.")
+
+    if any(k in q for k in ["book", "books", "kit", "combo", "uniform", "stationery"]):
+        return (
+            "Admission Agent",
+            f"Combo Kit: Rs.{adm['combo_kit']} | Books & Stationery: Rs.{adm['books_stationery']}.",
+        )
+
+    if any(k in q for k in ["fee", "fees", "admission", "registration", "discount", "tuition"]):
+        for cls_name, cls_fee in adm.get("fees", {}).items():
+            if cls_name.lower() in q:
+                return (
+                    "Admission Agent",
+                    f"{cls_name} Fee: Rs.{cls_fee} | Admission Fee: Rs.{adm['admission_fee']} | Registration: Rs.{adm['registration_fee']} | One-Time Discount: {adm['one_time_discount_pct']}%.",
+                )
+        fees_str = ", ".join([f"{k}: Rs.{v}" for k, v in adm.get("fees", {}).items()])
+        return (
+            "Admission Agent",
+            f"Admission Fee: Rs.{adm['admission_fee']} | Registration: Rs.{adm['registration_fee']} | Discount: {adm['one_time_discount_pct']}% | Class Fees: {fees_str}.",
+        )
+
+    if any(k in q for k in ["library", "rack", "comic", "coding", "issue", "return"]):
         items = " | ".join(
             [f"{b['title']} (Rack {b['rack']}, {b['available']}/{b['total']} avail)" for b in db["library"]]
         )
@@ -145,7 +318,7 @@ def route_query(query: str, db: dict):
 
     return (
         "Management Agent",
-        "Main Management Agent hoon. Aap Admission/Fees, Library, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
+        "Main Management Agent hoon. Aap Social/Maths/Science, Fees, Books/Kit, Library, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
     )
 
 
@@ -155,21 +328,33 @@ if "messages" not in st.session_state:
     st.session_state.messages = [
         {
             "agent": "Management Agent",
-            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
         }
     ]
+
+logo_uri = get_logo_data_uri()
+logo_html = f'<img src="{logo_uri}" alt="School Logo" />' if logo_uri else ""
+
+st.markdown(
+    f"""
+    <div class="school-header">
+      {logo_html}
+      <div>
+        <div class="school-title">Sultan-ul-Uloom High School — Management Agent</div>
+        <div class="school-sub">{html.escape(db.get("school", "Bandlaguda, Hyderabad"))}</div>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 latest = st.session_state.messages[-1]
 active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agent"
 active_text = latest["text"]
 avatar_uri = get_avatar_data_uri(active_agent)
 
-st.title("Sultan-ul-Uloom High School — Management Agent")
-st.caption(db.get("school", "Bandlaguda, Hyderabad"))
-
-# Top Desk Banner + Voice
 top_avatar_html = (
-    f'<img src="{avatar_uri}" alt="{active_agent}" style="width:108px;height:108px;object-fit:contain;border-radius:18px;background:#fff;padding:5px;" />'
+    f'<img src="{avatar_uri}" alt="{html.escape(active_agent)}" style="width:108px;height:108px;object-fit:contain;border-radius:18px;background:#fff;padding:5px;" />'
     if avatar_uri
     else '<div style="width:108px;height:108px;border-radius:18px;background:#1e293b;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:12px;">No Image</div>'
 )
@@ -177,14 +362,14 @@ safe_speech = json.dumps(active_text[:280])
 
 components.html(
     f"""
-    <div style="font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;border-radius:16px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+    <div style="font-family:system-ui,-apple-system,sans-serif;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.28);color:#f8fafc;border-radius:18px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
       <div id="top-avatar" style="animation:idleFloat 3s ease-in-out infinite;">{top_avatar_html}</div>
       <div style="flex:1;min-width:220px;">
-        <div style="font-size:19px;font-weight:700;">{html.escape(active_agent)}</div>
-        <div style="font-size:12px;color:#94a3b8;">Active Desk • 3D Avatar + Cloud Chat</div>
-        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+        <div style="font-size:20px;font-weight:700;">{html.escape(active_agent)}</div>
+        <div style="font-size:12px;color:#94a3b8;">Active Desk • 3D Avatar + Voice Synthesis</div>
+        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <span id="status-pill" style="font-size:12px;padding:4px 10px;border-radius:999px;background:#1e293b;color:#38bdf8;">Status: Idle</span>
-          <button onclick="speakReply()" style="font-size:12px;padding:6px 12px;border:none;border-radius:8px;background:#0284c7;color:#fff;cursor:pointer;font-weight:600;">Speak Response</button>
+          <button onclick="speakReply()" style="font-size:12px;padding:6px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;cursor:pointer;font-weight:600;">Speak Response</button>
         </div>
       </div>
     </div>
@@ -207,97 +392,7 @@ components.html(
       }}
     </script>
     """,
-    height=156,
-)
-
-# Cloud Chat Styling
-st.markdown(
-    """
-    <style>
-      @keyframes cloudPop {
-        0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
-      }
-      @keyframes miniFloat {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-3px); }
-      }
-      .chat-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin: 14px 0;
-        animation: cloudPop 0.28s ease-out;
-      }
-      .chat-row.user-row {
-        justify-content: flex-end;
-      }
-      .mini-3d-avatar {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
-        border-radius: 50%;
-        background: #ffffff;
-        border: 2px solid #38bdf8;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: miniFloat 2.8s ease-in-out infinite;
-      }
-      .mini-3d-avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-      }
-      .cloud-bubble {
-        position: relative;
-        max-width: 78%;
-        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-        color: #0f172a;
-        border: 1.5px solid #cbd5e1;
-        border-radius: 24px 24px 24px 6px;
-        padding: 12px 16px;
-        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
-      }
-      .cloud-bubble::before {
-        content: "";
-        position: absolute;
-        left: -9px;
-        top: 16px;
-        width: 16px;
-        height: 16px;
-        background: #f1f5f9;
-        border-left: 1.5px solid #cbd5e1;
-        border-bottom: 1.5px solid #cbd5e1;
-        transform: rotate(45deg);
-        border-bottom-left-radius: 4px;
-      }
-      .cloud-agent-name {
-        font-size: 12px;
-        font-weight: 800;
-        color: #0369a1;
-        margin-bottom: 4px;
-        letter-spacing: 0.2px;
-      }
-      .cloud-text {
-        font-size: 14px;
-        line-height: 1.45;
-      }
-      .user-cloud {
-        max-width: 74%;
-        background: #1d4ed8;
-        color: #ffffff;
-        border-radius: 22px 22px 6px 22px;
-        padding: 11px 16px;
-        font-size: 14px;
-        box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
-      }
-    </style>
-    """,
-    unsafe_allow_html=True,
+    height=158,
 )
 
 for msg in st.session_state.messages:
@@ -328,7 +423,7 @@ for msg in st.session_state.messages:
             unsafe_allow_html=True,
         )
 
-user_query = st.chat_input("Sawaal likhein (e.g., Bus 1 Riyasat Nagar, Class 10 fee, Bilal attendance)...")
+user_query = st.chat_input("Sawaal likhein (e.g., Class 10 fee, Social, Bus 1 Riyasat Nagar, Bilal attendance)...")
 if user_query:
     st.session_state.messages.append({"agent": "You", "text": user_query})
     agent, reply = route_query(user_query, db)
