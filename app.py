@@ -20,129 +20,159 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Clean, bright modern theme (override Streamlit default dark theme conflicts)
 st.markdown(
     """
     <style>
-      .stApp {
-        background: radial-gradient(circle at top left, #0f1f3d 0%, #060b14 100%) !important;
-        color: #f8fafc !important;
-        font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+      .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+        background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
+        color: #0f172a !important;
       }
-      header, footer { visibility: hidden !important; }
-      .block-container { padding-top: 1.2rem !important; padding-bottom: 2rem !important; }
+      footer { visibility: hidden !important; }
+      .block-container {
+        max-width: 1120px !important;
+        padding-top: 1.2rem !important;
+        padding-bottom: 5rem !important;
+      }
 
-      .school-header {
+      .hero-card {
         display: flex;
         align-items: center;
-        gap: 14px;
-        padding: 14px 18px;
-        border-radius: 18px;
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        backdrop-filter: blur(10px);
-        margin-bottom: 14px;
-      }
-      .school-header img {
-        width: 64px;
-        height: 64px;
-        object-fit: contain;
-        border-radius: 14px;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
         background: #ffffff;
-        padding: 6px;
-        border: 1px solid rgba(56, 189, 248, 0.45);
+        border: 1px solid #bfdbfe;
+        border-left: 6px solid #1d4ed8;
+        border-radius: 20px;
+        padding: 16px 22px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        margin-bottom: 16px;
       }
-      .school-title {
-        margin: 0;
+      .hero-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .hero-logo {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        border-radius: 16px;
+        background: #f1f5f9;
+        padding: 6px;
+        border: 1px solid #cbd5e1;
+      }
+      .hero-title {
         font-size: 26px;
         font-weight: 800;
-        letter-spacing: 0.2px;
-        color: #f8fafc;
+        color: #0f172a;
+        margin: 0;
+        line-height: 1.2;
       }
-      .school-sub {
-        color: #94a3b8;
-        font-size: 13px;
-        margin-top: 3px;
+      .hero-sub {
+        font-size: 14px;
+        color: #475569;
+        margin-top: 4px;
+      }
+      .hero-pill {
+        background: #dbeafe;
+        color: #1e40af;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid #93c5fd;
       }
 
-      @keyframes cloudPop {
-        0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
+      .desk-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        color: #ffffff;
+        border-radius: 20px;
+        padding: 16px 22px;
+        box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
+        margin-bottom: 18px;
       }
-      @keyframes miniFloat {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-3px); }
+      .desk-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 20px;
+        background: #ffffff;
+        padding: 5px;
+        object-fit: contain;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
       }
-      .chat-row {
+
+      .chat-box {
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid #cbd5e1;
+        border-radius: 22px;
+        padding: 18px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      }
+      .msg-row {
         display: flex;
         align-items: flex-start;
         gap: 12px;
         margin: 14px 0;
-        animation: cloudPop 0.28s ease-out;
       }
-      .chat-row.user-row {
+      .msg-row.user {
         justify-content: flex-end;
       }
-      .mini-3d-avatar {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
+      .avatar-ring {
+        width: 60px;
+        height: 60px;
+        flex: 0 0 60px;
         border-radius: 50%;
         background: #ffffff;
-        border: 2px solid #38bdf8;
-        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+        border: 2.5px solid #2563eb;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: miniFloat 2.8s ease-in-out infinite;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
       }
-      .mini-3d-avatar img {
+      .avatar-ring img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: top center;
       }
-      .cloud-bubble {
-        position: relative;
+      .cloud-msg {
         max-width: 78%;
-        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        background: #ffffff;
         color: #0f172a;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #93c5fd;
         border-radius: 24px 24px 24px 6px;
-        padding: 12px 16px;
-        box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+        padding: 13px 18px;
+        box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
       }
-      .cloud-bubble::before {
-        content: "";
-        position: absolute;
-        left: -9px;
-        top: 16px;
-        width: 16px;
-        height: 16px;
-        background: #f1f5f9;
-        border-left: 1.5px solid #cbd5e1;
-        border-bottom: 1.5px solid #cbd5e1;
-        transform: rotate(45deg);
-        border-bottom-left-radius: 4px;
-      }
-      .cloud-agent-name {
+      .cloud-agent {
         font-size: 12px;
         font-weight: 800;
-        color: #0369a1;
+        color: #1d4ed8;
         margin-bottom: 4px;
       }
-      .cloud-text {
-        font-size: 14px;
+      .cloud-body {
+        font-size: 15px;
         line-height: 1.5;
+        color: #0f172a;
       }
-      .user-cloud {
-        max-width: 74%;
-        background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      .user-msg {
+        max-width: 72%;
+        background: #1d4ed8;
         color: #ffffff;
         border-radius: 22px 22px 6px 22px;
-        padding: 11px 16px;
-        font-size: 14px;
-        box-shadow: 0 8px 18px rgba(29, 78, 216, 0.35);
+        padding: 12px 18px;
+        font-size: 15px;
+        box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
+      }
+
+      /* Chat input clean contrast */
+      [data-testid="stChatInput"] textarea {
+        background: #ffffff !important;
+        color: #0f172a !important;
       }
     </style>
     """,
@@ -225,18 +255,8 @@ AGENT_ASSETS = {
 }
 
 
-def get_avatar_data_uri(agent_name: str):
-    for path in AGENT_ASSETS.get(agent_name, ["management_agent.png.png"]):
-        if os.path.exists(path):
-            with open(path, "rb") as f:
-                b64 = base64.b64encode(f.read()).decode("utf-8")
-            ext = "jpeg" if path.lower().endswith((".jpg", ".jpeg")) else "png"
-            return f"data:image/{ext};base64,{b64}"
-    return None
-
-
-def get_logo_data_uri():
-    for path in ["school_logo.png", "school_logo.jpg", "school_logo.jpeg", "assets/school_logo.png"]:
+def img_to_uri(paths):
+    for path in paths:
         if os.path.exists(path):
             with open(path, "rb") as f:
                 b64 = base64.b64encode(f.read()).decode("utf-8")
@@ -250,14 +270,14 @@ def route_query(query: str, db: dict):
     if not q:
         return (
             "Management Agent",
-            "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
         )
 
     adm = db["admission"]
     subjects = db.get(
         "subjects",
         {
-            "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic/Library desk par available hain.",
+            "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic Desk par available hain.",
             "Social": "Social Studies (History, Civics, Geography, Economics) — Class 10 notes aur map work Academic Desk par available hain.",
             "Science": "Science (Physics, Chemistry, Biology) — Lab practicals aur NCERT notes available hain.",
             "English": "English — Grammar, comprehension, aur literature notes available hain.",
@@ -266,21 +286,15 @@ def route_query(query: str, db: dict):
 
     if any(k in q for k in ["social", "socail", "sst", "history", "civics", "geography", "economics"]):
         return "Academic Agent", subjects.get("Social", "Social Studies details Academic Desk par available hain.")
-
     if any(k in q for k in ["math", "maths", "mathematics", "algebra", "geometry"]):
         return "Academic Agent", subjects.get("Maths", "Mathematics details Academic Desk par available hain.")
-
     if any(k in q for k in ["science", "physics", "chemistry", "biology"]):
         return "Academic Agent", subjects.get("Science", "Science details Academic Desk par available hain.")
-
     if any(k in q for k in ["english", "grammar"]):
         return "Academic Agent", subjects.get("English", "English details Academic Desk par available hain.")
 
     if any(k in q for k in ["book", "books", "kit", "combo", "uniform", "stationery"]):
-        return (
-            "Admission Agent",
-            f"Combo Kit: Rs.{adm['combo_kit']} | Books & Stationery: Rs.{adm['books_stationery']}.",
-        )
+        return "Admission Agent", f"Combo Kit: Rs.{adm['combo_kit']} | Books & Stationery: Rs.{adm['books_stationery']}."
 
     if any(k in q for k in ["fee", "fees", "admission", "registration", "discount", "tuition"]):
         for cls_name, cls_fee in adm.get("fees", {}).items():
@@ -332,17 +346,20 @@ if "messages" not in st.session_state:
         }
     ]
 
-logo_uri = get_logo_data_uri()
-logo_html = f'<img src="{logo_uri}" alt="School Logo" />' if logo_uri else ""
+logo_uri = img_to_uri(["school_logo.png", "school_logo.jpg", "school_logo.jpeg", "assets/school_logo.png"])
+logo_html = f'<img class="hero-logo" src="{logo_uri}" alt="Logo" />' if logo_uri else ""
 
 st.markdown(
     f"""
-    <div class="school-header">
-      {logo_html}
-      <div>
-        <div class="school-title">Sultan-ul-Uloom High School — Management Agent</div>
-        <div class="school-sub">{html.escape(db.get("school", "Bandlaguda, Hyderabad"))}</div>
+    <div class="hero-card">
+      <div class="hero-left">
+        {logo_html}
+        <div>
+          <div class="hero-title">Sultan-ul-Uloom High School</div>
+          <div class="hero-sub">{html.escape(db.get("school", "Bandlaguda, Hyderabad"))} • Multi-Agent Desk</div>
+        </div>
       </div>
+      <div class="hero-pill">3D Avatar + Voice Ready</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -351,77 +368,80 @@ st.markdown(
 latest = st.session_state.messages[-1]
 active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agent"
 active_text = latest["text"]
-avatar_uri = get_avatar_data_uri(active_agent)
-
-top_avatar_html = (
-    f'<img src="{avatar_uri}" alt="{html.escape(active_agent)}" style="width:108px;height:108px;object-fit:contain;border-radius:18px;background:#fff;padding:5px;" />'
-    if avatar_uri
-    else '<div style="width:108px;height:108px;border-radius:18px;background:#1e293b;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:12px;">No Image</div>'
-)
+desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"]))
 safe_speech = json.dumps(active_text[:280])
 
 components.html(
     f"""
-    <div style="font-family:system-ui,-apple-system,sans-serif;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.28);color:#f8fafc;border-radius:18px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-      <div id="top-avatar" style="animation:idleFloat 3s ease-in-out infinite;">{top_avatar_html}</div>
+    <div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(15,23,42,0.18);">
+      <img id="desk-img" src="{desk_uri or ''}" alt="{html.escape(active_agent)}" style="width:92px;height:92px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;" />
       <div style="flex:1;min-width:220px;">
-        <div style="font-size:20px;font-weight:700;">{html.escape(active_agent)}</div>
-        <div style="font-size:12px;color:#94a3b8;">Active Desk • 3D Avatar + Voice Synthesis</div>
-        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <span id="status-pill" style="font-size:12px;padding:4px 10px;border-radius:999px;background:#1e293b;color:#38bdf8;">Status: Idle</span>
-          <button onclick="speakReply()" style="font-size:12px;padding:6px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;cursor:pointer;font-weight:600;">Speak Response</button>
+        <div style="font-size:20px;font-weight:800;">{html.escape(active_agent)}</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-top:2px;">Active Department Desk</div>
+        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+          <span id="st-badge" style="font-size:12px;padding:4px 12px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
+          <button onclick="speakNow()" style="font-size:12px;padding:6px 14px;border:none;border-radius:9px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
         </div>
       </div>
     </div>
-    <style>
-      @keyframes idleFloat {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-4px); }} }}
-      @keyframes speakPulse {{ 0%,100% {{ transform:scale(1); filter:drop-shadow(0 0 10px rgba(34,197,94,.85)); }} 50% {{ transform:scale(1.06); filter:drop-shadow(0 0 20px rgba(56,189,248,.95)); }} }}
-      .speaking {{ animation:speakPulse .45s ease-in-out infinite !important; }}
-    </style>
     <script>
-      const el = document.getElementById("top-avatar");
-      const pill = document.getElementById("status-pill");
+      const img = document.getElementById("desk-img");
+      const badge = document.getElementById("st-badge");
       const txt = {safe_speech};
-      function speakReply() {{
+      function speakNow() {{
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(txt);
-        u.onstart = () => {{ el.classList.add("speaking"); pill.textContent = "Status: Speaking"; pill.style.color = "#4ade80"; }};
-        u.onend = u.onerror = () => {{ el.classList.remove("speaking"); pill.textContent = "Status: Idle"; pill.style.color = "#38bdf8"; }};
+        u.onstart = () => {{ badge.textContent = "Speaking..."; img.style.transform = "scale(1.06)"; }};
+        u.onend = u.onerror = () => {{ badge.textContent = "Idle"; img.style.transform = "scale(1)"; }};
         window.speechSynthesis.speak(u);
       }}
     </script>
     """,
-    height=158,
+    height=142,
 )
 
+# Quick sample chips
+c1, c2, c3, c4 = st.columns(4)
+samples = [
+    ("Class 10 Fee", "Class 10 fee"),
+    ("Social Subject", "Social"),
+    ("Bus 1 Route", "Bus 1 Riyasat Nagar"),
+    ("Attendance", "Bilal attendance"),
+]
+for col, (label, q_text) in zip([c1, c2, c3, c4], samples):
+    if col.button(label, use_container_width=True):
+        st.session_state.messages.append({"agent": "You", "text": q_text})
+        agent, reply = route_query(q_text, db)
+        st.session_state.messages.append({"agent": agent, "text": reply})
+        st.rerun()
+
+# Cloud chat container
+st.markdown('<div class="chat-box">', unsafe_allow_html=True)
 for msg in st.session_state.messages:
     agent = msg["agent"]
     safe_text = html.escape(msg["text"])
     if agent == "You":
         st.markdown(
-            f'<div class="chat-row user-row"><div class="user-cloud">{safe_text}</div></div>',
+            f'<div class="msg-row user"><div class="user-msg">{safe_text}</div></div>',
             unsafe_allow_html=True,
         )
     else:
-        uri = get_avatar_data_uri(agent)
-        mini_img = (
-            f'<img src="{uri}" alt="{html.escape(agent)}" />'
-            if uri
-            else '<span style="font-size:10px;color:#0f172a;font-weight:700;">AI</span>'
-        )
+        uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"]))
+        av_html = f'<img src="{uri}" alt="{html.escape(agent)}" />' if uri else ""
         st.markdown(
             f"""
-            <div class="chat-row">
-              <div class="mini-3d-avatar">{mini_img}</div>
-              <div class="cloud-bubble">
-                <div class="cloud-agent-name">{html.escape(agent)}</div>
-                <div class="cloud-text">{safe_text}</div>
+            <div class="msg-row">
+              <div class="avatar-ring">{av_html}</div>
+              <div class="cloud-msg">
+                <div class="cloud-agent">{html.escape(agent)}</div>
+                <div class="cloud-body">{safe_text}</div>
               </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
+st.markdown("</div>", unsafe_allow_html=True)
 
 user_query = st.chat_input("Sawaal likhein (e.g., Class 10 fee, Social, Bus 1 Riyasat Nagar, Bilal attendance)...")
 if user_query:
