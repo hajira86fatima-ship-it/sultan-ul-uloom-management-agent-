@@ -31,7 +31,7 @@ footer { visibility: hidden !important; }
 .block-container {
   max-width: 1120px !important;
   padding-top: 1.2rem !important;
-  padding-bottom: 5rem !important;
+  padding-bottom: 3rem !important;
 }
 .hero-card {
   display: flex;
@@ -70,15 +70,40 @@ footer { visibility: hidden !important; }
   max-width: 78%; background: #ffffff; color: #0f172a;
   border: 1.5px solid #93c5fd; border-radius: 24px 24px 24px 6px;
   padding: 13px 18px; box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
+  white-space: pre-wrap;
 }
 .cloud-agent { font-size: 12px; font-weight: 800; color: #1d4ed8; margin-bottom: 4px; }
-.cloud-body { font-size: 15px; line-height: 1.5; color: #0f172a; }
+.cloud-body { font-size: 15px; line-height: 1.55; color: #0f172a; }
 .user-msg {
   max-width: 72%; background: #1d4ed8; color: #ffffff;
   border-radius: 22px 22px 6px 22px; padding: 12px 18px; font-size: 15px;
   box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
 }
-[data-testid="stChatInput"] textarea { background: #ffffff !important; color: #0f172a !important; }
+.stButton > button, .stFormSubmitButton > button {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+}
+.stTextInput input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #93c5fd !important;
+  border-radius: 12px !important;
+}
+.input-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #ffffff; border: 2px solid #dc2626;
+  overflow: hidden; margin-top: 2px;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+.input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -100,10 +125,93 @@ DEFAULT_DB = {
         "combo_kit": 2500,
         "books_stationery": 3200,
     },
+    "admission_documents": [
+        "Birth Certificate (copy)",
+        "Transfer Certificate (TC) / Previous School Leaving Certificate (for Class 2+)",
+        "Previous Class Progress Report / Marksheet",
+        "Student & Parents Aadhaar Copy",
+        "Passport-size Photographs (Student + Parents)",
+        "Address Proof",
+    ],
+    "subjects": {
+        "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic Desk par available hain.",
+        "Social": "Social Studies (History, Civics, Geography, Economics) — Class 10 notes aur map work Academic Desk par available hain.",
+        "Science": "Science (Physics, Chemistry, Biology) — Lab practicals aur NCERT notes available hain.",
+        "English": "English — Grammar, comprehension, aur literature notes available hain.",
+    },
     "library": [
-        {"id": "LIB-101", "title": "NCERT Mathematics Class 10", "rack": "R1-Row2-C1", "available": 18, "total": 25},
-        {"id": "LIB-204", "title": "AI & Coding for Young Minds", "rack": "R4-Row1-C3", "available": 9, "total": 12},
-        {"id": "LIB-309", "title": "Classic Tales & Comics Pack", "rack": "R6-Row3-C2", "available": 15, "total": 20},
+        {
+            "id": "LIB-N01",
+            "title": "Nursery Picture & Phonics Book",
+            "class": "Nursery-UKG",
+            "subject": "English",
+            "rack": "R1",
+            "row": "Row 1",
+            "col": "C1",
+            "total": 20,
+            "available": 18,
+            "issued_to": [
+                {"student": "Ayaan (UKG-A)", "issue_date": "2026-12-20", "return_date": "2026-12-30"},
+                {"student": "Zoya (Nursery)", "issue_date": "2026-12-22", "return_date": "2027-01-02"},
+            ],
+        },
+        {
+            "id": "LIB-105",
+            "title": "Primary Science Explorer",
+            "class": "Class 1-5",
+            "subject": "Science",
+            "rack": "R2",
+            "row": "Row 2",
+            "col": "C2",
+            "total": 15,
+            "available": 14,
+            "issued_to": [
+                {"student": "Hina (3-B)", "issue_date": "2026-12-21", "return_date": "2026-12-31"},
+            ],
+        },
+        {
+            "id": "LIB-608",
+            "title": "Middle School Social Studies",
+            "class": "Class 6-8",
+            "subject": "Social",
+            "rack": "R3",
+            "row": "Row 1",
+            "col": "C3",
+            "total": 18,
+            "available": 17,
+            "issued_to": [
+                {"student": "Mariam (7-A)", "issue_date": "2026-12-19", "return_date": "2026-12-29"},
+            ],
+        },
+        {
+            "id": "LIB-101",
+            "title": "NCERT Mathematics Class 10",
+            "class": "Class 10",
+            "subject": "Maths",
+            "rack": "R4",
+            "row": "Row 2",
+            "col": "C1",
+            "total": 25,
+            "available": 23,
+            "issued_to": [
+                {"student": "Ayesha Fatima (10-A)", "issue_date": "2026-12-18", "return_date": "2026-12-28"},
+                {"student": "Bilal Qureshi (10-A)", "issue_date": "2026-12-20", "return_date": "2026-12-30"},
+            ],
+        },
+        {
+            "id": "LIB-402",
+            "title": "Drawing & Sketching Book",
+            "class": "All Classes",
+            "subject": "Drawing",
+            "rack": "R5",
+            "row": "Row 3",
+            "col": "C2",
+            "total": 18,
+            "available": 17,
+            "issued_to": [
+                {"student": "Omar (4-A)", "issue_date": "2026-12-23", "return_date": "2027-01-03"},
+            ],
+        },
     ],
     "academics": {
         "class_10a_attendance": {
@@ -175,33 +283,82 @@ def route_query(query: str, db: dict):
     if not q:
         return (
             "Management Agent",
-            "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
+            "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, Books/Kit, Subjects, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
         )
 
-    adm = db["admission"]
-    subjects = db.get(
-        "subjects",
-        {
-            "Maths": "NCERT Mathematics Class 10 — Syllabus, formulas, aur practice sheets Academic Desk par available hain.",
-            "Social": "Social Studies (History, Civics, Geography, Economics) — Class 10 notes aur map work Academic Desk par available hain.",
-            "Science": "Science (Physics, Chemistry, Biology) — Lab practicals aur NCERT notes available hain.",
-            "English": "English — Grammar, comprehension, aur literature notes available hain.",
-        },
-    )
+    adm = db.get("admission", DEFAULT_DB["admission"])
+    subjects = db.get("subjects", DEFAULT_DB["subjects"])
 
+    # 1. Library FIRST (Rack, Row, Col, Stock, Student Issue/Return)
+    library_items = db.get("library", DEFAULT_DB["library"])
+    library_keywords = [
+        "library", "rack", "row", "col", "column", "issue", "issued", "return",
+        "catalog", "catalogue", "drawing", "drwaing", "ncert", "comic", "coding",
+        "book", "books", "borrow", "borrowed",
+    ]
+    is_admission_kit = any(k in q for k in ["combo", "kit", "uniform", "stationery", "cost", "price", "fee", "fees"])
+    if any(k in q for k in library_keywords) and not is_admission_kit:
+        stop_words = {
+            "library", "book", "books", "available", "availabe", "want", "know",
+            "about", "which", "details", "show", "rack", "row", "column", "col",
+            "issue", "issued", "return", "date", "student", "name", "class",
+        }
+        q_words = [w for w in q.replace("drwaing", "drawing").split() if len(w) >= 3 and w not in stop_words]
+        matched = []
+        for b in library_items:
+            haystack = " ".join([
+                b.get("title", ""),
+                b.get("class", ""),
+                b.get("subject", ""),
+                b.get("id", ""),
+                " ".join([i.get("student", "") for i in b.get("issued_to", [])]),
+            ]).lower()
+            if q_words and any(w in haystack for w in q_words):
+                matched.append(b)
+        target_list = matched if matched else library_items
+        lines = []
+        for b in target_list:
+            loc = f"{b.get('rack', '-')}-{b.get('row', '-')}-{b.get('col', '-')}"
+            header = (
+                f"{b.get('title', 'Book')} [{b.get('class', 'All')} | {b.get('subject', '-')}] — "
+                f"Location: {loc} | Stock: {b.get('available', 0)}/{b.get('total', 0)} available"
+            )
+            issued = b.get("issued_to", [])
+            if issued:
+                issued_str = "; ".join([
+                    f"{i.get('student', 'Student')} (Issued: {i.get('issue_date', '-')}, Return: {i.get('return_date', '-')})"
+                    for i in issued
+                ])
+                lines.append(f"{header}\nIssued to: {issued_str}")
+            else:
+                lines.append(f"{header}\nIssued to: Abhi koi issue nahi hai")
+        return "Library Agent", "\n\n".join(lines)
+
+    # 2. Admission Documents (before Fees so "Class 3 documents" never shows fees)
+    if any(k in q for k in ["document", "documents", "doc", "docs", "tc", "transfer certificate", "birth certificate", "bonafide", "adhar", "aadhaar", "checklist"]):
+        docs = db.get("admission_documents", DEFAULT_DB["admission_documents"])
+        doc_str = "\n• " + "\n• ".join(docs)
+        return (
+            "Admission Agent",
+            f"Admission Documents Required:{doc_str}\n\n(Note: Original TC & verification office mein check honge.)",
+        )
+
+    # 3. Subject-specific routing
     if any(k in q for k in ["social", "socail", "sst", "history", "civics", "geography", "economics"]):
-        return "Academic Agent", subjects.get("Social", "Social Studies details Academic Desk par available hain.")
+        return "Academic Agent", subjects.get("Social", DEFAULT_DB["subjects"]["Social"])
     if any(k in q for k in ["math", "maths", "mathematics", "algebra", "geometry"]):
-        return "Academic Agent", subjects.get("Maths", "Mathematics details Academic Desk par available hain.")
+        return "Academic Agent", subjects.get("Maths", DEFAULT_DB["subjects"]["Maths"])
     if any(k in q for k in ["science", "physics", "chemistry", "biology"]):
-        return "Academic Agent", subjects.get("Science", "Science details Academic Desk par available hain.")
+        return "Academic Agent", subjects.get("Science", DEFAULT_DB["subjects"]["Science"])
     if any(k in q for k in ["english", "grammar"]):
-        return "Academic Agent", subjects.get("English", "English details Academic Desk par available hain.")
+        return "Academic Agent", subjects.get("English", DEFAULT_DB["subjects"]["English"])
 
-    if any(k in q for k in ["book", "books", "kit", "combo", "uniform", "stationery"]):
+    # 4. Admission Books / Kit / Uniform
+    if any(k in q for k in ["kit", "combo", "uniform", "stationery", "book cost", "books cost", "school books"]):
         return "Admission Agent", f"Combo Kit: Rs.{adm['combo_kit']} | Books & Stationery: Rs.{adm['books_stationery']}."
 
-    if any(k in q for k in ["fee", "fees", "admission", "registration", "discount", "tuition"]):
+    # 5. Fees / Registration / Discount
+    if any(k in q for k in ["fee", "fees", "registration", "discount", "tuition", "payment", "pay", "admission"]):
         for cls_name, cls_fee in adm.get("fees", {}).items():
             if cls_name.lower() in q:
                 return (
@@ -214,30 +371,27 @@ def route_query(query: str, db: dict):
             f"Admission Fee: Rs.{adm['admission_fee']} | Registration: Rs.{adm['registration_fee']} | Discount: {adm['one_time_discount_pct']}% | Class Fees: {fees_str}.",
         )
 
-    if any(k in q for k in ["library", "rack", "comic", "coding", "issue", "return"]):
-        items = " | ".join(
-            [f"{b['title']} (Rack {b['rack']}, {b['available']}/{b['total']} avail)" for b in db["library"]]
-        )
-        return "Library Agent", items
-
+    # 6. Attendance
     if any(k in q for k in ["attendance", "pre-final", "condonation", "bilal", "ayesha", "sara", "imran", "marks"]):
-        att = db["academics"]["class_10a_attendance"]
+        att = db.get("academics", DEFAULT_DB["academics"])["class_10a_attendance"]
         summary = ", ".join([f"{name}: {info['pct']}% ({info['status']})" for name, info in att.items()])
-        steps = " -> ".join(db["academics"]["condonation_steps"])
-        return "Academic Agent", f"Class 10-A Attendance: {summary}. Steps: {steps}"
+        steps = " -> ".join(db.get("academics", DEFAULT_DB["academics"])["condonation_steps"])
+        return "Academic Agent", f"Class 10-A Attendance: {summary}\n\nSteps: {steps}"
 
+    # 7. Transport / Bus
     if any(k in q for k in ["bus", "transport", "driver", "stop", "route", "riyasat", "hashamabad", "bandlaguda"]):
-        b = db["transport"]["Bus 1"]
-        stops = " ; ".join([f"{k}: {v}" for k, v in b["stops"].items()])
-        return "Transport Agent", f"Bus 1 Driver: {b['driver']}, Incharge: {b['incharge']}. Stops: {stops}"
+        b = db.get("transport", DEFAULT_DB["transport"])["Bus 1"]
+        stops = "\n• ".join([f"{k}: {v}" for k, v in b["stops"].items()])
+        return "Transport Agent", f"Bus 1 Driver: {b['driver']}, Incharge: {b['incharge']}.\n\nStops:\n• {stops}"
 
+    # 8. Leave / Gate Pass
     if any(k in q for k in ["leave", "half-day", "gate pass", "principal", "incharge", "teacher"]):
-        r = db["leave_rules"]
-        return "Principal / Staff Agent", f"1-3 Days: {r['1_to_3_days']} | Half-Day: {r['half_day']} | 3+ Days: {r['3_plus_days']}"
+        r = db.get("leave_rules", DEFAULT_DB["leave_rules"])
+        return "Principal / Staff Agent", f"1-3 Days: {r['1_to_3_days']}\nHalf-Day: {r['half_day']}\n3+ Days: {r['3_plus_days']}"
 
     return (
         "Management Agent",
-        "Main Management Agent hoon. Aap Social/Maths/Science, Fees, Books/Kit, Library, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
+        "Main Management Agent hoon. Aap Library, Admission Documents, Social/Maths/Science, Fees, Books/Kit, Attendance, Bus 1, ya Leave/Gate Pass pooch sakti hain.",
     )
 
 
@@ -247,7 +401,7 @@ if "messages" not in st.session_state:
     st.session_state.messages = [
         {
             "agent": "Management Agent",
-            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Fees, Books/Kit, Library, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
+            "text": "Assalamu Alaikum! Main Management Agent hoon. Aap Library, Documents, Fees, Books/Kit, Class 10-A Attendance, Bus 1 stops, ya Leave/Gate Pass pooch sakti hain.",
         }
     ]
 
@@ -299,9 +453,9 @@ function speakNow() {{
 c1, c2, c3, c4 = st.columns(4)
 samples = [
     ("Class 10 Fee", "Class 10 fee"),
-    ("Social Subject", "Social"),
+    ("Class 3 Documents", "Class 3 documents"),
+    ("Library Books", "Library"),
     ("Bus 1 Route", "Bus 1 Riyasat Nagar"),
-    ("Attendance", "Bilal attendance"),
 ]
 for col, (label, q_text) in zip([c1, c2, c3, c4], samples):
     if col.button(label, use_container_width=True):
@@ -326,9 +480,18 @@ for msg in st.session_state.messages:
             unsafe_allow_html=True,
         )
 
-user_query = st.chat_input("Sawaal likhein (e.g., Class 10 fee, Social, Bus 1 Riyasat Nagar, Bilal attendance)...")
-if user_query:
-    st.session_state.messages.append({"agent": "You", "text": user_query})
-    agent, reply = route_query(user_query, db)
+with st.form("chat_form", clear_on_submit=True):
+    in_col, av_col, btn_col = st.columns([8, 1, 1.5])
+    with in_col:
+        user_query = st.text_input("Question", value="", placeholder="", label_visibility="collapsed")
+    with av_col:
+        av_img = f'<img src="{desk_uri}" alt="Agent" />' if desk_uri else ""
+        st.markdown(f'<div class="input-avatar">{av_img}</div>', unsafe_allow_html=True)
+    with btn_col:
+        submitted = st.form_submit_button("Send", use_container_width=True)
+
+if submitted and user_query.strip():
+    st.session_state.messages.append({"agent": "You", "text": user_query.strip()})
+    agent, reply = route_query(user_query.strip(), db)
     st.session_state.messages.append({"agent": agent, "text": reply})
     st.rerun()
