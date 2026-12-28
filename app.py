@@ -231,9 +231,9 @@ DEFAULT_DB = {
         },
         {
             "id": "LIB-608",
-            "title": "Middle School Social Studies",
+            "title": "Middle School Social Studies & Science Reader",
             "class": "Class 6-8",
-            "subject": "Social",
+            "subject": "Science",
             "rack": "R3",
             "row": "Row 1",
             "col": "C3",
@@ -314,7 +314,11 @@ DEFAULT_DB = {
 def load_knowledge():
     if os.path.exists("school_knowledge.json"):
         with open("school_knowledge.json", "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        # Merge with DEFAULT_DB so missing keys never break routing
+        merged = dict(DEFAULT_DB)
+        merged.update({k: v for k, v in data.items() if v})
+        return merged
     return DEFAULT_DB
 
 
@@ -372,35 +376,62 @@ def route_query(query: str, db: dict):
     fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
     subjects = db.get("subjects", DEFAULT_DB["subjects"])
 
-    # 1. Library FIRST
+    # 1. Library FIRST (exact class/subject/student matching, no wrong fallback dump)
     library_items = db.get("library", DEFAULT_DB["library"])
     library_keywords = [
         "library", "rack", "row", "col", "column", "issue", "issued", "return",
         "catalog", "catalogue", "drawing", "drwaing", "ncert", "comic", "coding",
-        "book", "books", "borrow", "borrowed",
+        "book", "books", "borrow", "borrowed", "reader",
     ]
     is_admission_kit = any(k in q for k in ["combo", "kit", "uniform", "stationery", "cost", "price", "fee", "fees"])
     if any(k in q for k in library_keywords) and not is_admission_kit:
         stop_words = {
             "library", "book", "books", "available", "availabe", "want", "know",
             "about", "which", "details", "show", "rack", "row", "column", "col",
-            "issue", "issued", "return", "date", "student", "name", "class",
+            "issue", "issued", "return", "date", "student", "name", "class", "reader",
         }
-        q_words = [w for w in q.replace("drwaing", "drawing").split() if len(w) >= 3 and w not in stop_words]
+        q_words = [w for w in q.replace("drwaing", "drawing").split() if len(w) >= 2 and w not in stop_words]
+
+        class_num = None
+        for n in ["10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "nursery", "lkg", "ukg"]:
+            if f" {n} " in f" {q} ":
+                class_num = n
+                break
+
         matched = []
         for b in library_items:
-            haystack = " ".join([
-                b.get("title", ""),
-                b.get("class", ""),
-                b.get("subject", ""),
-                b.get("id", ""),
-                " ".join([i.get("student", "") for i in b.get("issued_to", [])]),
-            ]).lower()
-            if q_words and any(w in haystack for w in q_words):
+            b_title = str(b.get("title", "")).lower()
+            b_class = str(b.get("class", "")).lower()
+            b_subj = str(b.get("subject", "")).lower()
+            b_issued = " ".join([i.get("student", "") for i in b.get("issued_to", [])]).lower()
+            haystack = f"{b_title} {b_class} {b_subj} {b_issued}"
+
+            word_ok = (not q_words) or any(w in haystack for w in q_words if not w.isdigit())
+            class_ok = True
+            if class_num and class_num.isdigit():
+                c_val = int(class_num)
+                if "nursery" in b_class or "ukg" in b_class:
+                    class_ok = False
+                elif "1-5" in b_class:
+                    class_ok = 1 <= c_val <= 5
+                elif "6-8" in b_class:
+                    class_ok = 6 <= c_val <= 8
+                elif "10" in b_class:
+                    class_ok = c_val == 10
+                elif "all" in b_class:
+                    class_ok = True
+
+            if word_ok and class_ok:
                 matched.append(b)
-        target_list = matched if matched else library_items
+
+        if not matched:
+            return (
+                "Library Agent",
+                "Is query ke mutabik library mein koi exact book nahi mili. Kripya book ka naam, class (jaise Class 6-8), ya subject (Science/Maths/Social/English) likhein.",
+            )
+
         lines = []
-        for b in target_list:
+        for b in matched:
             loc = f"{b.get('rack', '-')}-{b.get('row', '-')}-{b.get('col', '-')}"
             header = (
                 f"{b.get('title', 'Book')} [{b.get('class', 'All')} | {b.get('subject', '-')}] — "
@@ -417,13 +448,25 @@ def route_query(query: str, db: dict):
                 lines.append(f"{header}\nIssued to: Abhi koi issue nahi hai")
         return "Library Agent", "\n\n".join(lines)
 
-    # 2. Admission Documents (before Fees)
+    # 2. Admission Documents (Class-specific: Nursery/LKG/UKG vs Class 1+)
     if any(k in q for k in ["document", "documents", "doc", "docs", "tc", "transfer certificate", "birth certificate", "bonafide", "adhar", "aadhaar", "checklist"]):
-        docs = db.get("admission_documents", DEFAULT_DB["admission_documents"])
+        is_early = any(k in q for k in ["nursery", "nusrsery", "lkg", "ukg", "pre-primary", "montessori"])
+        if is_early:
+            docs = [
+                "Birth Certificate (copy)",
+                "Student & Parents Aadhaar Copy",
+                "Passport-size Photographs (Student + Parents)",
+                "Address Proof",
+                "Vaccination / Immunization Card (recommended)",
+            ]
+            note = "Nursery/LKG/UKG ke liye TC aur Previous Marksheet zaroori nahi hai."
+        else:
+            docs = db.get("admission_documents", DEFAULT_DB["admission_documents"])
+            note = "Original TC & verification office mein check honge."
         doc_str = "\n• " + "\n• ".join(docs)
-        return "Admission Agent", f"Admission Documents Required:{doc_str}\n\n(Note: Original TC & verification office mein check honge.)"
+        return "Admission Agent", f"Admission Documents Required:{doc_str}\n\n(Note: {note})"
 
-    # 3. Single Teacher / Principal Lookup
+    # 3. Single Teacher / Principal Lookup (NO full table dump)
     staff_triggers = [
         "principal", "head", "vp", "vice principal", "teacher", "staff", "mail", "email",
         "contact", "phone", "mobile", "qualification", "degree", "naheeda", "zehra",
@@ -606,7 +649,7 @@ function speakNow() {{
     height=142,
 )
 
-# Sub-Agents Image Strip (Red sample buttons removed)
+# Sub-Agents Image Strip (no red sample buttons)
 sub_agents = [
     ("Admission", "Admission Agent", "Class 10 fee"),
     ("Library", "Library Agent", "Library"),
