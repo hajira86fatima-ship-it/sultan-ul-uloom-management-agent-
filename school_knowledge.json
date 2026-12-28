@@ -1,0 +1,74 @@
+{
+  "school": "Sultan-ul-Uloom High School, Bandlaguda, Hyderabad",
+  "admission": {
+    "admission_fee": 0,
+    "registration_fee": 500,
+    "one_time_discount_pct": 15,
+    "fees": {
+      "Nursery-UKG": 16800,
+      "Class 1-5": 22800,
+      "Class 6-8": 28800,
+      "Class 9": 34800,
+      "Class 10": 40800
+    },
+    "combo_kit": 2500,
+    "books_stationery": 3200
+  },
+  "library": [
+    {
+      "id": "LIB-101",
+      "title": "NCERT Mathematics Class 10",
+      "rack": "R1-Row2-C1",
+      "available": 18,
+      "total": 25
+    },
+    {
+      "id": "LIB-204",
+      "title": "AI & Coding for Young Minds",
+      "rack": "R4-Row1-C3",
+      "available": 9,
+      "total": 12
+    },
+    {
+      "id": "LIB-309",
+      "title": "Classic Tales & Comics Pack",
+      "rack": "R6-Row3-C2",
+      "available": 15,
+      "total": 20
+    }
+  ],
+  "academics": {
+    "class_10a_attendance": {
+      "Ayesha Fatima": {"pct": 96, "status": "Eligible"},
+      "Sara Mirza": {"pct": 92, "status": "Eligible"},
+      "Sameer Ahmed": {"pct": 84, "status": "Eligible"},
+      "Bilal Qureshi": {"pct": 71, "status": "Condonation Needed (65-74%)"},
+      "Imran Ali": {"pct": 58, "status": "Short Attendance (<65%)"}
+    },
+    "condonation_steps": [
+      "1. Parent Alert & Counseling",
+      "2. Medical Certificate / Reason Proof",
+      "3. Parent Undertaking Form",
+      "4. Extra / Remedial Classes",
+      "5. Principal Approval & Clearance"
+    ]
+  },
+  "leave_rules": {
+    "1_to_3_days": "Staff Agent (Class Teacher) — Leave Granted, missed notes on Academic Agent.",
+    "half_day": "Principal Agent — Cutoff 10:30 AM. Gate Pass Code + ID required at main gate.",
+    "3_plus_days": "Principal Agent approval required with reason/medical proof."
+  },
+  "transport": {
+    "Bus 1": {
+      "route": "Bandlaguda - School",
+      "driver": "Mr. Mohammed Rafiq (+91 98480 30101)",
+      "incharge": "Mrs. Shabana Kausar (+91 98480 20104)",
+      "stops": {
+        "Bandlaguda X Roads": "7:15 AM pickup | 3:45 PM drop | Ayaan (UKG-A), Hina (3-B)",
+        "Hashamabad": "7:25 AM pickup | 3:35 PM drop | Zaid (6-B), Bilal Khan (5-B)",
+        "Chandrayangutta": "7:35 AM pickup | 3:25 PM drop | Farhan (9-A), Sara (10-A)",
+        "Riyasat Nagar": "7:45 AM pickup | 3:15 PM drop | Mariam (7-A), Omar (4-A)"
+      }
+    }
+  }
+}
