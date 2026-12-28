@@ -12,6 +12,7 @@ import json
 import os
 import random
 import re
+import urllib.parse
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -23,12 +24,12 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+WELCOME_GREETING = "Assalamu Alaikum! Welcome to Sultan-ul-Uloom High School."
+
 st.markdown(
     """
 <style>
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
   background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
   color: #0f172a !important;
@@ -141,10 +142,7 @@ footer { visibility: hidden !important; }
   box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-#chat-bottom {
-  height: 12px;
-  scroll-margin-bottom: 120px;
-}
+#chat-bottom { height: 12px; scroll-margin-bottom: 120px; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -214,12 +212,7 @@ def build_report_cards():
         for s_idx in range(10):
             base = base_names[(c_idx * 3 + s_idx) % len(base_names)]
             name = base if s_idx < 5 else f"{base} ({cls[:2]}-{s_idx + 1})"
-            if s_idx == 8:
-                att = rng.randint(58, 64)
-            elif s_idx == 9:
-                att = rng.randint(66, 73)
-            else:
-                att = rng.randint(76, 98)
+            att = rng.randint(58, 64) if s_idx == 8 else (rng.randint(66, 73) if s_idx == 9 else rng.randint(76, 98))
 
             subj_scores = {}
             total_obtained = 0
@@ -230,13 +223,9 @@ def build_report_cards():
                 fa3 = rng.randint(15, 25)
                 sa1 = rng.randint(48, 96)
                 sub_total = fa1 + fa2 + fa3 + sa1
-                sub_max = 175
                 total_obtained += sub_total
-                total_max += sub_max
-                subj_scores[sub] = {
-                    "FA1": fa1, "FA2": fa2, "FA3": fa3, "SA1": sa1,
-                    "total": sub_total, "max": sub_max,
-                }
+                total_max += 175
+                subj_scores[sub] = {"FA1": fa1, "FA2": fa2, "FA3": fa3, "SA1": sa1, "total": sub_total, "max": 175}
 
             req_att = 75
             shortfall = max(0, req_att - att)
@@ -260,15 +249,7 @@ def build_report_cards():
 
 DEFAULT_DB = {
     "school": "Sultan-ul-Uloom High School, Syed Ali Chabutra, Hyderabad",
-    "fee_policy": {
-        "monthly_due_day": 10,
-        "due_note": "Every month by the 10th (next working day if holiday)",
-        "one_time_discount_pct": 10,
-        "admission_fee": 0,
-        "registration_fee": 500,
-        "combo_kit": 2500,
-        "books_stationery": 3200,
-    },
+    "school_coords": {"lat": 17.3765, "lng": 78.4585},
     "fees_table": {
         "Nursery": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
         "LKG": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
@@ -286,7 +267,6 @@ DEFAULT_DB = {
     },
     "principal": {
         "name": "Mrs. Naheeda Afroz",
-        "designation": "Principal",
         "qualification": "M.A., B.Ed.",
         "email": "principal@sultanululoom.edu.in",
         "contact": "+91 98480 10001",
@@ -295,12 +275,60 @@ DEFAULT_DB = {
     "report_cards": build_report_cards(),
     "transport": {
         "Bus 1": {
-            "route": "Bandlaguda - School",
-            "driver": "Mr. Mohammed Rafiq (+91 98480 30101)",
-            "incharge": "Mrs. Shabana Kausar (+91 98480 20104)",
-        }
+            "route": "School (Syed Ali Chabutra) -> Mehdipatnam -> Tolichowki -> Bandlaguda X Roads",
+            "driver_name": "Mr. Mohammed Rafiq",
+            "driver_phone": "+91 98480 30101",
+            "incharge_name": "Mrs. Shabana Kausar",
+            "incharge_phone": "+91 98480 20104",
+            "stops": [
+                {"place": "Sultan-ul-Uloom School (Start)", "time": "3:15 PM", "lat": 17.3765, "lng": 78.4585, "students_dropped": []},
+                {"place": "Mehdipatnam X Roads", "time": "3:30 PM", "lat": 17.3959, "lng": 78.4312, "students_dropped": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"]},
+                {"place": "Tolichowki", "time": "3:42 PM", "lat": 17.3984, "lng": 78.4126, "students_dropped": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"]},
+                {"place": "Hashamabad", "time": "3:58 PM", "lat": 17.3398, "lng": 78.4748, "students_dropped": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"]},
+                {"place": "Bandlaguda X Roads (End)", "time": "4:12 PM", "lat": 17.3195, "lng": 78.4867, "students_dropped": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"]},
+            ],
+        },
+        "Bus 2": {
+            "route": "School (Syed Ali Chabutra) -> Bahadurpura -> Chandrayangutta -> Barkas",
+            "driver_name": "Mr. Abdul Kareem",
+            "driver_phone": "+91 98480 30102",
+            "incharge_name": "Ms. Asma Siddiqua",
+            "incharge_phone": "+91 98480 20108",
+            "stops": [
+                {"place": "Sultan-ul-Uloom School (Start)", "time": "3:15 PM", "lat": 17.3765, "lng": 78.4585, "students_dropped": []},
+                {"place": "Bahadurpura", "time": "3:28 PM", "lat": 17.3616, "lng": 78.4557, "students_dropped": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"]},
+                {"place": "Chandrayangutta", "time": "3:45 PM", "lat": 17.3217, "lng": 78.4789, "students_dropped": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"]},
+                {"place": "Barkas (End)", "time": "3:58 PM", "lat": 17.3168, "lng": 78.4998, "students_dropped": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"]},
+            ],
+        },
     },
 }
+
+
+def build_gmaps_url(bus_info: dict) -> str:
+    stops = bus_info.get("stops", [])
+    if len(stops) < 2:
+        return "https://www.google.com/maps"
+    origin = urllib.parse.quote(f"{stops[0]['lat']},{stops[0]['lng']}")
+    dest = urllib.parse.quote(f"{stops[-1]['lat']},{stops[-1]['lng']}")
+    waypoints = "|".join([f"{s['lat']},{s['lng']}" for s in stops[1:-1]])
+    wp_q = f"&waypoints={urllib.parse.quote(waypoints)}" if waypoints else ""
+    return f"https://www.google.com/maps/dir/?api=1&origin={origin}&destination={dest}{wp_q}&travelmode=driving"
+
+
+def format_bus_details(bus_name: str, bus_info: dict) -> str:
+    lines = [
+        f"{bus_name} Details:",
+        f"• Route: {bus_info['route']}",
+        f"• Driver: {bus_info['driver_name']} ({bus_info['driver_phone']})",
+        f"• Incharge Teacher: {bus_info['incharge_name']} ({bus_info['incharge_phone']})",
+        "• Stops & Drop-off Details (School se Start):",
+    ]
+    for stp in bus_info["stops"]:
+        dropped = ", ".join(stp["students_dropped"]) if stp["students_dropped"] else "No drop-off (Boarding/Start)"
+        lines.append(f"  - {stp['place']} ({stp['time']}) -> Dropped: {dropped}")
+    lines.append(f"• Google Maps Route: {build_gmaps_url(bus_info)}")
+    return "\n".join(lines)
 
 
 @st.cache_data
@@ -313,6 +341,11 @@ def load_knowledge():
             if k == "library":
                 if isinstance(v, list) and len(v) >= 30:
                     merged["library"] = v
+            elif k == "transport" and isinstance(v, dict):
+                for b_name, b_val in v.items():
+                    if "stops" in b_val and isinstance(b_val["stops"], dict):
+                        continue
+                    merged["transport"][b_name] = b_val
             elif v:
                 merged[k] = v
     return merged
@@ -412,7 +445,17 @@ if "scroll_nonce" not in st.session_state:
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
     if not q:
-        return "Management Agent", "Assalamu Alaikum! Main Management Agent hoon."
+        return "Management Agent", WELCOME_GREETING
+
+    # Transport / Bus routing (checked first so it never falls back to Management Agent)
+    transport_map = db.get("transport", DEFAULT_DB["transport"])
+    if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup"]):
+        if "bus 2" in q or "bus2" in q:
+            return "Transport Agent", format_bus_details("Bus 2", transport_map["Bus 2"])
+        if "bus 1" in q or "bus1" in q:
+            return "Transport Agent", format_bus_details("Bus 1", transport_map["Bus 1"])
+        all_buses = [format_bus_details(b_name, b_info) for b_name, b_info in transport_map.items()]
+        return "Transport Agent", "\n\n".join(all_buses)
 
     rc_map = db.get("report_cards", DEFAULT_DB["report_cards"])
     cls_label = extract_class_label(q)
@@ -463,18 +506,15 @@ def route_query(query: str, db: dict):
         p = db["principal"]
         return "Principal / Staff Agent", f"Name: {p['name']}\nQualification: {p['qualification']}\nEmail: {p['email']}\nContact: {p['contact']}"
 
-    if "bus" in q:
-        b = db["transport"]["Bus 1"]
-        return "Transport Agent", f"Bus 1 Driver: {b['driver']} | Incharge: {b['incharge']}"
+    if any(g in q for g in ["hi", "hello", "salam", "assalamu", "hey"]):
+        return "Management Agent", WELCOME_GREETING
 
-    return "Management Agent", "Main Management Agent hoon. Kisi bhi class (Nursery–Class 10) ke FA1/FA2/FA3/SA1 report cards, attendance, library, ya fees pooch sakti hain."
+    return "Management Agent", WELCOME_GREETING
 
 
 db = load_knowledge()
 if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {"agent": "Management Agent", "text": "Assalamu Alaikum! Nursery–Class 10 ke FA1, FA2, FA3, SA1 report cards, attendance (75% final exam rule), library, fees, aur leave approval sab ready hain."}
-    ]
+    st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
 
 logo_uri = img_to_uri(["supssac.png", "assets/supssac.png", "school_logo.png"]) or fallback_logo_uri()
 latest = st.session_state.messages[-1]
@@ -552,6 +592,53 @@ for msg in st.session_state.messages:
 
 st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
 
+# Transport Route Map + Drop-off Log
+with st.expander("Transport Route Map, Driver/Incharge & Student Drop-off Log", expanded=False):
+    bus_names = list(db["transport"].keys())
+    sel_bus = st.selectbox("Select Bus", bus_names)
+    b_info = db["transport"][sel_bus]
+    gmaps_url = build_gmaps_url(b_info)
+    st.markdown(
+        f"**Route:** {b_info['route']}  \n"
+        f"**Driver:** {b_info['driver_name']} (`{b_info['driver_phone']}`)  \n"
+        f"**Incharge Teacher:** {b_info['incharge_name']} (`{b_info['incharge_phone']}`)  \n"
+        f"[Open Full Route in Google Maps]({gmaps_url})"
+    )
+    stop_rows = [
+        {
+            "Stop / Place": s["place"],
+            "Time": s["time"],
+            "Students Dropped Here": ", ".join(s["students_dropped"]) if s["students_dropped"] else "Start / Boarding",
+        }
+        for s in b_info["stops"]
+    ]
+    st.dataframe(stop_rows, use_container_width=True, hide_index=True)
+
+    stops_json = json.dumps(b_info["stops"])
+    components.html(
+        f"""
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="bus-map" style="height:310px;width:100%;border-radius:14px;border:1px solid #cbd5e1;"></div>
+<script>
+const stops = {stops_json};
+const map = L.map("bus-map").setView([stops[0].lat, stops[0].lng], 12);
+L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
+  maxZoom: 19,
+  attribution: "&copy; OpenStreetMap"
+}}).addTo(map);
+const latlngs = stops.map(s => [s.lat, s.lng]);
+L.polyline(latlngs, {{ color: "#1d4ed8", weight: 5 }}).addTo(map);
+stops.forEach((s, idx) => {{
+  const dropped = s.students_dropped.length ? s.students_dropped.join(", ") : "School Start";
+  L.marker([s.lat, s.lng]).addTo(map).bindPopup(`<b>${{idx+1}}. ${{s.place}}</b><br/>Time: ${{s.time}}<br/>Dropped: ${{dropped}}`);
+}});
+map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
+</script>
+""",
+        height=330,
+    )
+
 # Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance
 with st.expander("Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance (10 Students / Class)", expanded=False):
     rc_classes = list(db["report_cards"].keys())
@@ -627,9 +714,7 @@ with st.form("chat_form", clear_on_submit=True):
     clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
 
 if clear_clicked:
-    st.session_state.messages = [
-        {"agent": "Management Agent", "text": "Assalamu Alaikum! Nursery–Class 10 ke FA1, FA2, FA3, SA1 report cards, attendance (75% final exam rule), library, fees, aur leave approval sab ready hain."}
-    ]
+    st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
     st.session_state.scroll_nonce += 1
     st.rerun()
 
