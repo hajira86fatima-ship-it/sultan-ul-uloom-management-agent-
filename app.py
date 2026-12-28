@@ -26,6 +26,9 @@ st.set_page_config(
 st.markdown(
     """
 <style>
+html {
+  scroll-behavior: smooth;
+}
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
   background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
   color: #0f172a !important;
@@ -33,8 +36,18 @@ st.markdown(
 footer { visibility: hidden !important; }
 .block-container {
   max-width: 1160px !important;
-  padding-top: 1.2rem !important;
-  padding-bottom: 3rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 5.5rem !important;
+}
+.sticky-top-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(238, 246, 255, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 6px 0 8px 0;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 14px;
 }
 .hero-card {
   display: flex;
@@ -45,48 +58,54 @@ footer { visibility: hidden !important; }
   background: #ffffff;
   border: 1px solid #bfdbfe;
   border-left: 6px solid #15803d;
-  border-radius: 20px;
-  padding: 16px 22px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-  margin-bottom: 14px;
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  margin-bottom: 10px;
 }
-.hero-left { display: flex; align-items: center; gap: 16px; }
+.hero-left { display: flex; align-items: center; gap: 14px; }
 .hero-logo {
-  width: 76px; height: 76px; object-fit: contain;
-  border-radius: 16px; background: #ffffff; padding: 6px; border: 1px solid #cbd5e1;
+  width: 62px; height: 62px; object-fit: contain;
+  border-radius: 14px; background: #ffffff; padding: 5px; border: 1px solid #cbd5e1;
 }
-.hero-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.2; }
-.hero-sub { font-size: 14px; color: #475569; margin-top: 4px; }
+.hero-title { font-size: 23px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.15; }
+.hero-sub { font-size: 13px; color: #475569; margin-top: 3px; }
 .hero-pill {
   background: #dcfce7; color: #166534; font-weight: 700; font-size: 12px;
-  padding: 7px 14px; border-radius: 999px; border: 1px solid #86efac;
+  padding: 6px 13px; border-radius: 999px; border: 1px solid #86efac;
 }
 .sub-agent-card {
   background: #ffffff;
   border: 1.5px solid #bfdbfe;
-  border-radius: 16px;
-  padding: 10px 8px 6px 8px;
+  border-radius: 14px;
+  padding: 8px 6px 5px 6px;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-  margin-bottom: 6px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  margin-bottom: 5px;
 }
 .sub-agent-card img {
-  width: 68px; height: 68px; border-radius: 50%;
+  width: 52px; height: 52px; border-radius: 50%;
   object-fit: cover; object-position: top center;
   border: 2px solid #1d4ed8; background: #f8fafc;
 }
-.sub-agent-name { font-size: 12px; font-weight: 800; color: #0f172a; margin-top: 6px; }
-.msg-row { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0; }
+.sub-agent-name { font-size: 11.5px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 14px 0;
+  scroll-margin-bottom: 140px;
+}
 .msg-row.user { justify-content: flex-end; }
 .avatar-ring {
-  width: 60px; height: 60px; flex: 0 0 60px; border-radius: 50%;
+  width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%;
   background: #ffffff; border: 2.5px solid #2563eb; overflow: hidden;
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
 }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .cloud-msg {
   max-width: 86%; background: #ffffff; color: #0f172a;
-  border: 1.5px solid #93c5fd; border-radius: 24px 24px 24px 6px;
+  border: 1.5px solid #93c5fd; border-radius: 22px 22px 22px 6px;
   padding: 13px 18px; box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
   white-space: pre-wrap;
 }
@@ -116,12 +135,16 @@ footer { visibility: hidden !important; }
   border-radius: 12px !important;
 }
 .input-avatar {
-  width: 52px; height: 52px; border-radius: 50%;
+  width: 48px; height: 48px; border-radius: 50%;
   background: #ffffff; border: 2px solid #dc2626;
   overflow: hidden; margin-top: 2px;
   box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+#chat-bottom {
+  height: 12px;
+  scroll-margin-bottom: 120px;
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -261,14 +284,6 @@ DEFAULT_DB = {
         "Class 9": {"monthly": 2500, "yearly": 30000, "one_time_10pct_off": 27000},
         "Class 10": {"monthly": 3000, "yearly": 36000, "one_time_10pct_off": 32400},
     },
-    "admission_documents": [
-        "Birth Certificate (copy)",
-        "Transfer Certificate (TC) / Previous School Leaving Certificate (for Class 2+)",
-        "Previous Class Progress Report / Marksheet",
-        "Student & Parents Aadhaar Copy",
-        "Passport-size Photographs (Student + Parents)",
-        "Address Proof",
-    ],
     "principal": {
         "name": "Mrs. Naheeda Afroz",
         "designation": "Principal",
@@ -276,23 +291,6 @@ DEFAULT_DB = {
         "email": "principal@sultanululoom.edu.in",
         "contact": "+91 98480 10001",
     },
-    "staff_directory": [
-        {"sno": 1, "name": "Mrs. Naheeda Afroz", "designation": "Principal", "class": "Administration", "qualification": "M.A., B.Ed.", "email": "principal@sultanululoom.edu.in", "contact": "+91 98480 10001"},
-        {"sno": 2, "name": "Mrs. Zehra Roohi", "designation": "Teacher", "class": "Nursery", "qualification": "D.El.Ed., Montessori", "email": "zehra.roohi@sultanululoom.edu.in", "contact": "+91 98480 10101"},
-        {"sno": 3, "name": "Mrs. Waheedunnisa", "designation": "Teacher", "class": "LKG", "qualification": "B.A., D.El.Ed.", "email": "waheedunnisa@sultanululoom.edu.in", "contact": "+91 98480 10102"},
-        {"sno": 4, "name": "Mrs. Najmunnisa Begum", "designation": "Teacher", "class": "UKG", "qualification": "B.A., B.Ed.", "email": "najmunnisa@sultanululoom.edu.in", "contact": "+91 98480 10103"},
-        {"sno": 5, "name": "Rayees Unissa", "designation": "Teacher", "class": "Class 1", "qualification": "B.Sc., B.Ed.", "email": "rayees.unissa@sultanululoom.edu.in", "contact": "+91 98480 10104"},
-        {"sno": 6, "name": "Mr. Md. Shafeeq Ahmed", "designation": "Teacher", "class": "Class 2", "qualification": "B.A., B.Ed.", "email": "shafeeq.ahmed@sultanululoom.edu.in", "contact": "+91 98480 10105"},
-        {"sno": 7, "name": "Mrs. M. Sunitha", "designation": "Teacher", "class": "Class 3", "qualification": "B.Sc., B.Ed.", "email": "m.sunitha@sultanululoom.edu.in", "contact": "+91 98480 10106"},
-        {"sno": 8, "name": "Mrs. Saba Nikhat", "designation": "Teacher", "class": "Class 4", "qualification": "M.A., B.Ed.", "email": "saba.nikhat@sultanululoom.edu.in", "contact": "+91 98480 10107"},
-        {"sno": 9, "name": "Ms. Asma Siddiqua", "designation": "Teacher", "class": "Class 5", "qualification": "B.Sc., B.Ed.", "email": "asma.siddiqua@sultanululoom.edu.in", "contact": "+91 98480 10108"},
-        {"sno": 10, "name": "Mrs. Nazera Begum", "designation": "Teacher", "class": "Class 6", "qualification": "B.A., B.Ed.", "email": "nazera.begum@sultanululoom.edu.in", "contact": "+91 98480 10109"},
-        {"sno": 11, "name": "Mrs. Anjum Sultana", "designation": "VP/Teacher", "class": "Vice Principal", "qualification": "M.Sc., B.Ed.", "email": "vp.anjum@sultanululoom.edu.in", "contact": "+91 98480 10002"},
-        {"sno": 12, "name": "Mr. Mohd Mustafa Ali", "designation": "Teacher", "class": "Class 7", "qualification": "B.Sc., B.Ed.", "email": "mustafa.ali@sultanululoom.edu.in", "contact": "+91 98480 10110"},
-        {"sno": 13, "name": "Ms. B. Balamani", "designation": "Teacher", "class": "Class 8", "qualification": "M.A., B.Ed.", "email": "b.balamani@sultanululoom.edu.in", "contact": "+91 98480 10111"},
-        {"sno": 14, "name": "Ms. Ruksana Jabeen", "designation": "Teacher", "class": "Class 9", "qualification": "M.Sc., B.Ed.", "email": "ruksana.jabeen@sultanululoom.edu.in", "contact": "+91 98480 10112"},
-        {"sno": 15, "name": "Yasmeen Sultana", "designation": "Teacher", "class": "Class 10", "qualification": "M.A., B.Ed.", "email": "yasmeen.sultana@sultanululoom.edu.in", "contact": "+91 98480 10113"},
-    ],
     "library": build_full_library(),
     "report_cards": build_report_cards(),
     "transport": {
@@ -300,12 +298,6 @@ DEFAULT_DB = {
             "route": "Bandlaguda - School",
             "driver": "Mr. Mohammed Rafiq (+91 98480 30101)",
             "incharge": "Mrs. Shabana Kausar (+91 98480 20104)",
-            "stops": {
-                "Bandlaguda X Roads": "7:15 AM pickup | 3:45 PM drop | Ayaan (UKG-A), Hina (3-B)",
-                "Hashamabad": "7:25 AM pickup | 3:35 PM drop | Zaid (6-B), Bilal Khan (5-B)",
-                "Chandrayangutta": "7:35 AM pickup | 3:25 PM drop | Farhan (9-A), Sara (10-A)",
-                "Riyasat Nagar": "7:45 AM pickup | 3:15 PM drop | Mariam (7-A), Omar (4-A)",
-            },
         }
     },
 }
@@ -328,11 +320,11 @@ def load_knowledge():
 
 AGENT_ASSETS = {
     "Management Agent": ["management_agent.png.png", "management_agent.png", "assets/management_agent.png"],
-    "Admission Agent": ["admission_agent.png.png", "admission_agent.png", "management_agent.png.png", "assets/admission_agent.png"],
-    "Library Agent": ["library_agent.png.png", "library_agent.png", "management_agent.png.png", "assets/library_agent.png"],
-    "Academic Agent": ["academic_agent.png.png", "academic_agent.png", "management_agent.png.png", "assets/academic_agent.png"],
-    "Transport Agent": ["transport_agent.png.png", "transport_agent.png", "management_agent.png.png", "assets/transport_agent.png"],
-    "Principal / Staff Agent": ["principal_agent.png.png", "staff_agent.png.png", "management_agent.png.png", "assets/management_agent.png"],
+    "Admission Agent": ["admission_agent.png.png", "admission_agent.png", "management_agent.png.png"],
+    "Library Agent": ["library_agent.png.png", "library_agent.png", "management_agent.png.png"],
+    "Academic Agent": ["academic_agent.png.png", "academic_agent.png", "management_agent.png.png"],
+    "Transport Agent": ["transport_agent.png.png", "transport_agent.png", "management_agent.png.png"],
+    "Principal / Staff Agent": ["principal_agent.png.png", "staff_agent.png.png", "management_agent.png.png"],
 }
 
 
@@ -384,11 +376,10 @@ def extract_subject_label(q: str):
 
 
 def format_student_report(st_rec: dict) -> str:
-    subj_lines = []
-    for sub, sc in st_rec["subjects"].items():
-        subj_lines.append(
-            f"  - {sub}: FA1={sc['FA1']}/25, FA2={sc['FA2']}/25, FA3={sc['FA3']}/25, SA1={sc['SA1']}/100 => {sc['total']}/{sc['max']}"
-        )
+    subj_lines = [
+        f"  - {sub}: FA1={sc['FA1']}/25, FA2={sc['FA2']}/25, FA3={sc['FA3']}/25, SA1={sc['SA1']}/100 => {sc['total']}/{sc['max']}"
+        for sub, sc in st_rec["subjects"].items()
+    ]
     short_note = (
         f"Shortfall: {st_rec['attendance_shortfall_pct']}% (Required for Final Exam: {st_rec['required_final_att_pct']}%)"
         if st_rec["attendance_shortfall_pct"] > 0
@@ -414,6 +405,9 @@ if "leave_requests" not in st.session_state:
         {"id": "LV-101", "student": "Ayaan (UKG-A)", "type": "Half-Day", "date": "2026-12-29", "reason": "Doctor appointment", "status": "Pending"}
     ]
 
+if "scroll_nonce" not in st.session_state:
+    st.session_state.scroll_nonce = 0
+
 
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
@@ -423,14 +417,12 @@ def route_query(query: str, db: dict):
     rc_map = db.get("report_cards", DEFAULT_DB["report_cards"])
     cls_label = extract_class_label(q)
 
-    # Student-specific report card / attendance lookup
     for cls_name, students in rc_map.items():
         for st_rec in students:
             base_n = st_rec["name"].split(" (")[0].lower()
             if base_n in q and any(w in q for w in ["report", "card", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
                 return "Academic Agent", format_student_report(st_rec)
 
-    # Class-wise FA1/FA2/FA3/SA1 report card & attendance
     if any(w in q for w in ["report card", "fa1", "fa2", "fa3", "sa1", "attendance", "final exam", "marks"]):
         target_cls = cls_label or "Class 10"
         students = rc_map.get(target_cls, [])
@@ -440,7 +432,6 @@ def route_query(query: str, db: dict):
         ]
         return "Academic Agent", f"{target_cls} FA1, FA2, FA3 & SA1 Report Cards (10 Students):\n" + "\n".join(lines)
 
-    # Library routing
     library_items = db.get("library", DEFAULT_DB["library"])
     if any(k in q for k in ["library", "book", "books", "reader", "rack", "row", "col", "issue"]):
         subj = extract_subject_label(q)
@@ -457,7 +448,6 @@ def route_query(query: str, db: dict):
         ]
         return "Library Agent", "\n".join(out)
 
-    # Fees routing
     fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
     if any(k in q for k in ["fee", "fees", "due", "discount"]):
         c = cls_label or "Class 10"
@@ -469,17 +459,15 @@ def route_query(query: str, db: dict):
         )
         return "Admission Agent", f"Due Date: Har mahine ki 10th tarikh\n\n{table_md}"
 
-    # Principal / Staff
     if "principal" in q:
         p = db["principal"]
         return "Principal / Staff Agent", f"Name: {p['name']}\nQualification: {p['qualification']}\nEmail: {p['email']}\nContact: {p['contact']}"
 
-    # Bus
     if "bus" in q:
         b = db["transport"]["Bus 1"]
         return "Transport Agent", f"Bus 1 Driver: {b['driver']} | Incharge: {b['incharge']}"
 
-    return "Management Agent", "Main Management Agent hoon. Aap kisi bhi class (Nursery–Class 10) ke FA1/FA2/FA3/SA1 report card, attendance, library books, ya fees pooch sakti hain."
+    return "Management Agent", "Main Management Agent hoon. Kisi bhi class (Nursery–Class 10) ke FA1/FA2/FA3/SA1 report cards, attendance, library, ya fees pooch sakti hain."
 
 
 db = load_knowledge()
@@ -489,30 +477,31 @@ if "messages" not in st.session_state:
     ]
 
 logo_uri = img_to_uri(["supssac.png", "assets/supssac.png", "school_logo.png"]) or fallback_logo_uri()
-st.markdown(
-    f'<div class="hero-card"><div class="hero-left"><img class="hero-logo" src="{logo_uri}" alt="Logo" /><div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{html.escape(db["school"])}</div></div></div><div class="hero-pill">130 Student Report Cards Ready</div></div>',
-    unsafe_allow_html=True,
-)
-
 latest = st.session_state.messages[-1]
 active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agent"
 desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"])) or fallback_logo_uri()
 safe_speech = json.dumps(latest["text"][:260])
 
+# Fixed / Sticky Header + Agent Desk + Sub-Agents
+st.markdown('<div class="sticky-top-wrap">', unsafe_allow_html=True)
+st.markdown(
+    f'<div class="hero-card"><div class="hero-left"><img class="hero-logo" src="{logo_uri}" alt="Logo" /><div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{html.escape(db["school"])}</div></div></div><div class="hero-pill">130 Student Report Cards Ready</div></div>',
+    unsafe_allow_html=True,
+)
+
 components.html(
     f"""
-<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:18px;">
-  <img id="desk-img" src="{desk_uri}" style="width:84px;height:84px;border-radius:16px;background:#fff;padding:4px;object-fit:contain;" />
+<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:14px;">
+  <img id="desk-img" src="{desk_uri}" style="width:62px;height:62px;border-radius:14px;background:#fff;padding:3px;object-fit:contain;" />
   <div style="flex:1;">
-    <div style="font-size:19px;font-weight:800;">{html.escape(active_agent)}</div>
-    <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
-      <span id="st-badge" style="font-size:12px;padding:4px 12px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
-      <button onclick="speakNow()" style="font-size:12px;padding:6px 14px;border:none;border-radius:9px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
+    <div style="font-size:17px;font-weight:800;">{html.escape(active_agent)}</div>
+    <div style="margin-top:5px;display:flex;gap:8px;align-items:center;">
+      <span id="st-badge" style="font-size:11.5px;padding:3px 10px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
+      <button onclick="speakNow()" style="font-size:11.5px;padding:4px 12px;border:none;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
     </div>
   </div>
 </div>
 <script>
-const img = document.getElementById("desk-img");
 const badge = document.getElementById("st-badge");
 const txt = {safe_speech};
 function speakNow() {{
@@ -525,7 +514,7 @@ function speakNow() {{
 }}
 </script>
 """,
-    height=128,
+    height=96,
 )
 
 sub_agents = [
@@ -544,8 +533,11 @@ for col, (short_label, agent_key, q_text) in zip(cols, sub_agents):
             st.session_state.messages.append({"agent": "You", "text": q_text})
             ag, rep = route_query(q_text, db)
             st.session_state.messages.append({"agent": ag, "text": rep})
+            st.session_state.scroll_nonce += 1
             st.rerun()
+st.markdown("</div>", unsafe_allow_html=True)
 
+# Chat messages
 for msg in st.session_state.messages:
     agent = msg["agent"]
     if agent == "You":
@@ -558,6 +550,9 @@ for msg in st.session_state.messages:
         else:
             st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(msg["text"])}</div></div></div>', unsafe_allow_html=True)
 
+st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
+
+# Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance
 with st.expander("Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance (10 Students / Class)", expanded=False):
     rc_classes = list(db["report_cards"].keys())
     sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1)
@@ -577,6 +572,7 @@ with st.expander("Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance (10 S
         })
     st.dataframe(rows, use_container_width=True, hide_index=True)
 
+# Parent Fee Ledger & Leave Approval Desk
 with st.expander("Parent Fee Ledger & Leave Approval Desk", expanded=False):
     tab_fee, tab_leave = st.tabs(["Student Fee Ledger", "Leave Request & Approval"])
     with tab_fee:
@@ -622,14 +618,47 @@ with st.expander("Parent Fee Ledger & Leave Approval Desk", expanded=False):
                 st.session_state.leave_requests[idx]["status"] = "Rejected"
                 st.rerun()
 
+# Chat Input + Clear Chat Button
 with st.form("chat_form", clear_on_submit=True):
-    in_col, av_col, btn_col = st.columns([8, 1, 1.5])
-    user_query = in_col.text_input("Question", value="", placeholder="", label_visibility="collapsed")
+    in_col, av_col, btn_col, clr_col = st.columns([7, 0.9, 1.3, 1.5])
+    user_query = in_col.text_input("Question", value="", placeholder="Apna sawal likhein...", label_visibility="collapsed")
     av_col.markdown(f'<div class="input-avatar"><img src="{desk_uri}" /></div>', unsafe_allow_html=True)
     submitted = btn_col.form_submit_button("Send", use_container_width=True)
+    clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
+
+if clear_clicked:
+    st.session_state.messages = [
+        {"agent": "Management Agent", "text": "Assalamu Alaikum! Nursery–Class 10 ke FA1, FA2, FA3, SA1 report cards, attendance (75% final exam rule), library, fees, aur leave approval sab ready hain."}
+    ]
+    st.session_state.scroll_nonce += 1
+    st.rerun()
 
 if submitted and user_query.strip():
     st.session_state.messages.append({"agent": "You", "text": user_query.strip()})
     ag, rep = route_query(user_query.strip(), db)
     st.session_state.messages.append({"agent": ag, "text": rep})
+    st.session_state.scroll_nonce += 1
     st.rerun()
+
+# Auto-scroll to latest answer after each turn
+components.html(
+    f"""
+<script>
+(function() {{
+  const nonce = {st.session_state.scroll_nonce};
+  function scrollToBottom() {{
+    try {{
+      const doc = window.parent.document;
+      const anchor = doc.getElementById("chat-bottom");
+      if (anchor) {{
+        anchor.scrollIntoView({{ behavior: "smooth", block: "end" }});
+      }}
+    }} catch (e) {{}}
+  }}
+  setTimeout(scrollToBottom, 120);
+  setTimeout(scrollToBottom, 350);
+}})();
+</script>
+""",
+    height=0,
+)
