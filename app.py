@@ -26,6 +26,22 @@ st.set_page_config(
 
 WELCOME_GREETING = "Assalamu Alaikum! Welcome to Sultan-ul-Uloom High School."
 
+CLASS_TEACHERS = {
+    "Nursery": "Ms. Farhana Begum",
+    "LKG": "Mrs. Rubina Sultana",
+    "UKG": "Mrs. Tasneem Fatima",
+    "Class 1": "Ms. Nazia Parveen",
+    "Class 2": "Mrs. Salma Siddiqui",
+    "Class 3": "Ms. Mehnaz Begum",
+    "Class 4": "Mrs. Shagufta Khan",
+    "Class 5": "Mr. Irfan Ahmed",
+    "Class 6": "Mrs. Yasmeen Ali",
+    "Class 7": "Mr. Sohail Qureshi",
+    "Class 8": "Mrs. Kahkashan Mirza",
+    "Class 9": "Mr. Nadeem Siddiqui",
+    "Class 10": "Mrs. Humera Fatima",
+}
+
 st.markdown(
     """
 <style>
@@ -177,6 +193,15 @@ footer { visibility: hidden !important; }
   max-width: 75%; background: #1d4ed8; color: #ffffff;
   border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px;
   box-shadow: 0 3px 10px rgba(29, 78, 216, 0.18); word-break: break-word;
+}
+.leave-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #15803d;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 12.5px;
 }
 .stButton > button, .stFormSubmitButton > button {
   background-color: #dc2626 !important;
@@ -564,13 +589,14 @@ def fallback_logo_uri():
 
 
 def extract_class_label(q: str):
-    if "nursery" in q or "nusrsery" in q:
+    q_low = (q or "").lower()
+    if "nursery" in q_low or "nusrsery" in q_low:
         return "Nursery"
-    if "ukg" in q:
+    if "ukg" in q_low:
         return "UKG"
-    if "lkg" in q:
+    if "lkg" in q_low:
         return "LKG"
-    m = re.search(r"\b(?:class\s*)?(10|[1-9])(?:st|nd|rd|th)?\b", q)
+    m = re.search(r"\b(?:class\s*)?(10|[1-9])(?:st|nd|rd|th)?\b", q_low)
     if m:
         return f"Class {m.group(1)}"
     return None
@@ -588,6 +614,24 @@ def extract_subject_label(q: str):
     if "urdu" in q:
         return "Urdu"
     return None
+
+
+def decide_leave_authority(student_text: str, leave_type: str, days: int, reason: str, db: dict):
+    cls_label = extract_class_label(student_text) or "Class 1"
+    class_teacher = CLASS_TEACHERS.get(cls_label, "Class Teacher")
+    principal_name = db["principal"]["name"]
+
+    reason_low = (reason or "").lower()
+    if days >= 3 or "medical" in reason_low or "hospital" in reason_low or "marriage" in reason_low:
+        authority = f"Principal ({principal_name})"
+        status = "Approved by Principal"
+        note = "3+ days / special leave routed to Principal."
+    else:
+        authority = f"Class Teacher ({class_teacher}) — {cls_label}"
+        status = "Approved by Class Teacher"
+        note = "Routed to student's Class Teacher."
+
+    return cls_label, authority, status, note
 
 
 def format_student_report(st_rec: dict) -> str:
@@ -617,7 +661,17 @@ if "fee_ledger" not in st.session_state:
 
 if "leave_requests" not in st.session_state:
     st.session_state.leave_requests = [
-        {"id": "LV-101", "student": "Ayaan (UKG-A)", "type": "Half-Day", "date": "2026-12-29", "reason": "Doctor appointment", "status": "Pending"}
+        {
+            "id": "LV-101",
+            "student": "Ayaan (UKG-A)",
+            "class": "UKG",
+            "type": "Half-Day",
+            "days": 1,
+            "date": "2026-12-29",
+            "reason": "Doctor appointment",
+            "approver": "Class Teacher (Mrs. Tasneem Fatima) — UKG",
+            "status": "Approved by Class Teacher",
+        }
     ]
 
 if "scroll_nonce" not in st.session_state:
@@ -630,6 +684,17 @@ def route_query(query: str, db: dict):
         return "Management Agent", WELCOME_GREETING
 
     cls_label = extract_class_label(q)
+
+    if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
+        target_cls = cls_label or "Class 1"
+        ct = CLASS_TEACHERS.get(target_cls, "Class Teacher")
+        return (
+            "Principal / Staff Agent",
+            f"Leave Desk ({target_cls}):\n"
+            f"• 1–2 din ki leave Class Teacher ({ct}) approve karti/karte hain.\n"
+            f"• 3+ din ya medical/special leave Principal ({db['principal']['name']}) approve karti hain.\n"
+            f"• Right panel ke Leave tab mein form fill karein — automatic approval assign hoga."
+        )
 
     if any(k in q for k in ["uniform", "unifrom", "dress", "tie", "belt", "shoes", "socks", "kit"]):
         target_cls = cls_label or "Class 1"
@@ -902,30 +967,53 @@ map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
 
     with tab_leave:
         with st.form("leave_req_form", clear_on_submit=True):
-            lv_student = st.text_input("Student Name & Class", placeholder="e.g. Hina (3-B)")
-            lv_type = st.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
+            lv_student = st.text_input("Student Name & Class", placeholder="e.g. Syed Ahmad (Class 5)")
+            c_type, c_days = st.columns([2, 1])
+            lv_type = c_type.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
+            lv_days = c_days.number_input("Days", min_value=1, max_value=30, value=1, step=1)
             lv_date = st.text_input("Date", value="2026-12-29")
-            lv_reason = st.text_input("Reason", placeholder="e.g. Fever")
+            lv_reason = st.text_input("Reason", placeholder="e.g. Fever / Medical")
             lv_submit = st.form_submit_button("Submit Leave Request", use_container_width=True)
+
         if lv_submit and lv_student.strip():
-            st.session_state.leave_requests.append({
-                "id": f"LV-{101 + len(st.session_state.leave_requests)}",
-                "student": lv_student.strip(),
+            student_clean = lv_student.strip()
+            reason_clean = lv_reason.strip() or "Not specified"
+            cls_lbl, authority, status, note = decide_leave_authority(
+                student_clean, lv_type, int(lv_days), reason_clean, db
+            )
+            req_id = f"LV-{101 + len(st.session_state.leave_requests)}"
+            st.session_state.leave_requests.insert(0, {
+                "id": req_id,
+                "student": student_clean,
+                "class": cls_lbl,
                 "type": lv_type,
+                "days": int(lv_days),
                 "date": lv_date.strip() or "2026-12-29",
-                "reason": lv_reason.strip() or "Not specified",
-                "status": "Pending",
+                "reason": reason_clean,
+                "approver": authority,
+                "status": status,
             })
+            st.session_state.messages.append({
+                "agent": "Principal / Staff Agent",
+                "text": (
+                    f"Leave {req_id} processed for {student_clean} ({lv_type}, {int(lv_days)} day(s))\n"
+                    f"• Decision: {status}\n"
+                    f"• Authority: {authority}\n"
+                    f"• Note: {note}"
+                ),
+            })
+            st.session_state.scroll_nonce += 1
             st.rerun()
-        for idx, req in enumerate(st.session_state.leave_requests):
-            st.write(f"**{req['id']}** — {req['student']} | {req['type']} ({req['date']}) | **{req['status']}**")
-            b1, b2 = st.columns(2)
-            if b1.button("Approve", key=f"app_{idx}", use_container_width=True):
-                st.session_state.leave_requests[idx]["status"] = "Approved"
-                st.rerun()
-            if b2.button("Reject", key=f"rej_{idx}", use_container_width=True):
-                st.session_state.leave_requests[idx]["status"] = "Rejected"
-                st.rerun()
+
+        for req in st.session_state.leave_requests:
+            st.markdown(
+                f'<div class="leave-card">'
+                f'<b>{html.escape(req["id"])}</b> — {html.escape(req["student"])} ({html.escape(req["type"])}, {req["days"]}d)<br/>'
+                f'Date: {html.escape(req["date"])} | Reason: {html.escape(req["reason"])}<br/>'
+                f'<b>{html.escape(req["status"])}</b> by <i>{html.escape(req["approver"])}</i>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
 
     st.markdown("</div>", unsafe_allow_html=True)
 
