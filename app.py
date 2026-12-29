@@ -378,30 +378,102 @@ DEFAULT_DB = {
     "report_cards": build_report_cards(),
     "transport": {
         "Bus 1": {
-            "route": "School (Syed Ali Chabutra) -> Mehdipatnam -> Tolichowki -> Hashamabad -> Bandlaguda X Roads",
+            "route": "School (Syed Ali Chabutra) <-> Mehdipatnam <-> Tolichowki <-> Hashamabad <-> Bandlaguda X Roads",
             "driver_name": "Mr. Mohammed Rafiq",
             "driver_phone": "+91 98480 30101",
             "incharge_name": "Mrs. Shabana Kausar",
             "incharge_phone": "+91 98480 20104",
             "stops": [
-                {"place": "Sultan-ul-Uloom School (Start)", "time": "3:15 PM", "lat": 17.3765, "lng": 78.4585, "students_dropped": []},
-                {"place": "Mehdipatnam X Roads", "time": "3:30 PM", "lat": 17.3959, "lng": 78.4312, "students_dropped": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"]},
-                {"place": "Tolichowki", "time": "3:42 PM", "lat": 17.3984, "lng": 78.4126, "students_dropped": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"]},
-                {"place": "Hashamabad", "time": "3:58 PM", "lat": 17.3398, "lng": 78.4748, "students_dropped": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"]},
-                {"place": "Bandlaguda X Roads (End)", "time": "4:12 PM", "lat": 17.3195, "lng": 78.4867, "students_dropped": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"]},
+                {
+                    "place": "Bandlaguda X Roads",
+                    "pickup_time": "7:15 AM",
+                    "students_picked": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"],
+                    "drop_time": "4:12 PM",
+                    "students_dropped": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"],
+                    "lat": 17.3195,
+                    "lng": 78.4867,
+                },
+                {
+                    "place": "Hashamabad",
+                    "pickup_time": "7:28 AM",
+                    "students_picked": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"],
+                    "drop_time": "3:58 PM",
+                    "students_dropped": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"],
+                    "lat": 17.3398,
+                    "lng": 78.4748,
+                },
+                {
+                    "place": "Tolichowki",
+                    "pickup_time": "7:45 AM",
+                    "students_picked": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"],
+                    "drop_time": "3:42 PM",
+                    "students_dropped": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"],
+                    "lat": 17.3984,
+                    "lng": 78.4126,
+                },
+                {
+                    "place": "Mehdipatnam X Roads",
+                    "pickup_time": "7:58 AM",
+                    "students_picked": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"],
+                    "drop_time": "3:30 PM",
+                    "students_dropped": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"],
+                    "lat": 17.3959,
+                    "lng": 78.4312,
+                },
+                {
+                    "place": "Sultan-ul-Uloom School",
+                    "pickup_time": "8:15 AM (Reach)",
+                    "students_picked": [],
+                    "drop_time": "3:15 PM (Start)",
+                    "students_dropped": [],
+                    "lat": 17.3765,
+                    "lng": 78.4585,
+                },
             ],
         },
         "Bus 2": {
-            "route": "School (Syed Ali Chabutra) -> Bahadurpura -> Chandrayangutta -> Barkas",
+            "route": "School (Syed Ali Chabutra) <-> Bahadurpura <-> Chandrayangutta <-> Barkas",
             "driver_name": "Mr. Abdul Kareem",
             "driver_phone": "+91 98480 30102",
             "incharge_name": "Ms. Asma Siddiqua",
             "incharge_phone": "+91 98480 20108",
             "stops": [
-                {"place": "Sultan-ul-Uloom School (Start)", "time": "3:15 PM", "lat": 17.3765, "lng": 78.4585, "students_dropped": []},
-                {"place": "Bahadurpura", "time": "3:28 PM", "lat": 17.3616, "lng": 78.4557, "students_dropped": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"]},
-                {"place": "Chandrayangutta", "time": "3:45 PM", "lat": 17.3217, "lng": 78.4789, "students_dropped": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"]},
-                {"place": "Barkas (End)", "time": "3:58 PM", "lat": 17.3168, "lng": 78.4998, "students_dropped": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"]},
+                {
+                    "place": "Barkas",
+                    "pickup_time": "7:20 AM",
+                    "students_picked": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"],
+                    "drop_time": "3:58 PM",
+                    "students_dropped": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"],
+                    "lat": 17.3168,
+                    "lng": 78.4998,
+                },
+                {
+                    "place": "Chandrayangutta",
+                    "pickup_time": "7:34 AM",
+                    "students_picked": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"],
+                    "drop_time": "3:45 PM",
+                    "students_dropped": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"],
+                    "lat": 17.3217,
+                    "lng": 78.4789,
+                },
+                {
+                    "place": "Bahadurpura",
+                    "pickup_time": "7:52 AM",
+                    "students_picked": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"],
+                    "drop_time": "3:28 PM",
+                    "students_dropped": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"],
+                    "lat": 17.3616,
+                    "lng": 78.4557,
+                },
+                {
+                    "place": "Sultan-ul-Uloom School",
+                    "pickup_time": "8:10 AM (Reach)",
+                    "students_picked": [],
+                    "drop_time": "3:15 PM (Start)",
+                    "students_dropped": [],
+                    "lat": 17.3765,
+                    "lng": 78.4585,
+                },
             ],
         },
     },
@@ -421,15 +493,22 @@ def build_gmaps_url(bus_info: dict) -> str:
 
 def format_bus_details(bus_name: str, bus_info: dict) -> str:
     lines = [
-        f"{bus_name} Details:",
+        f"{bus_name} Details (Pick-up & Drop-off):",
         f"• Route: {bus_info['route']}",
         f"• Driver: {bus_info['driver_name']} ({bus_info['driver_phone']})",
         f"• Incharge Teacher: {bus_info['incharge_name']} ({bus_info['incharge_phone']})",
-        "• Stops & Drop-off Details (School se Start):",
+        "• Stops, Pick-up & Drop-off Details:",
     ]
     for stp in bus_info["stops"]:
-        dropped = ", ".join(stp["students_dropped"]) if stp["students_dropped"] else "No drop-off (Start)"
-        lines.append(f"  - {stp['place']} ({stp['time']}) -> Dropped: {dropped}")
+        picked = ", ".join(stp.get("students_picked", [])) if stp.get("students_picked") else "School Reach"
+        dropped = ", ".join(stp.get("students_dropped", [])) if stp.get("students_dropped") else "School Start"
+        p_time = stp.get("pickup_time", "-")
+        d_time = stp.get("drop_time", stp.get("time", "-"))
+        lines.append(
+            f"  - {stp['place']}\n"
+            f"    • Pick-up ({p_time}): {picked}\n"
+            f"    • Drop-off ({d_time}): {dropped}"
+        )
     lines.append(f"• Google Maps Route: {build_gmaps_url(bus_info)}")
     return "\n".join(lines)
 
@@ -557,7 +636,7 @@ def route_query(query: str, db: dict):
         return "Admission Agent", format_uniform_details(target_cls)
 
     transport_map = db.get("transport", DEFAULT_DB["transport"])
-    if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup"]):
+    if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup", "pick up"]):
         if "bus 2" in q or "bus2" in q:
             return "Transport Agent", format_bus_details("Bus 2", transport_map["Bus 2"])
         if "bus 1" in q or "bus1" in q:
@@ -740,9 +819,11 @@ with right_col:
         )
         stop_rows = [
             {
-                "Stop": s["place"],
-                "Time": s["time"],
-                "Dropped": ", ".join(s["students_dropped"]) if s["students_dropped"] else "Start",
+                "Stop / Place": s["place"],
+                "Pick-up Time": s.get("pickup_time", "-"),
+                "Students Picked Up": ", ".join(s.get("students_picked", [])) if s.get("students_picked") else "School Reach",
+                "Drop-off Time": s.get("drop_time", s.get("time", "-")),
+                "Students Dropped": ", ".join(s.get("students_dropped", [])) if s.get("students_dropped") else "School Start",
             }
             for s in b_info["stops"]
         ]
@@ -763,8 +844,15 @@ L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
 const latlngs = stops.map(s => [s.lat, s.lng]);
 L.polyline(latlngs, {{ color: "#1d4ed8", weight: 4 }}).addTo(map);
 stops.forEach((s, idx) => {{
-  const dropped = s.students_dropped.length ? s.students_dropped.join(", ") : "School Start";
-  L.marker([s.lat, s.lng]).addTo(map).bindPopup(`<b>${{idx+1}}. ${{s.place}}</b><br/>Time: ${{s.time}}<br/>Dropped: ${{dropped}}`);
+  const picked = (s.students_picked && s.students_picked.length) ? s.students_picked.join(", ") : "School Reach";
+  const dropped = (s.students_dropped && s.students_dropped.length) ? s.students_dropped.join(", ") : "School Start";
+  const pTime = s.pickup_time || "-";
+  const dTime = s.drop_time || s.time || "-";
+  L.marker([s.lat, s.lng]).addTo(map).bindPopup(
+    `<b>${{idx+1}}. ${{s.place}}</b><br/>` +
+    `<b>Pick-up (${{pTime}}):</b> ${{picked}}<br/>` +
+    `<b>Drop-off (${{dTime}}):</b> ${{dropped}}`
+  );
 }});
 map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
 </script>
