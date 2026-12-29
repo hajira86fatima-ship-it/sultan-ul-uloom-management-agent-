@@ -40,34 +40,77 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 footer { visibility: hidden !important; }
 .block-container {
-  max-width: 1280px !important;
+  max-width: 1320px !important;
   width: 100% !important;
-  padding: 0.6rem 1rem 3rem 1rem !important;
+  padding: 0.55rem 1rem 2.5rem 1rem !important;
 }
-.hero-card {
+.top-header-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 16px;
   background: #ffffff;
-  border: 1px solid #bfdbfe;
-  border-left: 6px solid #15803d;
+  border: 1.5px solid #bfdbfe;
+  border-left: 7px solid #15803d;
+  border-radius: 16px;
+  padding: 12px 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  margin-bottom: 12px;
+}
+.school-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1.6;
+}
+.school-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+.school-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.15;
+  margin: 0;
+}
+.school-addr {
+  font-size: 13px;
+  color: #334155;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.agent-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  color: #ffffff;
   border-radius: 14px;
-  padding: 10px 16px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-  margin-bottom: 10px;
+  padding: 8px 14px;
+  min-width: 280px;
+  flex-shrink: 0;
 }
-.hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.hero-logo {
-  width: 48px; height: 48px; object-fit: contain;
-  border-radius: 10px; background: #ffffff; padding: 3px; border: 1px solid #cbd5e1;
+.agent-side img {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+  object-fit: cover;
+  object-position: top center;
 }
-.hero-title { font-size: 19px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.15; }
-.hero-sub { font-size: 12px; color: #475569; margin-top: 2px; }
-.hero-pill {
-  background: #dcfce7; color: #166534; font-weight: 700; font-size: 11px;
-  padding: 4px 11px; border-radius: 999px; border: 1px solid #86efac; white-space: nowrap;
+.agent-side-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 .sub-agent-card {
   background: #ffffff;
@@ -499,7 +542,6 @@ def route_query(query: str, db: dict):
 
     cls_label = extract_class_label(q)
 
-    # Uniform / Dress routing (handles typos like 'unifrom')
     if any(k in q for k in ["uniform", "unifrom", "dress", "tie", "belt", "shoes", "socks", "kit"]):
         target_cls = cls_label or "Class 1"
         return "Admission Agent", format_uniform_details(target_cls)
@@ -573,42 +615,53 @@ active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agen
 desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"])) or fallback_logo_uri()
 safe_speech = json.dumps(latest["text"][:260])
 
+school_full = db.get("school", DEFAULT_DB["school"])
+if "," in school_full:
+    school_title, school_addr = [p.strip() for p in school_full.split(",", 1)]
+else:
+    school_title, school_addr = school_full, "Hyderabad"
+
+# Top Header: School Name (Left) + Management Agent (Right)
 st.markdown(
-    f'<div class="hero-card"><div class="hero-left"><img class="hero-logo" src="{logo_uri}" alt="Logo" /><div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{html.escape(db["school"])}</div></div></div><div class="hero-pill">130 Student Report Cards Ready</div></div>',
+    f"""
+<div class="top-header-card">
+  <div class="school-side">
+    <img class="school-logo" src="{logo_uri}" alt="Logo" />
+    <div>
+      <div class="school-name">{html.escape(school_title)}</div>
+      <div class="school-addr">{html.escape(school_addr)}</div>
+    </div>
+  </div>
+  <div class="agent-side">
+    <img src="{desk_uri}" alt="Agent" />
+    <div>
+      <div class="agent-side-title">{html.escape(active_agent)}</div>
+      <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
+        <span id="st-badge" style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;">Idle</span>
+        <button onclick="speakHeader()" style="font-size:10.5px;padding:2px 9px;border:none;border-radius:6px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function speakHeader() {{
+  const txt = {safe_speech};
+  const badge = document.getElementById("st-badge");
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.onstart = () => {{ if (badge) badge.textContent = "Speaking..."; }};
+  u.onend = u.onerror = () => {{ if (badge) badge.textContent = "Idle"; }};
+  window.speechSynthesis.speak(u);
+}}
+</script>
+""",
     unsafe_allow_html=True,
 )
 
 left_col, right_col = st.columns([1.85, 1.0], gap="medium")
 
 with left_col:
-    components.html(
-        f"""
-<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;">
-  <img src="{desk_uri}" style="width:46px;height:46px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;" />
-  <div style="flex:1;min-width:0;">
-    <div style="font-size:14.5px;font-weight:800;">{html.escape(active_agent)}</div>
-    <div style="margin-top:3px;display:flex;gap:8px;align-items:center;">
-      <span id="st-badge" style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
-      <button onclick="speakNow()" style="font-size:10.5px;padding:2px 9px;border:none;border-radius:6px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak</button>
-    </div>
-  </div>
-</div>
-<script>
-const badge = document.getElementById("st-badge");
-const txt = {safe_speech};
-function speakNow() {{
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(txt);
-  u.onstart = () => {{ badge.textContent = "Speaking..."; }};
-  u.onend = u.onerror = () => {{ badge.textContent = "Idle"; }};
-  window.speechSynthesis.speak(u);
-}}
-</script>
-""",
-        height=70,
-    )
-
     sub_agents = [
         ("Admission", "Admission Agent", "Class 10 fee"),
         ("Library", "Library Agent", "Class 6 english reader"),
@@ -628,7 +681,7 @@ function speakNow() {{
                 st.session_state.scroll_nonce += 1
                 st.rerun()
 
-    chat_box = st.container(height=410, border=True)
+    chat_box = st.container(height=420, border=True)
     with chat_box:
         for msg in st.session_state.messages:
             agent = msg["agent"]
