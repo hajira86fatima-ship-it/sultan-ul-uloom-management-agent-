@@ -34,21 +34,26 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   overflow-x: hidden !important;
   max-width: 100vw !important;
 }
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+.stApp, [data-testid="stAppViewContainer"] {
   background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
   color: #0f172a !important;
+}
+[data-testid="stHeader"] {
+  height: 2.6rem !important;
+  background: transparent !important;
 }
 footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 0.55rem 1rem 2.5rem 1rem !important;
+  padding: 2.8rem 1rem 2.5rem 1rem !important;
 }
 .top-header-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 14px;
   background: #ffffff;
   border: 1.5px solid #bfdbfe;
   border-left: 7px solid #15803d;
@@ -61,12 +66,12 @@ footer { visibility: hidden !important; }
   display: flex;
   align-items: center;
   gap: 14px;
-  min-width: 0;
-  flex: 1.6;
+  min-width: 240px;
+  flex: 1 1 420px;
 }
 .school-logo {
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   border-radius: 12px;
   background: #ffffff;
@@ -75,11 +80,13 @@ footer { visibility: hidden !important; }
   flex-shrink: 0;
 }
 .school-name {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 900;
   color: #0f172a;
-  line-height: 1.15;
+  line-height: 1.18;
   margin: 0;
+  white-space: normal;
+  word-break: break-word;
 }
 .school-addr {
   font-size: 13px;
@@ -95,17 +102,20 @@ footer { visibility: hidden !important; }
   color: #ffffff;
   border-radius: 14px;
   padding: 8px 14px;
-  min-width: 280px;
-  flex-shrink: 0;
+  min-width: 240px;
+  max-width: 340px;
+  width: 100%;
+  flex: 0 1 320px;
 }
 .agent-side img {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 10px;
   background: #ffffff;
   padding: 2px;
   object-fit: cover;
   object-position: top center;
+  flex-shrink: 0;
 }
 .agent-side-title {
   font-size: 15px;
@@ -621,7 +631,6 @@ if "," in school_full:
 else:
     school_title, school_addr = school_full, "Hyderabad"
 
-# Top Header: School Name (Left) + Management Agent (Right)
 st.markdown(
     f"""
 <div class="top-header-card">
