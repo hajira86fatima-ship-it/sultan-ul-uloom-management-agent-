@@ -29,101 +29,111 @@ WELCOME_GREETING = "Assalamu Alaikum! Welcome to Sultan-ul-Uloom High School."
 st.markdown(
     """
 <style>
-html { scroll-behavior: smooth; }
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+  scroll-behavior: smooth;
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
   background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
   color: #0f172a !important;
 }
 footer { visibility: hidden !important; }
 .block-container {
-  max-width: 1160px !important;
-  padding-top: 0.75rem !important;
-  padding-bottom: 5.5rem !important;
-}
-.sticky-top-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 999;
-  background: rgba(238, 246, 255, 0.96);
-  backdrop-filter: blur(8px);
-  padding: 6px 0 8px 0;
-  border-bottom: 1px solid #cbd5e1;
-  margin-bottom: 14px;
+  max-width: 1280px !important;
+  width: 100% !important;
+  padding: 0.6rem 1rem 3rem 1rem !important;
 }
 .hero-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   background: #ffffff;
   border: 1px solid #bfdbfe;
   border-left: 6px solid #15803d;
-  border-radius: 18px;
-  padding: 12px 18px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   margin-bottom: 10px;
 }
-.hero-left { display: flex; align-items: center; gap: 14px; }
+.hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .hero-logo {
-  width: 62px; height: 62px; object-fit: contain;
-  border-radius: 14px; background: #ffffff; padding: 5px; border: 1px solid #cbd5e1;
+  width: 48px; height: 48px; object-fit: contain;
+  border-radius: 10px; background: #ffffff; padding: 3px; border: 1px solid #cbd5e1;
 }
-.hero-title { font-size: 23px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.15; }
-.hero-sub { font-size: 13px; color: #475569; margin-top: 3px; }
+.hero-title { font-size: 19px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.15; }
+.hero-sub { font-size: 12px; color: #475569; margin-top: 2px; }
 .hero-pill {
-  background: #dcfce7; color: #166534; font-weight: 700; font-size: 12px;
-  padding: 6px 13px; border-radius: 999px; border: 1px solid #86efac;
+  background: #dcfce7; color: #166534; font-weight: 700; font-size: 11px;
+  padding: 4px 11px; border-radius: 999px; border: 1px solid #86efac; white-space: nowrap;
 }
 .sub-agent-card {
   background: #ffffff;
   border: 1.5px solid #bfdbfe;
-  border-radius: 14px;
-  padding: 8px 6px 5px 6px;
+  border-radius: 10px;
+  padding: 5px 3px 3px 3px;
   text-align: center;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-  margin-bottom: 5px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  margin-bottom: 4px;
 }
 .sub-agent-card img {
-  width: 52px; height: 52px; border-radius: 50%;
+  width: 38px; height: 38px; border-radius: 50%;
   object-fit: cover; object-position: top center;
   border: 2px solid #1d4ed8; background: #f8fafc;
 }
-.sub-agent-name { font-size: 11.5px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+.sub-agent-name { font-size: 10.5px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+.panel-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+}
 .msg-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin: 14px 0;
-  scroll-margin-bottom: 140px;
+  gap: 10px;
+  margin: 10px 0;
 }
 .msg-row.user { justify-content: flex-end; }
 .avatar-ring {
-  width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%;
-  background: #ffffff; border: 2.5px solid #2563eb; overflow: hidden;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
+  width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
+  background: #ffffff; border: 2px solid #2563eb; overflow: hidden;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.16);
 }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .cloud-msg {
-  max-width: 86%; background: #ffffff; color: #0f172a;
-  border: 1.5px solid #93c5fd; border-radius: 22px 22px 22px 6px;
-  padding: 13px 18px; box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1);
-  white-space: pre-wrap;
+  max-width: 85%; background: #ffffff; color: #0f172a;
+  border: 1.5px solid #93c5fd; border-radius: 18px 18px 18px 4px;
+  padding: 10px 14px; box-shadow: 0 3px 10px rgba(30, 64, 175, 0.08);
+  white-space: pre-wrap; word-break: break-word;
 }
-.cloud-agent { font-size: 12px; font-weight: 800; color: #1d4ed8; margin-bottom: 4px; }
-.cloud-body { font-size: 15px; line-height: 1.55; color: #0f172a; }
+.cloud-agent { font-size: 11.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 2px; }
+.cloud-body { font-size: 14px; line-height: 1.5; color: #0f172a; }
 .user-msg {
-  max-width: 72%; background: #1d4ed8; color: #ffffff;
-  border-radius: 22px 22px 6px 22px; padding: 12px 18px; font-size: 15px;
-  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
+  max-width: 75%; background: #1d4ed8; color: #ffffff;
+  border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.18); word-break: break-word;
 }
 .stButton > button, .stFormSubmitButton > button {
   background-color: #dc2626 !important;
   color: #ffffff !important;
   border: none !important;
-  border-radius: 12px !important;
+  border-radius: 9px !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+  font-size: 12px !important;
+  padding: 0.4rem 0.5rem !important;
+  white-space: nowrap !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
   background-color: #b91c1c !important;
@@ -133,16 +143,15 @@ footer { visibility: hidden !important; }
   background: #ffffff !important;
   color: #0f172a !important;
   border: 1.5px solid #93c5fd !important;
-  border-radius: 12px !important;
+  border-radius: 9px !important;
 }
 .input-avatar {
-  width: 48px; height: 48px; border-radius: 50%;
+  width: 38px; height: 38px; border-radius: 50%;
   background: #ffffff; border: 2px solid #dc2626;
-  overflow: hidden; margin-top: 2px;
-  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+  overflow: hidden; margin: 2px auto 0 auto;
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-#chat-bottom { height: 12px; scroll-margin-bottom: 120px; }
+#chat-bottom { height: 6px; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -247,9 +256,50 @@ def build_report_cards():
     return report_cards
 
 
+UNIFORM_CATALOG = {
+    "Pre-Primary": {
+        "boys": "Sky blue shirt, navy blue shorts, school tie, belt, black shoes, navy socks",
+        "girls": "Sky blue tunic/pinafore with inner shirt or salwar-kameez, school tie, belt, black shoes, navy socks",
+        "sports": "House T-shirt + navy track pants (Wednesdays & Saturdays)",
+        "kit_price": 2200,
+    },
+    "Primary": {
+        "boys": "Sky blue shirt, navy blue trousers/shorts, school tie, ID card, belt, black shoes, navy socks",
+        "girls": "Sky blue kameez with navy salwar/dupatta (or tunic), school tie, belt, black shoes, navy socks",
+        "sports": "House T-shirt + navy track pants (Wednesdays & Saturdays)",
+        "kit_price": 2500,
+    },
+    "Upper": {
+        "boys": "Sky blue formal shirt, navy blue trousers, school tie, blazer (winter), belt, black shoes",
+        "girls": "Sky blue kameez, navy salwar & dupatta, school tie, blazer (winter), black shoes",
+        "sports": "House T-shirt + navy track pants (Wednesdays & Saturdays)",
+        "kit_price": 2800,
+    },
+}
+
+
+def get_uniform_band(cls_label: str) -> str:
+    if cls_label in ["Nursery", "LKG", "UKG"]:
+        return "Pre-Primary"
+    if cls_label in ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]:
+        return "Primary"
+    return "Upper"
+
+
+def format_uniform_details(cls_label: str) -> str:
+    band = get_uniform_band(cls_label)
+    u = UNIFORM_CATALOG[band]
+    return (
+        f"{cls_label} Uniform Details ({band} Wing):\n"
+        f"• Boys: {u['boys']}\n"
+        f"• Girls: {u['girls']}\n"
+        f"• Sports / PT Dress: {u['sports']}\n"
+        f"• Combo Kit Price: Rs.{u['kit_price']} (School Store / Admission Counter)"
+    )
+
+
 DEFAULT_DB = {
     "school": "Sultan-ul-Uloom High School, Syed Ali Chabutra, Hyderabad",
-    "school_coords": {"lat": 17.3765, "lng": 78.4585},
     "fees_table": {
         "Nursery": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
         "LKG": {"monthly": 1200, "yearly": 14400, "one_time_10pct_off": 12960},
@@ -275,7 +325,7 @@ DEFAULT_DB = {
     "report_cards": build_report_cards(),
     "transport": {
         "Bus 1": {
-            "route": "School (Syed Ali Chabutra) -> Mehdipatnam -> Tolichowki -> Bandlaguda X Roads",
+            "route": "School (Syed Ali Chabutra) -> Mehdipatnam -> Tolichowki -> Hashamabad -> Bandlaguda X Roads",
             "driver_name": "Mr. Mohammed Rafiq",
             "driver_phone": "+91 98480 30101",
             "incharge_name": "Mrs. Shabana Kausar",
@@ -325,7 +375,7 @@ def format_bus_details(bus_name: str, bus_info: dict) -> str:
         "• Stops & Drop-off Details (School se Start):",
     ]
     for stp in bus_info["stops"]:
-        dropped = ", ".join(stp["students_dropped"]) if stp["students_dropped"] else "No drop-off (Boarding/Start)"
+        dropped = ", ".join(stp["students_dropped"]) if stp["students_dropped"] else "No drop-off (Start)"
         lines.append(f"  - {stp['place']} ({stp['time']}) -> Dropped: {dropped}")
     lines.append(f"• Google Maps Route: {build_gmaps_url(bus_info)}")
     return "\n".join(lines)
@@ -447,7 +497,13 @@ def route_query(query: str, db: dict):
     if not q:
         return "Management Agent", WELCOME_GREETING
 
-    # Transport / Bus routing (checked first so it never falls back to Management Agent)
+    cls_label = extract_class_label(q)
+
+    # Uniform / Dress routing (handles typos like 'unifrom')
+    if any(k in q for k in ["uniform", "unifrom", "dress", "tie", "belt", "shoes", "socks", "kit"]):
+        target_cls = cls_label or "Class 1"
+        return "Admission Agent", format_uniform_details(target_cls)
+
     transport_map = db.get("transport", DEFAULT_DB["transport"])
     if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup"]):
         if "bus 2" in q or "bus2" in q:
@@ -458,8 +514,6 @@ def route_query(query: str, db: dict):
         return "Transport Agent", "\n\n".join(all_buses)
 
     rc_map = db.get("report_cards", DEFAULT_DB["report_cards"])
-    cls_label = extract_class_label(q)
-
     for cls_name, students in rc_map.items():
         for st_rec in students:
             base_n = st_rec["name"].split(" (")[0].lower()
@@ -506,9 +560,6 @@ def route_query(query: str, db: dict):
         p = db["principal"]
         return "Principal / Staff Agent", f"Name: {p['name']}\nQualification: {p['qualification']}\nEmail: {p['email']}\nContact: {p['contact']}"
 
-    if any(g in q for g in ["hi", "hello", "salam", "assalamu", "hey"]):
-        return "Management Agent", WELCOME_GREETING
-
     return "Management Agent", WELCOME_GREETING
 
 
@@ -522,22 +573,23 @@ active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agen
 desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"])) or fallback_logo_uri()
 safe_speech = json.dumps(latest["text"][:260])
 
-# Fixed / Sticky Header + Agent Desk + Sub-Agents
-st.markdown('<div class="sticky-top-wrap">', unsafe_allow_html=True)
 st.markdown(
     f'<div class="hero-card"><div class="hero-left"><img class="hero-logo" src="{logo_uri}" alt="Logo" /><div><div class="hero-title">Sultan-ul-Uloom High School</div><div class="hero-sub">{html.escape(db["school"])}</div></div></div><div class="hero-pill">130 Student Report Cards Ready</div></div>',
     unsafe_allow_html=True,
 )
 
-components.html(
-    f"""
-<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:14px;">
-  <img id="desk-img" src="{desk_uri}" style="width:62px;height:62px;border-radius:14px;background:#fff;padding:3px;object-fit:contain;" />
-  <div style="flex:1;">
-    <div style="font-size:17px;font-weight:800;">{html.escape(active_agent)}</div>
-    <div style="margin-top:5px;display:flex;gap:8px;align-items:center;">
-      <span id="st-badge" style="font-size:11.5px;padding:3px 10px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
-      <button onclick="speakNow()" style="font-size:11.5px;padding:4px 12px;border:none;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak Response</button>
+left_col, right_col = st.columns([1.85, 1.0], gap="medium")
+
+with left_col:
+    components.html(
+        f"""
+<div style="font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;">
+  <img src="{desk_uri}" style="width:46px;height:46px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;" />
+  <div style="flex:1;min-width:0;">
+    <div style="font-size:14.5px;font-weight:800;">{html.escape(active_agent)}</div>
+    <div style="margin-top:3px;display:flex;gap:8px;align-items:center;">
+      <span id="st-badge" style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:600;">Idle</span>
+      <button onclick="speakNow()" style="font-size:10.5px;padding:2px 9px;border:none;border-radius:6px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak</button>
     </div>
   </div>
 </div>
@@ -554,81 +606,100 @@ function speakNow() {{
 }}
 </script>
 """,
-    height=96,
-)
-
-sub_agents = [
-    ("Admission", "Admission Agent", "Class 10 fee"),
-    ("Library", "Library Agent", "Class 6 english reader"),
-    ("Academic", "Academic Agent", "Class 10 report card"),
-    ("Transport", "Transport Agent", "Bus 1 route"),
-    ("Principal", "Principal / Staff Agent", "Principal"),
-]
-cols = st.columns(len(sub_agents))
-for col, (short_label, agent_key, q_text) in zip(cols, sub_agents):
-    a_uri = img_to_uri(AGENT_ASSETS.get(agent_key, ["management_agent.png.png"])) or fallback_logo_uri()
-    with col:
-        st.markdown(f'<div class="sub-agent-card"><img src="{a_uri}" /><div class="sub-agent-name">{short_label}</div></div>', unsafe_allow_html=True)
-        if st.button(f"Ask {short_label}", key=f"sub_{short_label}", use_container_width=True):
-            st.session_state.messages.append({"agent": "You", "text": q_text})
-            ag, rep = route_query(q_text, db)
-            st.session_state.messages.append({"agent": ag, "text": rep})
-            st.session_state.scroll_nonce += 1
-            st.rerun()
-st.markdown("</div>", unsafe_allow_html=True)
-
-# Chat messages
-for msg in st.session_state.messages:
-    agent = msg["agent"]
-    if agent == "You":
-        st.markdown(f'<div class="msg-row user"><div class="user-msg">{html.escape(msg["text"])}</div></div>', unsafe_allow_html=True)
-    else:
-        uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"])) or fallback_logo_uri()
-        if "| Class |" in msg["text"]:
-            st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div></div></div>', unsafe_allow_html=True)
-            st.markdown(msg["text"])
-        else:
-            st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(msg["text"])}</div></div></div>', unsafe_allow_html=True)
-
-st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
-
-# Transport Route Map + Drop-off Log
-with st.expander("Transport Route Map, Driver/Incharge & Student Drop-off Log", expanded=False):
-    bus_names = list(db["transport"].keys())
-    sel_bus = st.selectbox("Select Bus", bus_names)
-    b_info = db["transport"][sel_bus]
-    gmaps_url = build_gmaps_url(b_info)
-    st.markdown(
-        f"**Route:** {b_info['route']}  \n"
-        f"**Driver:** {b_info['driver_name']} (`{b_info['driver_phone']}`)  \n"
-        f"**Incharge Teacher:** {b_info['incharge_name']} (`{b_info['incharge_phone']}`)  \n"
-        f"[Open Full Route in Google Maps]({gmaps_url})"
+        height=70,
     )
-    stop_rows = [
-        {
-            "Stop / Place": s["place"],
-            "Time": s["time"],
-            "Students Dropped Here": ", ".join(s["students_dropped"]) if s["students_dropped"] else "Start / Boarding",
-        }
-        for s in b_info["stops"]
-    ]
-    st.dataframe(stop_rows, use_container_width=True, hide_index=True)
 
-    stops_json = json.dumps(b_info["stops"])
-    components.html(
-        f"""
+    sub_agents = [
+        ("Admission", "Admission Agent", "Class 10 fee"),
+        ("Library", "Library Agent", "Class 6 english reader"),
+        ("Academic", "Academic Agent", "Class 10 report card"),
+        ("Transport", "Transport Agent", "Bus 1 route"),
+        ("Principal", "Principal / Staff Agent", "Principal"),
+    ]
+    scols = st.columns(len(sub_agents), gap="small")
+    for scol, (short_label, agent_key, q_text) in zip(scols, sub_agents):
+        a_uri = img_to_uri(AGENT_ASSETS.get(agent_key, ["management_agent.png.png"])) or fallback_logo_uri()
+        with scol:
+            st.markdown(f'<div class="sub-agent-card"><img src="{a_uri}" /><div class="sub-agent-name">{short_label}</div></div>', unsafe_allow_html=True)
+            if st.button(f"Ask {short_label}", key=f"sub_{short_label}", use_container_width=True):
+                st.session_state.messages.append({"agent": "You", "text": q_text})
+                ag, rep = route_query(q_text, db)
+                st.session_state.messages.append({"agent": ag, "text": rep})
+                st.session_state.scroll_nonce += 1
+                st.rerun()
+
+    chat_box = st.container(height=410, border=True)
+    with chat_box:
+        for msg in st.session_state.messages:
+            agent = msg["agent"]
+            if agent == "You":
+                st.markdown(f'<div class="msg-row user"><div class="user-msg">{html.escape(msg["text"])}</div></div>', unsafe_allow_html=True)
+            else:
+                uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"])) or fallback_logo_uri()
+                if "| Class |" in msg["text"]:
+                    st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div></div></div>', unsafe_allow_html=True)
+                    st.markdown(msg["text"])
+                else:
+                    st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(msg["text"])}</div></div></div>', unsafe_allow_html=True)
+        st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
+
+    with st.form("chat_form", clear_on_submit=True):
+        in_col, av_col, btn_col, clr_col = st.columns([5.8, 0.8, 1.4, 1.8], gap="small")
+        user_query = in_col.text_input("Question", value="", placeholder="Apna sawal likhein...", label_visibility="collapsed")
+        av_col.markdown(f'<div class="input-avatar"><img src="{desk_uri}" /></div>', unsafe_allow_html=True)
+        submitted = btn_col.form_submit_button("Send", use_container_width=True)
+        clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
+
+    if clear_clicked:
+        st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
+        st.session_state.scroll_nonce += 1
+        st.rerun()
+
+    if submitted and user_query.strip():
+        st.session_state.messages.append({"agent": "You", "text": user_query.strip()})
+        ag, rep = route_query(user_query.strip(), db)
+        st.session_state.messages.append({"agent": ag, "text": rep})
+        st.session_state.scroll_nonce += 1
+        st.rerun()
+
+with right_col:
+    st.markdown('<div class="panel-box"><div class="panel-title">School Tools & Records</div>', unsafe_allow_html=True)
+    tab_bus, tab_rc, tab_uni, tab_fee, tab_leave = st.tabs(["Transport", "Reports", "Uniform", "Fees", "Leave"])
+
+    with tab_bus:
+        bus_names = list(db["transport"].keys())
+        sel_bus = st.selectbox("Select Bus", bus_names, key="side_bus")
+        b_info = db["transport"][sel_bus]
+        gmaps_url = build_gmaps_url(b_info)
+        st.markdown(
+            f"**Driver:** {b_info['driver_name']} (`{b_info['driver_phone']}`)  \n"
+            f"**Incharge:** {b_info['incharge_name']} (`{b_info['incharge_phone']}`)  \n"
+            f"[Open Route in Google Maps]({gmaps_url})"
+        )
+        stop_rows = [
+            {
+                "Stop": s["place"],
+                "Time": s["time"],
+                "Dropped": ", ".join(s["students_dropped"]) if s["students_dropped"] else "Start",
+            }
+            for s in b_info["stops"]
+        ]
+        st.dataframe(stop_rows, use_container_width=True, hide_index=True)
+
+        stops_json = json.dumps(b_info["stops"])
+        components.html(
+            f"""
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<div id="bus-map" style="height:310px;width:100%;border-radius:14px;border:1px solid #cbd5e1;"></div>
+<div id="bus-map" style="height:240px;width:100%;border-radius:10px;border:1px solid #cbd5e1;"></div>
 <script>
 const stops = {stops_json};
 const map = L.map("bus-map").setView([stops[0].lat, stops[0].lng], 12);
 L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
-  maxZoom: 19,
-  attribution: "&copy; OpenStreetMap"
+  maxZoom: 19, attribution: "&copy; OpenStreetMap"
 }}).addTo(map);
 const latlngs = stops.map(s => [s.lat, s.lng]);
-L.polyline(latlngs, {{ color: "#1d4ed8", weight: 5 }}).addTo(map);
+L.polyline(latlngs, {{ color: "#1d4ed8", weight: 4 }}).addTo(map);
 stops.forEach((s, idx) => {{
   const dropped = s.students_dropped.length ? s.students_dropped.join(", ") : "School Start";
   L.marker([s.lat, s.lng]).addTo(map).bindPopup(`<b>${{idx+1}}. ${{s.place}}</b><br/>Time: ${{s.time}}<br/>Dropped: ${{dropped}}`);
@@ -636,55 +707,56 @@ stops.forEach((s, idx) => {{
 map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
 </script>
 """,
-        height=330,
-    )
+            height=255,
+        )
 
-# Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance
-with st.expander("Class-wise FA1, FA2, FA3 & SA1 Report Cards + Attendance (10 Students / Class)", expanded=False):
-    rc_classes = list(db["report_cards"].keys())
-    sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1)
-    rows = []
-    for s in db["report_cards"][sel_cls]:
-        sub_summary = " | ".join([f"{k}: {v['total']}/175" for k, v in s["subjects"].items()])
-        rows.append({
-            "Roll": s["roll"],
-            "Student Name": s["name"],
-            "Subjects (FA1+FA2+FA3+SA1)": sub_summary,
-            "Total Marks": f"{s['total_obtained']}/{s['total_max']}",
-            "Percentage": f"{s['percentage']}%",
-            "Attendance %": f"{s['attendance_pct']}%",
-            "Final Exam Req %": f"{s['required_final_att_pct']}%",
-            "Shortfall %": f"{s['attendance_shortfall_pct']}%",
-            "Status": s["attendance_status"],
-        })
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    with tab_rc:
+        rc_classes = list(db["report_cards"].keys())
+        sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1, key="side_rc")
+        rows = [
+            {
+                "Roll": s["roll"],
+                "Student": s["name"],
+                "Total": f"{s['total_obtained']}/{s['total_max']}",
+                "%": f"{s['percentage']}%",
+                "Att%": f"{s['attendance_pct']}%",
+                "Status": s["attendance_status"],
+            }
+            for s in db["report_cards"][sel_cls]
+        ]
+        st.dataframe(rows, use_container_width=True, hide_index=True)
 
-# Parent Fee Ledger & Leave Approval Desk
-with st.expander("Parent Fee Ledger & Leave Approval Desk", expanded=False):
-    tab_fee, tab_leave = st.tabs(["Student Fee Ledger", "Leave Request & Approval"])
+    with tab_uni:
+        uni_classes = ["Nursery", "LKG", "UKG"] + [f"Class {i}" for i in range(1, 11)]
+        sel_u_cls = st.selectbox("Select Class for Uniform", uni_classes, index=3, key="side_uni")
+        st.markdown(format_uniform_details(sel_u_cls).replace("\n", "  \n"))
+
     with tab_fee:
         student_key = st.selectbox(
             "Select Student",
             options=list(st.session_state.fee_ledger.keys()),
             format_func=lambda k: f"{st.session_state.fee_ledger[k]['name']} ({st.session_state.fee_ledger[k]['class']})",
+            key="side_fee",
         )
         rec = st.session_state.fee_ledger[student_key]
         paid_total = sum(amt for _, amt in rec["payments"])
         balance_due = max(rec["yearly_fee"] - paid_total, 0)
         dates_str = ", ".join([f"{dt}: Rs.{amt}" for dt, amt in rec["payments"]])
         st.markdown(
-            f"| Student | Class | Paid Dates & Amounts | Total Paid | Balance Due | Next Due Date |\n"
-            f"| :--- | :--- | :--- | :---: | :---: | :---: |\n"
-            f"| {rec['name']} | {rec['class']} | {dates_str} | Rs.{paid_total} | Rs.{balance_due} | {rec['next_due_date']} |"
+            f"**Class:** {rec['class']}  \n"
+            f"**Paid Dates:** {dates_str}  \n"
+            f"**Total Paid:** Rs.{paid_total}  \n"
+            f"**Balance Due:** Rs.{balance_due}  \n"
+            f"**Next Due:** {rec['next_due_date']}"
         )
+
     with tab_leave:
         with st.form("leave_req_form", clear_on_submit=True):
-            c1, c2, c3 = st.columns(3)
-            lv_student = c1.text_input("Student Name & Class", placeholder="e.g. Hina (3-B)")
-            lv_type = c2.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
-            lv_date = c3.text_input("Date", value="2026-12-29")
-            lv_reason = st.text_input("Reason", placeholder="e.g. Fever / Family emergency")
-            lv_submit = st.form_submit_button("Submit Leave Request")
+            lv_student = st.text_input("Student Name & Class", placeholder="e.g. Hina (3-B)")
+            lv_type = st.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
+            lv_date = st.text_input("Date", value="2026-12-29")
+            lv_reason = st.text_input("Reason", placeholder="e.g. Fever")
+            lv_submit = st.form_submit_button("Submit Leave Request", use_container_width=True)
         if lv_submit and lv_student.strip():
             st.session_state.leave_requests.append({
                 "id": f"LV-{101 + len(st.session_state.leave_requests)}",
@@ -696,42 +768,23 @@ with st.expander("Parent Fee Ledger & Leave Approval Desk", expanded=False):
             })
             st.rerun()
         for idx, req in enumerate(st.session_state.leave_requests):
-            rc1, rc2, rc3 = st.columns([6, 2, 2])
-            rc1.write(f"**{req['id']}** — {req['student']} | {req['type']} ({req['date']}) | {req['reason']} | Status: **{req['status']}**")
-            if rc2.button("Approve", key=f"app_{idx}"):
+            st.write(f"**{req['id']}** — {req['student']} | {req['type']} ({req['date']}) | **{req['status']}**")
+            b1, b2 = st.columns(2)
+            if b1.button("Approve", key=f"app_{idx}", use_container_width=True):
                 st.session_state.leave_requests[idx]["status"] = "Approved"
                 st.rerun()
-            if rc3.button("Reject", key=f"rej_{idx}"):
+            if b2.button("Reject", key=f"rej_{idx}", use_container_width=True):
                 st.session_state.leave_requests[idx]["status"] = "Rejected"
                 st.rerun()
 
-# Chat Input + Clear Chat Button
-with st.form("chat_form", clear_on_submit=True):
-    in_col, av_col, btn_col, clr_col = st.columns([7, 0.9, 1.3, 1.5])
-    user_query = in_col.text_input("Question", value="", placeholder="Apna sawal likhein...", label_visibility="collapsed")
-    av_col.markdown(f'<div class="input-avatar"><img src="{desk_uri}" /></div>', unsafe_allow_html=True)
-    submitted = btn_col.form_submit_button("Send", use_container_width=True)
-    clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
-if clear_clicked:
-    st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
-    st.session_state.scroll_nonce += 1
-    st.rerun()
-
-if submitted and user_query.strip():
-    st.session_state.messages.append({"agent": "You", "text": user_query.strip()})
-    ag, rep = route_query(user_query.strip(), db)
-    st.session_state.messages.append({"agent": ag, "text": rep})
-    st.session_state.scroll_nonce += 1
-    st.rerun()
-
-# Auto-scroll to latest answer after each turn
 components.html(
     f"""
 <script>
 (function() {{
   const nonce = {st.session_state.scroll_nonce};
-  function scrollToBottom() {{
+  function scrollChat() {{
     try {{
       const doc = window.parent.document;
       const anchor = doc.getElementById("chat-bottom");
@@ -740,8 +793,8 @@ components.html(
       }}
     }} catch (e) {{}}
   }}
-  setTimeout(scrollToBottom, 120);
-  setTimeout(scrollToBottom, 350);
+  setTimeout(scrollChat, 120);
+  setTimeout(scrollChat, 350);
 }})();
 </script>
 """,
