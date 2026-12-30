@@ -46,7 +46,6 @@ st.markdown(
     """
 <style>
 html, body, .stApp, [data-testid="stAppViewContainer"] {
-  scroll-behavior: smooth;
   overflow-x: hidden !important;
   max-width: 100vw !important;
 }
@@ -55,16 +54,19 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   color: #0f172a !important;
 }
 [data-testid="stHeader"] {
-  height: 2.6rem !important;
+  height: 2.5rem !important;
   background: transparent !important;
 }
 footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 2.8rem 1rem 2.5rem 1rem !important;
+  padding: 2.6rem 1rem 2.2rem 1rem !important;
 }
 .top-header-card {
+  position: sticky;
+  top: 2.5rem;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,7 +77,7 @@ footer { visibility: hidden !important; }
   border-left: 7px solid #15803d;
   border-radius: 16px;
   padding: 12px 18px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
   margin-bottom: 12px;
 }
 .school-side {
@@ -86,8 +88,8 @@ footer { visibility: hidden !important; }
   flex: 1 1 420px;
 }
 .school-logo {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   border-radius: 12px;
   background: #ffffff;
@@ -229,7 +231,6 @@ footer { visibility: hidden !important; }
   overflow: hidden; margin: 2px auto 0 auto;
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-#chat-bottom { height: 6px; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -637,15 +638,12 @@ def extract_subject_label(q: str):
     return None
 
 
-def format_teachers_table(teachers_map: dict, target_cls: str = None) -> str:
+def format_teachers_table(teachers_map: dict, target_cls: str = None, wants_contact: bool = False) -> str:
     if target_cls and target_cls in teachers_map:
         info = teachers_map[target_cls]
-        return (
-            f"{target_cls} Class Teacher Contact Details:\n\n"
-            "| Class | Class Teacher | Phone | Email |\n"
-            "| :--- | :--- | :--- | :--- |\n"
-            f"| {target_cls} | {info['name']} | {info['phone']} | {info['email']} |"
-        )
+        if wants_contact:
+            return f"{info['name']} ({info['phone']}, {info['email']})"
+        return info["name"]
     rows = ["| Class | Class Teacher | Phone | Email |", "| :--- | :--- | :--- | :--- |"]
     for cls_name, info in teachers_map.items():
         rows.append(f"| {cls_name} | {info['name']} | {info['phone']} | {info['email']} |")
@@ -738,12 +736,23 @@ def route_query(query: str, db: dict):
 
     cls_label = extract_class_label(q)
     teachers_map = db.get("class_teachers", CLASS_TEACHERS)
+    wants_contact = any(w in q for w in ["contact", "phone", "number", "email", "mail"])
+
+    # Strict single-field answers for specific queries
+    transport_map = db.get("transport", DEFAULT_DB["transport"])
+    bus_key = "Bus 2" if ("bus 2" in q or "bus2" in q) else "Bus 1"
+    if "driver" in q and ("name" in q or "kaun" in q or "who" in q):
+        b = transport_map[bus_key]
+        return "Transport Agent", f"{b['driver_name']} ({b['driver_phone']})" if wants_contact else b["driver_name"]
+    if "incharge" in q and ("name" in q or "kaun" in q or "who" in q):
+        b = transport_map[bus_key]
+        return "Transport Agent", f"{b['incharge_name']} ({b['incharge_phone']})" if wants_contact else b["incharge_name"]
 
     if any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "contact"]):
         if cls_label or any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty"]):
-            return "Principal / Staff Agent", format_teachers_table(teachers_map, cls_label)
+            return "Principal / Staff Agent", format_teachers_table(teachers_map, cls_label, wants_contact=wants_contact)
         p = db["principal"]
-        return "Principal / Staff Agent", f"Principal: {p['name']} ({p['contact']}, {p['email']})"
+        return "Principal / Staff Agent", f"{p['name']} ({p['contact']}, {p['email']})"
 
     if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
         target_cls = cls_label or "Class 1"
@@ -760,7 +769,6 @@ def route_query(query: str, db: dict):
         target_cls = cls_label or "Class 1"
         return "Admission Agent", format_uniform_details(target_cls)
 
-    transport_map = db.get("transport", DEFAULT_DB["transport"])
     if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup", "pick up"]):
         if "bus 2" in q or "bus2" in q:
             return "Transport Agent", format_bus_details("Bus 2", transport_map["Bus 2"])
@@ -801,6 +809,10 @@ def route_query(query: str, db: dict):
     if any(k in q for k in ["fee", "fees", "due", "discount", "yearly", "monthly"]):
         c = cls_label or "Class 10"
         info = fees_table[c]
+        if "yearly" in q and "monthly" not in q:
+            return "Admission Agent", f"Rs.{info['yearly']}"
+        if "monthly" in q and "yearly" not in q:
+            return "Admission Agent", f"Rs.{info['monthly']}"
         table_md = (
             "| Class | Monthly Fee | Yearly Fee | 10% One-Time Off |\n"
             "| :--- | :---: | :---: | :---: |\n"
@@ -810,16 +822,16 @@ def route_query(query: str, db: dict):
 
     if "principal" in q:
         p = db["principal"]
-        return "Principal / Staff Agent", f"Name: {p['name']}\nQualification: {p['qualification']}\nEmail: {p['email']}\nContact: {p['contact']}"
+        return "Principal / Staff Agent", p["name"] if not wants_contact else f"{p['name']} ({p['contact']}, {p['email']})"
 
     return (
         "Management Agent",
         "Is sawal ka exact match nahi mila. Aap yeh pooch sakte hain:\n"
-        "• Class-wise teachers / Class 1 teacher contact\n"
+        "• Driver ka naam / Bus 1 route\n"
+        "• Class 5 teacher / Class-wise teachers\n"
         "• Class 10 fee / Yearly fee\n"
         "• Class 6 English reader (Library)\n"
-        "• Class 10 report card / Sameer Ahmed marks\n"
-        "• Bus 1 / Bus 2 pick-up & drop-off route",
+        "• Class 10 report card / Sameer Ahmed marks",
     )
 
 
@@ -1095,17 +1107,24 @@ components.html(
 <script>
 (function() {{
   const nonce = {st.session_state.scroll_nonce};
-  function scrollChat() {{
+  function scrollChatInside() {{
     try {{
       const doc = window.parent.document;
       const anchor = doc.getElementById("chat-bottom");
-      if (anchor) {{
-        anchor.scrollIntoView({{ behavior: "smooth", block: "end" }});
+      if (!anchor) return;
+      let el = anchor.parentElement;
+      while (el) {{
+        const cs = window.parent.getComputedStyle(el);
+        if (cs.overflowY === "auto" || cs.overflowY === "scroll") {{
+          el.scrollTop = el.scrollHeight;
+          break;
+        }}
+        el = el.parentElement;
       }}
     }} catch (e) {{}}
   }}
-  setTimeout(scrollChat, 120);
-  setTimeout(scrollChat, 350);
+  setTimeout(scrollChatInside, 80);
+  setTimeout(scrollChatInside, 250);
 }})();
 </script>
 """,
