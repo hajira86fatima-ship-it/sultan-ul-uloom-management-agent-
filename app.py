@@ -1,4 +1,5 @@
 import base64
+import hmac
 import html
 import json
 import os
@@ -295,7 +296,7 @@ footer { visibility: hidden !important; }
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 /* page fixed: sirf chat messages aur right panel apne andar scroll honge */
-[data-testid="stLayoutWrapper"]:has(> .st-key-chat_box) { height: calc(100dvh - 362px) !important; flex: 0 0 calc(100dvh - 362px) !important; min-height: 160px !important; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-chat_box) { height: calc(100dvh - 392px) !important; flex: 0 0 calc(100dvh - 392px) !important; min-height: 160px !important; }
 [data-testid="stLayoutWrapper"]:has(> .st-key-side_panel) { height: calc(100dvh - 150px) !important; flex: 0 0 calc(100dvh - 150px) !important; min-height: 200px !important; }
 .st-key-chat_box, .st-key-side_panel { height: 100% !important; max-height: none !important; overflow-y: auto !important; overscroll-behavior: contain; }
 @media (min-width: 641px) and (min-height: 561px) {
@@ -308,7 +309,7 @@ footer { visibility: hidden !important; }
   .block-container { padding: 8.2rem 0.6rem 6rem 0.6rem !important; }
   [data-testid="stHeader"] { background: #f0fdf4 !important; }
   .top-header-card { position: fixed !important; top: 3.8rem !important; left: 0.6rem; right: 0.6rem; width: auto !important; z-index: 100; padding: 6px 10px; flex-wrap: nowrap; gap: 6px; }
-  [data-testid="stForm"]:has(.input-avatar) { position: fixed; left: 0.6rem; right: 0.6rem; bottom: 0.5rem; top: auto !important; height: auto !important; width: auto !important; z-index: 100; background: #ffffff; padding: 8px !important; }
+  .st-key-chat_dock { position: fixed; left: 0.6rem; right: 0.6rem; bottom: 0.5rem; width: auto !important; z-index: 100; background: #ffffff; padding: 8px !important; border-radius: 12px; }
   .school-side { min-width: 0; flex: 1 1 auto; gap: 8px; }
   .school-logo { width: 36px; height: 36px; }
   .styled-tbl { min-width: 430px; }
@@ -324,7 +325,7 @@ footer { visibility: hidden !important; }
   [data-testid="stForm"]:has(.input-avatar) [data-testid="stColumn"] { min-width: 0 !important; }
   [data-testid="stForm"]:has(.input-avatar) [data-testid="stColumn"]:nth-child(2) { display: none !important; }
   [data-testid="stForm"]:has(.input-avatar) button { font-size: 11px !important; }
-  [data-testid="stLayoutWrapper"]:has(> .st-key-chat_box) { height: calc(100dvh - 292px) !important; flex-basis: calc(100dvh - 292px) !important; }
+  [data-testid="stLayoutWrapper"]:has(> .st-key-chat_box) { height: calc(100dvh - 322px) !important; flex-basis: calc(100dvh - 322px) !important; }
 }
 .user-avatar { border-color: #0284c7; }
 </style>
@@ -684,6 +685,7 @@ def extract_class_label(q: str):
     # "bus 2", "row 3", "fa 1", "3 din" jaise numbers class nahi hain
     q_num = re.sub(r"\b(?:bus|row|rack|roll|fa|sa)\s*(?:no\.?|number)?\s*\d+\b", " ", q_low)
     q_num = re.sub(r"\b\d+\s*(?:din|days?)\b", " ", q_num)
+    q_num = re.sub(r"\b\d+(?:st|nd|rd|th)?\s*(?:%|percent\b|per cent\b|tarikh\b|tareekh\b)", " ", q_num)
     m = re.search(r"\bclass\s*(10|[1-9])(?:st|nd|rd|th)?\b", q_num) or re.search(r"\b(10|[1-9])(?:st|nd|rd|th)?\b", q_num)
     if m:
         return f"Class {m.group(1)}"
@@ -692,6 +694,43 @@ def extract_class_label(q: str):
     if mw:
         return f"Class {word_map[mw.group(1)]}"
     return None
+
+
+def extract_fee_classes(q: str) -> list:
+    """Ek class, kai classes ("6 aur 7") ya range ("1 se 5"). Khali list = pura structure."""
+    q = re.sub(r"\b\d+(?:st|nd|rd|th)?\s*(?:%|percent\b|per cent\b|tarikh\b|tareekh\b)", " ", q)
+    r = re.search(r"\b(10|[1-9])\s*(?:to|se|-|–)\s*(?:class\s*)?(10|[1-9])\b", q)
+    if r:
+        a, b = sorted((int(r.group(1)), int(r.group(2))))
+        return [f"Class {i}" for i in range(a, b + 1)]
+    found = [name for key, name in (("nursery", "Nursery"), ("lkg", "LKG"), ("ukg", "UKG")) if key in q]
+    found += [f"Class {n}" for n in dict.fromkeys(re.findall(r"\b(10|[1-9])(?:st|nd|rd|th)?\b", q))]
+    if not found and extract_class_label(q):
+        found = [extract_class_label(q)]
+    return found
+
+
+NAME_FILLER = set("mr mrs ms sir madam maam mam miss ji kaun kon hai hain ka ki ke ko who is about batao bataiye details detail info contact number no phone teacher driver incharge principal".split())
+
+
+def find_staff(q: str, db: dict):
+    """Sirf staff ka naam (poora ya aadha) likhne par profile."""
+    words = [w for w in re.findall(r"[a-z]+", q) if w not in NAME_FILLER]
+    if not words or re.search(r"\d", q) or any(len(w) < 3 for w in words):
+        return None
+    p = db["principal"]
+    people = [(p["name"], format_person_profile("Principal", p["name"], p["contact"], p["email"], p["qualification"], timing="8:30 AM – 3:30 PM"))]
+    for cls, t in db.get("class_teachers", CLASS_TEACHERS).items():
+        people.append((t["name"], format_person_profile("Class Teacher", t["name"], t["phone"], t["email"], t.get("qualification", ""), class_name=cls, timing="8:15 AM – 3:30 PM")))
+    for bus, b in db["transport"].items():
+        for role, key in (("Bus Driver", "driver"), ("Bus Incharge Teacher", "incharge")):
+            people.append((b[f"{key}_name"], format_person_profile(role, b[f"{key}_name"], b[f"{key}_phone"], bus_name=bus, timing=DRIVER_AVAILABILITY.get(bus, ""))))
+    hits = []
+    for name, profile in people:
+        tokens = [t for t in re.findall(r"[a-z]+", name.lower()) if t not in NAME_FILLER]
+        if all(any(t.startswith(w) for t in tokens) for w in words):
+            hits.append(profile)
+    return "\n\n".join(hits) or None
 
 
 def extract_subject_label(q: str):
@@ -973,14 +1012,100 @@ def ask_gemini(question: str, db: dict):
         return None
 
 
+def transcribe_audio(audio_bytes: bytes):
+    """Mic ki awaaz ko text banata hai (GEMINI_API_KEY zaroori)."""
+    key = get_setting("GEMINI_API_KEY")
+    if not key:
+        return None
+    body = {"contents": [{"parts": [
+        {"text": "Transcribe this school help desk question. Write it in Roman (English) letters, keeping Hindi/Urdu words as Hinglish and names in English spelling. Reply with the transcript only."},
+        {"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(audio_bytes).decode("utf-8")}},
+    ]}]}
+    model = get_setting("GEMINI_MODEL", "gemini-3.8-flash")
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+        parts = data["candidates"][0]["content"]["parts"]
+        return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip() or None
+    except Exception as e:
+        print(f"Transcribe error: {e}")
+        return None
+
+
+DEMO_PARENTS = {
+    "9000000001": {"pin": "4321", "children": [{"name": "Ayesha Fatima", "class": "Class 10"}]},
+    "9000000002": {"pin": "5678", "children": [{"name": "Zaid Hussain", "class": "Class 6"}]},
+}
+
+
+def is_demo() -> bool:
+    return not get_setting("PARENTS")
+
+
+def check_login(kind: str, login_id: str, pin: str):
+    """Sahi ho to user dict, warna None. Real school mein PARENTS aur PIN Secrets se aate hain."""
+    same = lambda a, b: bool(b) and hmac.compare_digest(str(a).encode(), str(b).encode())
+    if kind == "Parent":
+        acc = (get_setting("PARENTS") or DEMO_PARENTS).get(login_id)
+        if acc and same(pin, acc["pin"]):
+            return {"role": "Parent", "phone": login_id, "children": [dict(c) for c in acc["children"]]}
+        return None
+    for role, key, demo_pin in (("Principal", "PRINCIPAL_PIN", "2222"), ("Class Teacher", "TEACHER_PIN", "1111")):
+        if same(pin, get_setting(key, demo_pin if is_demo() else "")):
+            return {"role": role}
+    return None
+
+
+def is_own(children: list, name: str, cls: str) -> bool:
+    base = name.split(" (")[0].strip().lower()
+    return any(c["name"].lower() == base and c["class"] == cls for c in children)
+
+
+def own_leave(children: list, req: dict) -> bool:
+    return bool(req) and is_own(children, req["student"], req.get("class"))
+
+
+def parent_view(db: dict, children: list) -> dict:
+    """Parent ke liye data: doosre bachchon ke naam aur marks hata diye jaate hain."""
+    view = dict(db)
+    view["parent_children"] = children
+    view["report_cards"] = {cls: [r for r in rows if is_own(children, r["name"], cls)] for cls, rows in db["report_cards"].items()}
+    names = {c["name"].lower(): c["class"] for c in children}
+    transport = {}
+    for bus, info in db["transport"].items():
+        stops = []
+        for stop in info["stops"]:
+            stop = dict(stop)
+            for key in ("students_picked", "students_dropped"):
+                if stop.get(key):
+                    mine = [x for x in stop[key] if x.split(" (")[0].lower() in names and f"({names[x.split(' (')[0].lower()]}-" in x]
+                    stop[key] = mine or ["Private"]
+            stops.append(stop)
+        transport[bus] = dict(info, stops=stops)
+    view["transport"] = transport
+    return view
+
+
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
     if not q:
         return "Management Agent", {"type": "text", "text": WELCOME_GREETING}
 
+    children = db.get("parent_children")
     req_id, req = find_leave(q)
     if req_id:
+        if children and not own_leave(children, req):
+            req = None
         return "Principal / Staff Agent", {"type": "text", "text": leave_status_text(req_id, req)}
+
+    staff = find_staff(q, db)
+    if staff:
+        return "Principal / Staff Agent", {"type": "text", "text": staff}
 
     cls_label = extract_class_label(q)
     teachers_map = db.get("class_teachers", CLASS_TEACHERS)
@@ -1044,7 +1169,7 @@ def route_query(query: str, db: dict):
             ),
         }
 
-    if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
+    if any(k in q for k in ["leave", "chutti", "chhutti", "chuti", "absent", "half-day", "half day"]):
         target_cls = cls_label or "sabhi classes"
         ct = teachers_map.get(cls_label, {}).get("name", "apni class ke teacher")
         return (
@@ -1054,7 +1179,14 @@ def route_query(query: str, db: dict):
                 "text": (
                     f"Leave Desk ({target_cls}):\n"
                     f"• 1–2 din ki leave Class Teacher ({ct}) approve karti/karte hain.\n"
-                    f"• 3+ din ya medical/special leave Principal ({db['principal']['name']}) approve karti hain."
+                    f"• 3+ din ya medical/special leave Principal ({db['principal']['name']}) approve karti hain.\n\n"
+                    "Parents, side mein (mobile par neeche) 'Leave' tab kholkar form bharein:\n"
+                    "1. Apne bachche ka naam chunein\n"
+                    "2. Leave type aur kitne din\n"
+                    "3. Date (saal-mahina-din, e.g. 2027-01-04)\n"
+                    "4. Wajah (reason)\n"
+                    "5. Parent WhatsApp number (approval ka message isi par bheja jayega)\n"
+                    "6. 'Submit Leave Request' dabayein aur Leave ID note kar lein"
                 ),
             },
         )
@@ -1064,6 +1196,24 @@ def route_query(query: str, db: dict):
             return "Admission Agent", {"type": "text", "text": "Kaunsi class ka uniform chahiye? e.g. Class 5 uniform"}
         return "Admission Agent", {"type": "text", "text": format_uniform_details(cls_label)}
 
+    fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
+    if has_word(q, ["fee", "fees", "feez", "fess", "due", "dues", "discount", "yearly", "monthly"]):
+        if has_word(q, ["bus", "transport", "exam", "admission"]):
+            return "Admission Agent", {"type": "text", "text": "Bus, exam aur admission fee ki jaankari abhi record mein nahi hai. School office se poochein.\nTuition fee ke liye likhein: fee structure"}
+        classes = [c for c in extract_fee_classes(q) if c in fees_table]
+        if len(classes) == 1:
+            info = fees_table[classes[0]]
+            for word, label in (("yearly", "Yearly"), ("monthly", "Monthly")):
+                other = "monthly" if word == "yearly" else "yearly"
+                if word in q and other not in q and "discount" not in q:
+                    return "Admission Agent", {"type": "text", "text": f"{classes[0]} ki {label} Fee: Rs.{info[word]}"}
+        rows = ["| Class | Monthly Fee | Yearly Fee | Ek saath bharne par (10% off) |", "| :--- | :---: | :---: | :---: |"]
+        for c in classes or list(fees_table):
+            info = fees_table[c]
+            rows.append(f"| {c} | Rs.{info['monthly']} | Rs.{info['yearly']} | Rs.{info['one_time_10pct_off']} |")
+        title = f"Fee Structure ({', '.join(classes) if classes else 'Sabhi Classes'})"
+        return "Admission Agent", {"type": "text", "text": f"{title}\nDue Date: Har mahine ki 10th tarikh\n\n" + "\n".join(rows)}
+
     if bus_no or has_word(q, ["transport", "transportation", "bus", "buses", "route", "routes", "drop", "dropoff", "map", "maps", "stop", "stops", "pickup", "pick up"]):
         if bus_no:
             return "Transport Agent", {"type": "text", "text": format_bus_details(bus_key, transport_map[bus_key])}
@@ -1071,7 +1221,11 @@ def route_query(query: str, db: dict):
         return "Transport Agent", {"type": "text", "text": "\n\n".join(all_buses)}
 
     rc_map = db.get("report_cards", DEFAULT_DB["report_cards"])
-    if any(w in q for w in ["report", "card", "result", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
+    if children and any(w in q for w in ["report", "result", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
+        cards = "".join(format_student_report_html(r) for rows in rc_map.values() for r in rows)
+        note = "<div class='cloud-body'>Aap sirf apne bachche ka record dekh sakte hain.</div>"
+        return "Academic Agent", {"type": "html", "html": note + (cards or "Record nahi mila. Office se poochein."), "plain": "Aapke bachche ka report card"}
+    if any(w in q for w in ["report", "result", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
         found = [
             st_rec
             for cls_name, students in rc_map.items()
@@ -1112,20 +1266,6 @@ def route_query(query: str, db: dict):
             return "Library Agent", {"type": "text", "text": f"{cls_label or 'Is class'} ke liye {subj or 'book'} stock mein nahi hai."}
         return "Library Agent", {"type": "text", "text": format_library_table(matched, cls_label, subj)}
 
-    fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
-    if has_word(q, ["fee", "fees", "due", "dues", "discount", "yearly", "monthly"]):
-        if cls_label:
-            info = fees_table[cls_label]
-            for word, label in (("yearly", "Yearly"), ("monthly", "Monthly")):
-                other = "monthly" if word == "yearly" else "yearly"
-                if word in q and other not in q and "discount" not in q:
-                    return "Admission Agent", {"type": "text", "text": f"{cls_label} ki {label} Fee: Rs.{info[word]}"}
-        rows = ["| Class | Monthly Fee | Yearly Fee | 10% One-Time Off |", "| :--- | :---: | :---: | :---: |"]
-        for c in [cls_label] if cls_label else list(fees_table):
-            info = fees_table[c]
-            rows.append(f"| {c} | Rs.{info['monthly']} | Rs.{info['yearly']} | Rs.{info['one_time_10pct_off']} |")
-        return "Admission Agent", {"type": "text", "text": "Due Date: Har mahine ki 10th tarikh\n\n" + "\n".join(rows)}
-
     ai_text = ask_gemini(query, db)
     if ai_text:
         return "Management Agent", {"type": "text", "text": f"{ai_text}\n\n(AI jawab - zaroori baat office se confirm karein)"}
@@ -1139,7 +1279,8 @@ def route_query(query: str, db: dict):
                 "• Driver contact no / Bus 1 route\n"
                 "• Class 5 teacher / Class-wise teachers\n"
                 "• Sameer Ahmed report card / Class 10 result\n"
-                "• Class 10 fee / Yearly fee\n"
+                "• Fee structure / Class 10 fee\n"
+                "• Teacher ya driver ka naam\n"
                 "• Class 6 English reader"
             ),
         },
@@ -1147,6 +1288,33 @@ def route_query(query: str, db: dict):
 
 
 db = load_knowledge()
+user = st.session_state.get("user")
+if not user:
+    st.title("Sultan-ul-Uloom High School")
+    st.subheader("Login karein")
+    kind = st.radio("Aap kaun hain?", ["Parent", "Staff"], horizontal=True)
+    with st.form("login_form"):
+        login_id = st.text_input("Registered mobile number") if kind == "Parent" else ""
+        pin = st.text_input("PIN", type="password")
+        go = st.form_submit_button("Login", use_container_width=True)
+    if is_demo():
+        st.info("Demo login. Parent: 9000000001 / 4321. Teacher PIN: 1111. Principal PIN: 2222.")
+    tries = st.session_state.get("tries", 0)
+    if go and tries >= 5:
+        st.error("Bahut zyada galat koshish. Thodi der baad aayein.")
+    elif go:
+        found_user = check_login(kind, login_id.strip(), pin.strip())
+        if found_user:
+            st.session_state.user = found_user
+            st.session_state.tries = 0
+            st.rerun()
+        st.session_state.tries = tries + 1
+        st.error("Number ya PIN galat hai.")
+    st.stop()
+
+is_parent = user["role"] == "Parent"
+if is_parent:
+    db = parent_view(db, user["children"])
 if "messages" not in st.session_state:
     st.session_state.messages = [{"agent": "Management Agent", "payload": {"type": "text", "text": WELCOME_GREETING}}]
 
@@ -1193,7 +1361,7 @@ left_col, right_col = st.columns([1.85, 1.0], gap="medium")
 
 with left_col:
     sub_agents = [
-        ("Admission", "Admission Agent", "Class 10 fee"),
+        ("Admission", "Admission Agent", "Fee structure"),
         ("Library", "Library Agent", "Class 6 english reader"),
         ("Academic", "Academic Agent", "Class 10 report card"),
         ("Transport", "Transport Agent", "Bus 1 route"),
@@ -1241,28 +1409,38 @@ with left_col:
                         )
         st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
 
-    with st.form("chat_form", clear_on_submit=True):
-        in_col, av_col, btn_col, clr_col = st.columns([5.6, 0.8, 1.5, 1.9], gap="small")
-        user_query = in_col.text_input("Question", value="", placeholder="Apna sawal likhein...", label_visibility="collapsed")
-        av_col.markdown(f'<div class="input-avatar"><img src="{desk_uri}" /></div>', unsafe_allow_html=True)
-        submitted = btn_col.form_submit_button("Send", use_container_width=True)
-        clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
+    with st.container(key="chat_dock"):
+        entry = st.chat_input("Sawal likhein ya mic dabakar bolein...", accept_audio=True, key="chat_in")
+        clear_clicked = st.button("Clear Chat", key="clear_chat")
 
     if clear_clicked:
         st.session_state.messages = [{"agent": "Management Agent", "payload": {"type": "text", "text": WELCOME_GREETING}}]
         st.session_state.scroll_nonce += 1
         st.rerun()
 
-    if submitted and user_query.strip():
-        st.session_state.messages.append({"agent": "You", "payload": {"type": "text", "text": user_query.strip()}})
-        ag, pl = route_query(user_query.strip(), db)
-        st.session_state.messages.append({"agent": ag, "payload": pl})
-        st.session_state.scroll_nonce += 1
-        st.rerun()
+    if entry:
+        question, mic_error = (entry.text or "").strip(), ""
+        if not question and entry.audio:
+            with st.spinner("Awaaz sun rahe hain..."):
+                question = transcribe_audio(entry.audio.getvalue()) or ""
+            if not question:
+                mic_error = "Awaaz samajh nahi aayi ya mic service set nahi hai. Kripya sawal likhein."
+        if question:
+            st.session_state.messages.append({"agent": "You", "payload": {"type": "text", "text": question}})
+            ag, pl = route_query(question, db)
+            st.session_state.messages.append({"agent": ag, "payload": pl})
+        elif mic_error:
+            st.session_state.messages.append({"agent": "Management Agent", "payload": {"type": "text", "text": mic_error}})
+        if question or mic_error:
+            st.session_state.scroll_nonce += 1
+            st.rerun()
 
 with right_col:
     right_scroll = st.container(height=410, border=False, key="side_panel")
     with right_scroll:
+        if st.button(f"Logout ({user['role']})", key="logout", use_container_width=True):
+            st.session_state.clear()
+            st.rerun()
         st.markdown('<div class="panel-box"><div class="panel-title">School Tools & Records</div>', unsafe_allow_html=True)
         tab_bus, tab_rc, tab_uni, tab_fee, tab_leave = st.tabs(["Transport", "Reports", "Uniform", "Fees", "Leave"])
 
@@ -1320,20 +1498,21 @@ map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
             )
 
         with tab_rc:
-            rc_classes = list(db["report_cards"].keys())
-            sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1, key="side_rc")
-            rows = [
-                {
-                    "Roll": s["roll"],
-                    "Student": s["name"],
-                    "Total": f"{s['total_obtained']}/{s['total_max']}",
-                    "%": f"{s['percentage']}%",
-                    "Att%": f"{s['attendance_pct']}%",
-                    "Status": s["attendance_status"],
-                }
-                for s in db["report_cards"][sel_cls]
-            ]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+          rc_classes = [c for c, rows in db["report_cards"].items() if rows]
+          if rc_classes:
+              sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1, key="side_rc")
+              rows = [
+                  {
+                      "Roll": s["roll"],
+                      "Student": s["name"],
+                      "Total": f"{s['total_obtained']}/{s['total_max']}",
+                      "%": f"{s['percentage']}%",
+                      "Att%": f"{s['attendance_pct']}%",
+                      "Status": s["attendance_status"],
+                  }
+                  for s in db["report_cards"][sel_cls]
+              ]
+              st.dataframe(rows, use_container_width=True, hide_index=True)
 
         with tab_uni:
             uni_classes = ["Nursery", "LKG", "UKG"] + [f"Class {i}" for i in range(1, 11)]
@@ -1341,38 +1520,56 @@ map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
             st.markdown(format_uniform_details(sel_u_cls).replace("\n", "  \n"))
 
         with tab_fee:
-            student_key = st.selectbox(
+            st.markdown("**Fee Structure (sabhi classes)**")
+            st.dataframe(
+                [{"Class": c, "Monthly": f"Rs.{i['monthly']}", "Yearly": f"Rs.{i['yearly']}", "10% off": f"Rs.{i['one_time_10pct_off']}"} for c, i in db["fees_table"].items()],
+                use_container_width=True, hide_index=True,
+            )
+            st.markdown("**Student fee record**")
+            fee_keys = [k for k, r in st.session_state.fee_ledger.items() if not is_parent or is_own(user["children"], r["name"], r["class"].split("-")[0])]
+            if not fee_keys:
+                st.info("Fee payment record abhi nahi hai. Office se poochein.")
+            else:
+              student_key = st.selectbox(
                 "Select Student",
-                options=list(st.session_state.fee_ledger.keys()),
+                options=fee_keys,
                 format_func=lambda k: f"{st.session_state.fee_ledger[k]['name']} ({st.session_state.fee_ledger[k]['class']})",
                 key="side_fee",
             )
-            rec = st.session_state.fee_ledger[student_key]
-            paid_total = sum(amt for _, amt in rec["payments"])
-            balance_due = max(rec["yearly_fee"] - paid_total, 0)
-            dates_str = ", ".join([f"{dt}: Rs.{amt}" for dt, amt in rec["payments"]])
-            st.markdown(
-                f"**Class:** {rec['class']}  \n"
-                f"**Paid Dates:** {dates_str}  \n"
-                f"**Total Paid:** Rs.{paid_total}  \n"
-                f"**Balance Due:** Rs.{balance_due}  \n"
-                f"**Next Due:** {rec['next_due_date']}"
-            )
+              rec = st.session_state.fee_ledger[student_key]
+              paid_total = sum(amt for _, amt in rec["payments"])
+              balance_due = max(rec["yearly_fee"] - paid_total, 0)
+              dates_str = ", ".join([f"{dt}: Rs.{amt}" for dt, amt in rec["payments"]])
+              st.markdown(
+                  f"**Class:** {rec['class']}  \n"
+                  f"**Paid Dates:** {dates_str}  \n"
+                  f"**Total Paid:** Rs.{paid_total}  \n"
+                  f"**Balance Due:** Rs.{balance_due}  \n"
+                  f"**Next Due:** {rec['next_due_date']}"
+              )
 
         with tab_leave:
             with st.form("leave_req_form", clear_on_submit=True):
-                lv_student = st.text_input("Student Name & Class", placeholder="e.g. Syed Ahmad (Class 5)")
+                if is_parent:
+                    lv_student = st.selectbox("Bachcha", [f"{c['name']} ({c['class']})" for c in user["children"]])
+                else:
+                    lv_student = st.text_input("Student Name & Class", placeholder="e.g. Syed Ahmad (Class 5)")
                 c_type, c_days = st.columns([2, 1])
                 lv_type = c_type.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
                 lv_days = c_days.number_input("Days", min_value=1, max_value=30, value=1, step=1)
                 lv_date = st.text_input("Date", value=datetime.now(IST).strftime("%Y-%m-%d"))
                 lv_reason = st.text_input("Reason", placeholder="e.g. Fever / Medical")
-                lv_phone = st.text_input("Parent WhatsApp No (optional)", placeholder="10 digit mobile number")
+                lv_phone = st.text_input("Parent WhatsApp No (optional)", value=user.get("phone", ""), placeholder="10 digit mobile number")
                 lv_submit = st.form_submit_button("Submit Leave Request", use_container_width=True)
 
-            if lv_submit and lv_student.strip() and not extract_class_label(lv_student):
+            phone_digits = re.sub(r"\D", "", lv_phone)
+            if lv_submit and not lv_student.strip():
+                st.warning("Student ka naam aur class likhein, e.g. Syed Ahmad (Class 5)")
+            elif lv_submit and lv_phone.strip() and len(phone_digits) not in (10, 12):
+                st.warning("WhatsApp number 10 digit ka likhein. Request abhi submit nahi hui.")
+            elif lv_submit and not extract_class_label(lv_student):
                 st.warning("Student ke naam ke saath class bhi likhein, e.g. Syed Ahmad (Class 5)")
-            elif lv_submit and lv_student.strip():
+            elif lv_submit:
                 student_clean = lv_student.strip()
                 reason_clean = lv_reason.strip() or "Not specified"
                 cls_lbl, authority, status, note = decide_leave_authority(
@@ -1405,26 +1602,18 @@ map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
                 st.session_state.scroll_nonce += 1
                 st.rerun()
 
-            st.markdown("**Parents: leave ka status dekhein**")
+            st.markdown("**Leave ka status dekhein**")
             asked = st.text_input("Leave ID", placeholder="e.g. LV-102", key="status_id")
             if asked.strip():
                 found_id, found_req = find_leave(asked)
+                if is_parent and not own_leave(user["children"], found_req):
+                    found_req = None
                 if found_id:
                     st.info(leave_status_text(found_id, found_req).replace("\n", "  \n"))
                 else:
                     st.warning("ID aise likhein: LV-102")
 
-            st.markdown("**Teacher / Principal**")
-            pin = st.text_input("Staff PIN", type="password", key="staff_pin").strip()
-            if pin and pin == get_setting("PRINCIPAL_PIN", "2222"):
-                role = "Principal"
-            elif pin and pin == get_setting("TEACHER_PIN", "1111"):
-                role = "Class Teacher"
-            else:
-                role = None
-                if pin:
-                    st.error("Galat PIN")
-
+            role = None if is_parent else user["role"]
             for req in load_leaves() if role else []:
                 st.markdown(
                     f'<div class="leave-card">'
