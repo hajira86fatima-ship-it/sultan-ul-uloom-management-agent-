@@ -50,43 +50,42 @@ DRIVER_AVAILABILITY = {
 st.markdown(
     """
 <style>
-html, body, .stApp, [data-testid="stAppViewContainer"] {
-  overflow-x: clip !important;
-  max-width: 100vw !important;
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
 }
 .stApp, [data-testid="stAppViewContainer"] {
   background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 48%, #eff6ff 100%) !important;
   color: #0f172a !important;
 }
 [data-testid="stHeader"] {
-  height: 2.5rem !important;
+  height: 2.2rem !important;
   background: transparent !important;
 }
 footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 8.8rem 1rem 2.2rem 1rem !important;
+  padding: 2.3rem 1rem 0.6rem 1rem !important;
 }
 .top-header-card {
-  position: fixed;
-  top: 2.4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 2rem);
-  max-width: 1290px;
-  z-index: 999;
+  position: relative !important;
+  top: 0 !important;
+  width: 100% !important;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   background: #ffffff;
   border: 1.5px solid #99f6e4;
   border-left: 7px solid #0d9488;
   border-radius: 16px;
-  padding: 12px 18px;
-  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.12);
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.10);
 }
 .school-side {
   display: flex;
@@ -96,8 +95,8 @@ footer { visibility: hidden !important; }
   flex: 1 1 420px;
 }
 .school-logo {
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
   border-radius: 12px;
   background: #f0fdfa;
@@ -106,7 +105,7 @@ footer { visibility: hidden !important; }
   flex-shrink: 0;
 }
 .school-name {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 900;
   color: #0f172a;
   line-height: 1.18;
@@ -115,9 +114,9 @@ footer { visibility: hidden !important; }
   word-break: break-word;
 }
 .school-addr {
-  font-size: 13px;
+  font-size: 12.5px;
   color: #334155;
-  margin-top: 3px;
+  margin-top: 2px;
   font-weight: 500;
 }
 .agent-side {
@@ -128,15 +127,15 @@ footer { visibility: hidden !important; }
   color: #0f172a !important;
   border: 1.5px solid #7dd3fc;
   border-radius: 14px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   min-width: 240px;
   max-width: 340px;
   width: 100%;
   flex: 0 1 320px;
 }
 .agent-side img {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 10px;
   background: #ffffff;
   padding: 2px;
@@ -145,7 +144,7 @@ footer { visibility: hidden !important; }
   flex-shrink: 0;
 }
 .agent-side-title {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   line-height: 1.2;
   color: #0f172a;
@@ -154,7 +153,7 @@ footer { visibility: hidden !important; }
   background: #ffffff;
   border: 1.5px solid #bae6fd;
   border-radius: 12px;
-  padding: 6px 4px 4px 4px;
+  padding: 5px 4px 3px 4px;
   text-align: center;
   box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
   margin-bottom: 4px;
@@ -162,7 +161,7 @@ footer { visibility: hidden !important; }
 }
 .sub-agent-card:hover { transform: translateY(-2px); }
 .sub-agent-card img {
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   object-fit: cover; object-position: top center;
   border: 2px solid #0d9488; background: #f0fdfa;
 }
@@ -171,26 +170,26 @@ footer { visibility: hidden !important; }
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 .panel-title {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   border-bottom: 2px solid #ccfbf1;
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 .msg-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 10px 0;
+  margin: 8px 0;
 }
 .msg-row.user { justify-content: flex-end; }
 .avatar-ring {
-  width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%;
   background: #ffffff; border: 2px solid #0d9488; overflow: hidden;
   box-shadow: 0 3px 10px rgba(13, 148, 136, 0.16);
 }
@@ -198,22 +197,22 @@ footer { visibility: hidden !important; }
 .cloud-msg {
   max-width: 92%; background: #ffffff; color: #0f172a;
   border: 1.5px solid #99f6e4; border-radius: 18px 18px 18px 4px;
-  padding: 10px 14px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
+  padding: 9px 13px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
   white-space: pre-wrap; word-break: break-word;
 }
-.cloud-agent { font-size: 11.5px; font-weight: 800; color: #0f766e; margin-bottom: 4px; }
-.cloud-body { font-size: 14px; line-height: 1.5; color: #0f172a; }
+.cloud-agent { font-size: 11.5px; font-weight: 800; color: #0f766e; margin-bottom: 3px; }
+.cloud-body { font-size: 13.5px; line-height: 1.48; color: #0f172a; }
 .user-msg {
   max-width: 75%; background: #0d9488 !important; color: #ffffff !important;
-  border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px;
+  border-radius: 18px 18px 4px 18px; padding: 9px 13px; font-size: 13.5px;
   box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22); word-break: break-word;
 }
 .report-card-box {
-  margin-top: 8px;
+  margin-top: 6px;
   background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
   border: 1.5px solid #5eead4;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   overflow-x: auto;
 }
 .report-meta {
@@ -221,27 +220,27 @@ footer { visibility: hidden !important; }
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  margin-bottom: 8px;
-  font-size: 12.5px;
+  margin-bottom: 6px;
+  font-size: 12px;
   font-weight: 700;
   color: #0f172a;
 }
 .badge-ok {
   background: #dcfce7; color: #166534; border: 1px solid #86efac;
-  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px;
 }
 .badge-warn {
   background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px;
 }
 .badge-low {
   background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
-  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px;
 }
 .styled-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 12px;
   background: #ffffff;
   border-radius: 10px;
   overflow: hidden;
@@ -250,13 +249,13 @@ footer { visibility: hidden !important; }
 .styled-tbl th {
   background: linear-gradient(90deg, #0d9488 0%, #0284c7 100%);
   color: #ffffff;
-  padding: 8px 10px;
+  padding: 7px 9px;
   text-align: center;
   font-weight: 800;
 }
 .styled-tbl th:first-child, .styled-tbl td:first-child { text-align: left; }
 .styled-tbl td {
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-bottom: 1px solid #e2e8f0;
   color: #0f172a;
   text-align: center;
@@ -270,7 +269,7 @@ footer { visibility: hidden !important; }
   border-radius: 10px;
   padding: 8px 10px;
   margin-top: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 .stButton > button, .stFormSubmitButton > button {
   background-color: #0d9488 !important;
@@ -279,7 +278,7 @@ footer { visibility: hidden !important; }
   border-radius: 9px !important;
   font-weight: 700 !important;
   font-size: 12px !important;
-  padding: 0.4rem 0.5rem !important;
+  padding: 0.36rem 0.5rem !important;
   white-space: nowrap !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
@@ -293,16 +292,11 @@ footer { visibility: hidden !important; }
   border-radius: 9px !important;
 }
 .input-avatar {
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   background: #ffffff; border: 2px solid #0d9488 !important;
   overflow: hidden; margin: 2px auto 0 auto;
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-@media (max-width: 768px) {
-  .block-container { padding: 12.5rem 0.6rem 2rem 0.6rem !important; }
-  .top-header-card { width: calc(100% - 1.2rem); padding: 10px 12px; gap: 8px; }
-  .school-name { font-size: 17px; }
-}
 </style>
 """,
     unsafe_allow_html=True,
@@ -540,12 +534,23 @@ def format_bus_details(bus_name: str, bus_info: dict) -> str:
     return "\n".join(lines)
 
 
-def format_person_profile(designation: str, name: str, phone: str, email: str = "", qualification: str = "", scope: str = "", timing: str = "") -> str:
+def format_person_profile(
+    designation: str,
+    name: str,
+    phone: str,
+    email: str = "",
+    qualification: str = "",
+    class_name: str = "",
+    bus_name: str = "",
+    timing: str = "",
+) -> str:
     lines = [f"Designation: {designation}", f"Name: {name}"]
     if qualification:
         lines.append(f"Qualification: {qualification}")
-    if scope:
-        lines.append(f"Class / Bus: {scope}")
+    if class_name:
+        lines.append(f"Class: {class_name}")
+    if bus_name:
+        lines.append(f"Bus: {bus_name}")
     lines.append(f"Contact No: {phone}")
     if email:
         lines.append(f"Email: {email}")
@@ -662,7 +667,7 @@ def format_teachers_table(teachers_map: dict, target_cls: str = None) -> str:
             designation="Class Teacher",
             name=info["name"],
             qualification=info.get("qualification", "B.Ed."),
-            scope=target_cls,
+            class_name=target_cls,
             phone=info["phone"],
             email=info["email"],
             timing="8:15 AM – 3:30 PM",
@@ -735,7 +740,7 @@ def format_student_report_html(st_rec: dict) -> str:
         f'<span>| Total: <b>{st_rec["total_obtained"]}/{st_rec["total_max"]} ({st_rec["percentage"]}%)</b></span>'
         f'<span class="{badge_cls}">Att: {att}% • {html.escape(st_rec["attendance_status"])}</span>'
         f'</div>'
-        f'<div style="font-size:11.5px;color:#334155;margin-bottom:8px;">{html.escape(short_note)}</div>'
+        f'<div style="font-size:11.5px;color:#334155;margin-bottom:6px;">{html.escape(short_note)}</div>'
         f'<table class="styled-tbl">'
         f'<thead><tr><th>Subject</th><th>FA1</th><th>FA2</th><th>FA3</th><th>SA1</th><th>Total</th></tr></thead>'
         f'<tbody>{"".join(rows_html)}</tbody>'
@@ -814,7 +819,7 @@ def route_query(query: str, db: dict):
                 designation="Bus Driver",
                 name=b["driver_name"],
                 phone=b["driver_phone"],
-                scope=bus_key,
+                bus_name=bus_key,
                 timing=DRIVER_AVAILABILITY.get(bus_key, "7:00 AM – 4:30 PM"),
             ),
         }
@@ -827,7 +832,7 @@ def route_query(query: str, db: dict):
                 designation="Bus Incharge Teacher",
                 name=b["incharge_name"],
                 phone=b["incharge_phone"],
-                scope=bus_key,
+                bus_name=bus_key,
                 timing=DRIVER_AVAILABILITY.get(bus_key, "7:15 AM – 4:15 PM"),
             ),
         }
@@ -1029,7 +1034,7 @@ with left_col:
                 st.session_state.scroll_nonce += 1
                 st.rerun()
 
-    chat_box = st.container(height=420, border=True)
+    chat_box = st.container(height=360, border=True)
     with chat_box:
         for msg in st.session_state.messages:
             agent = msg["agent"]
@@ -1079,37 +1084,39 @@ with left_col:
         st.rerun()
 
 with right_col:
-    st.markdown('<div class="panel-box"><div class="panel-title">School Tools & Records</div>', unsafe_allow_html=True)
-    tab_bus, tab_rc, tab_uni, tab_fee, tab_leave = st.tabs(["Transport", "Reports", "Uniform", "Fees", "Leave"])
+    right_scroll = st.container(height=500, border=False)
+    with right_scroll:
+        st.markdown('<div class="panel-box"><div class="panel-title">School Tools & Records</div>', unsafe_allow_html=True)
+        tab_bus, tab_rc, tab_uni, tab_fee, tab_leave = st.tabs(["Transport", "Reports", "Uniform", "Fees", "Leave"])
 
-    with tab_bus:
-        bus_names = list(db["transport"].keys())
-        sel_bus = st.selectbox("Select Bus", bus_names, key="side_bus")
-        b_info = db["transport"][sel_bus]
-        gmaps_url = build_gmaps_url(b_info)
-        st.markdown(
-            f"**Driver:** {b_info['driver_name']} (`{b_info['driver_phone']}`)  \n"
-            f"**Incharge:** {b_info['incharge_name']} (`{b_info['incharge_phone']}`)  \n"
-            f"[Open Route in Google Maps]({gmaps_url})"
-        )
-        stop_rows = [
-            {
-                "Stop / Place": s["place"],
-                "Pick-up Time": s.get("pickup_time", "-"),
-                "Students Picked Up": ", ".join(s.get("students_picked", [])) if s.get("students_picked") else "School Reach",
-                "Drop-off Time": s.get("drop_time", s.get("time", "-")),
-                "Students Dropped": ", ".join(s.get("students_dropped", [])) if s.get("students_dropped") else "School Start",
-            }
-            for s in b_info["stops"]
-        ]
-        st.dataframe(stop_rows, use_container_width=True, hide_index=True)
+        with tab_bus:
+            bus_names = list(db["transport"].keys())
+            sel_bus = st.selectbox("Select Bus", bus_names, key="side_bus")
+            b_info = db["transport"][sel_bus]
+            gmaps_url = build_gmaps_url(b_info)
+            st.markdown(
+                f"**Driver:** {b_info['driver_name']} (`{b_info['driver_phone']}`)  \n"
+                f"**Incharge:** {b_info['incharge_name']} (`{b_info['incharge_phone']}`)  \n"
+                f"[Open Route in Google Maps]({gmaps_url})"
+            )
+            stop_rows = [
+                {
+                    "Stop / Place": s["place"],
+                    "Pick-up Time": s.get("pickup_time", "-"),
+                    "Students Picked Up": ", ".join(s.get("students_picked", [])) if s.get("students_picked") else "School Reach",
+                    "Drop-off Time": s.get("drop_time", s.get("time", "-")),
+                    "Students Dropped": ", ".join(s.get("students_dropped", [])) if s.get("students_dropped") else "School Start",
+                }
+                for s in b_info["stops"]
+            ]
+            st.dataframe(stop_rows, use_container_width=True, hide_index=True)
 
-        stops_json = json.dumps(b_info["stops"])
-        components.html(
-            f"""
+            stops_json = json.dumps(b_info["stops"])
+            components.html(
+                f"""
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<div id="bus-map" style="height:240px;width:100%;border-radius:10px;border:1px solid #cbd5e1;"></div>
+<div id="bus-map" style="height:220px;width:100%;border-radius:10px;border:1px solid #cbd5e1;"></div>
 <script>
 const stops = {stops_json};
 const map = L.map("bus-map").setView([stops[0].lat, stops[0].lng], 12);
@@ -1132,103 +1139,103 @@ stops.forEach((s, idx) => {{
 map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
 </script>
 """,
-            height=255,
-        )
-
-    with tab_rc:
-        rc_classes = list(db["report_cards"].keys())
-        sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1, key="side_rc")
-        rows = [
-            {
-                "Roll": s["roll"],
-                "Student": s["name"],
-                "Total": f"{s['total_obtained']}/{s['total_max']}",
-                "%": f"{s['percentage']}%",
-                "Att%": f"{s['attendance_pct']}%",
-                "Status": s["attendance_status"],
-            }
-            for s in db["report_cards"][sel_cls]
-        ]
-        st.dataframe(rows, use_container_width=True, hide_index=True)
-
-    with tab_uni:
-        uni_classes = ["Nursery", "LKG", "UKG"] + [f"Class {i}" for i in range(1, 11)]
-        sel_u_cls = st.selectbox("Select Class for Uniform", uni_classes, index=3, key="side_uni")
-        st.markdown(format_uniform_details(sel_u_cls).replace("\n", "  \n"))
-
-    with tab_fee:
-        student_key = st.selectbox(
-            "Select Student",
-            options=list(st.session_state.fee_ledger.keys()),
-            format_func=lambda k: f"{st.session_state.fee_ledger[k]['name']} ({st.session_state.fee_ledger[k]['class']})",
-            key="side_fee",
-        )
-        rec = st.session_state.fee_ledger[student_key]
-        paid_total = sum(amt for _, amt in rec["payments"])
-        balance_due = max(rec["yearly_fee"] - paid_total, 0)
-        dates_str = ", ".join([f"{dt}: Rs.{amt}" for dt, amt in rec["payments"]])
-        st.markdown(
-            f"**Class:** {rec['class']}  \n"
-            f"**Paid Dates:** {dates_str}  \n"
-            f"**Total Paid:** Rs.{paid_total}  \n"
-            f"**Balance Due:** Rs.{balance_due}  \n"
-            f"**Next Due:** {rec['next_due_date']}"
-        )
-
-    with tab_leave:
-        with st.form("leave_req_form", clear_on_submit=True):
-            lv_student = st.text_input("Student Name & Class", placeholder="e.g. Syed Ahmad (Class 5)")
-            c_type, c_days = st.columns([2, 1])
-            lv_type = c_type.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
-            lv_days = c_days.number_input("Days", min_value=1, max_value=30, value=1, step=1)
-            lv_date = st.text_input("Date", value="2026-12-29")
-            lv_reason = st.text_input("Reason", placeholder="e.g. Fever / Medical")
-            lv_submit = st.form_submit_button("Submit Leave Request", use_container_width=True)
-
-        if lv_submit and lv_student.strip():
-            student_clean = lv_student.strip()
-            reason_clean = lv_reason.strip() or "Not specified"
-            cls_lbl, authority, status, note = decide_leave_authority(
-                student_clean, lv_type, int(lv_days), reason_clean, db
+                height=235,
             )
-            req_id = f"LV-{101 + len(st.session_state.leave_requests)}"
-            st.session_state.leave_requests.insert(0, {
-                "id": req_id,
-                "student": student_clean,
-                "class": cls_lbl,
-                "type": lv_type,
-                "days": int(lv_days),
-                "date": lv_date.strip() or "2026-12-29",
-                "reason": reason_clean,
-                "approver": authority,
-                "status": status,
-            })
-            st.session_state.messages.append({
-                "agent": "Principal / Staff Agent",
-                "payload": {
-                    "type": "text",
-                    "text": (
-                        f"Leave {req_id} processed for {student_clean} ({lv_type}, {int(lv_days)} day(s))\n"
-                        f"• Decision: {status}\n"
-                        f"• Authority: {authority}\n"
-                        f"• Note: {note}"
-                    ),
-                },
-            })
-            st.session_state.scroll_nonce += 1
-            st.rerun()
 
-        for req in st.session_state.leave_requests:
+        with tab_rc:
+            rc_classes = list(db["report_cards"].keys())
+            sel_cls = st.selectbox("Select Class", rc_classes, index=len(rc_classes) - 1, key="side_rc")
+            rows = [
+                {
+                    "Roll": s["roll"],
+                    "Student": s["name"],
+                    "Total": f"{s['total_obtained']}/{s['total_max']}",
+                    "%": f"{s['percentage']}%",
+                    "Att%": f"{s['attendance_pct']}%",
+                    "Status": s["attendance_status"],
+                }
+                for s in db["report_cards"][sel_cls]
+            ]
+            st.dataframe(rows, use_container_width=True, hide_index=True)
+
+        with tab_uni:
+            uni_classes = ["Nursery", "LKG", "UKG"] + [f"Class {i}" for i in range(1, 11)]
+            sel_u_cls = st.selectbox("Select Class for Uniform", uni_classes, index=3, key="side_uni")
+            st.markdown(format_uniform_details(sel_u_cls).replace("\n", "  \n"))
+
+        with tab_fee:
+            student_key = st.selectbox(
+                "Select Student",
+                options=list(st.session_state.fee_ledger.keys()),
+                format_func=lambda k: f"{st.session_state.fee_ledger[k]['name']} ({st.session_state.fee_ledger[k]['class']})",
+                key="side_fee",
+            )
+            rec = st.session_state.fee_ledger[student_key]
+            paid_total = sum(amt for _, amt in rec["payments"])
+            balance_due = max(rec["yearly_fee"] - paid_total, 0)
+            dates_str = ", ".join([f"{dt}: Rs.{amt}" for dt, amt in rec["payments"]])
             st.markdown(
-                f'<div class="leave-card">'
-                f'<b>{html.escape(req["id"])}</b> — {html.escape(req["student"])} ({html.escape(req["type"])}, {req["days"]}d)<br/>'
-                f'Date: {html.escape(req["date"])} | Reason: {html.escape(req["reason"])}<br/>'
-                f'<b>{html.escape(req["status"])}</b> by <i>{html.escape(req["approver"])}</i>'
-                f'</div>',
-                unsafe_allow_html=True,
+                f"**Class:** {rec['class']}  \n"
+                f"**Paid Dates:** {dates_str}  \n"
+                f"**Total Paid:** Rs.{paid_total}  \n"
+                f"**Balance Due:** Rs.{balance_due}  \n"
+                f"**Next Due:** {rec['next_due_date']}"
             )
 
-    st.markdown("</div>", unsafe_allow_html=True)
+        with tab_leave:
+            with st.form("leave_req_form", clear_on_submit=True):
+                lv_student = st.text_input("Student Name & Class", placeholder="e.g. Syed Ahmad (Class 5)")
+                c_type, c_days = st.columns([2, 1])
+                lv_type = c_type.selectbox("Leave Type", ["Half-Day", "Full-Day Leave", "Absence"])
+                lv_days = c_days.number_input("Days", min_value=1, max_value=30, value=1, step=1)
+                lv_date = st.text_input("Date", value="2026-12-29")
+                lv_reason = st.text_input("Reason", placeholder="e.g. Fever / Medical")
+                lv_submit = st.form_submit_button("Submit Leave Request", use_container_width=True)
+
+            if lv_submit and lv_student.strip():
+                student_clean = lv_student.strip()
+                reason_clean = lv_reason.strip() or "Not specified"
+                cls_lbl, authority, status, note = decide_leave_authority(
+                    student_clean, lv_type, int(lv_days), reason_clean, db
+                )
+                req_id = f"LV-{101 + len(st.session_state.leave_requests)}"
+                st.session_state.leave_requests.insert(0, {
+                    "id": req_id,
+                    "student": student_clean,
+                    "class": cls_lbl,
+                    "type": lv_type,
+                    "days": int(lv_days),
+                    "date": lv_date.strip() or "2026-12-29",
+                    "reason": reason_clean,
+                    "approver": authority,
+                    "status": status,
+                })
+                st.session_state.messages.append({
+                    "agent": "Principal / Staff Agent",
+                    "payload": {
+                        "type": "text",
+                        "text": (
+                            f"Leave {req_id} processed for {student_clean} ({lv_type}, {int(lv_days)} day(s))\n"
+                            f"• Decision: {status}\n"
+                            f"• Authority: {authority}\n"
+                            f"• Note: {note}"
+                        ),
+                    },
+                })
+                st.session_state.scroll_nonce += 1
+                st.rerun()
+
+            for req in st.session_state.leave_requests:
+                st.markdown(
+                    f'<div class="leave-card">'
+                    f'<b>{html.escape(req["id"])}</b> — {html.escape(req["student"])} ({html.escape(req["type"])}, {req["days"]}d)<br/>'
+                    f'Date: {html.escape(req["date"])} | Reason: {html.escape(req["reason"])}<br/>'
+                    f'<b>{html.escape(req["status"])}</b> by <i>{html.escape(req["approver"])}</i>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+
+        st.markdown("</div>", unsafe_allow_html=True)
 
 components.html(
     f"""
