@@ -51,9 +51,10 @@ st.markdown(
     """
 <style>
 html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-  overflow: hidden !important;
-  height: 100vh !important;
-  max-height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  max-height: none !important;
 }
 .stApp, [data-testid="stAppViewContainer"] {
   background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 48%, #eff6ff 100%) !important;
@@ -67,7 +68,7 @@ footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 2.3rem 1rem 0.6rem 1rem !important;
+  padding: 2.2rem 1rem 1rem 1rem !important;
 }
 .top-header-card {
   position: relative !important;
@@ -83,20 +84,20 @@ footer { visibility: hidden !important; }
   border: 1.5px solid #99f6e4;
   border-left: 7px solid #0d9488;
   border-radius: 16px;
-  padding: 10px 16px;
-  margin-bottom: 10px;
+  padding: 9px 16px;
+  margin-bottom: 8px;
   box-shadow: 0 4px 14px rgba(13, 148, 136, 0.10);
 }
 .school-side {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 240px;
   flex: 1 1 420px;
 }
 .school-logo {
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
   border-radius: 12px;
   background: #f0fdfa;
@@ -105,7 +106,7 @@ footer { visibility: hidden !important; }
   flex-shrink: 0;
 }
 .school-name {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 900;
   color: #0f172a;
   line-height: 1.18;
@@ -114,7 +115,7 @@ footer { visibility: hidden !important; }
   word-break: break-word;
 }
 .school-addr {
-  font-size: 12.5px;
+  font-size: 12px;
   color: #334155;
   margin-top: 2px;
   font-weight: 500;
@@ -122,20 +123,20 @@ footer { visibility: hidden !important; }
 .agent-side {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%) !important;
   color: #0f172a !important;
   border: 1.5px solid #7dd3fc;
   border-radius: 14px;
-  padding: 7px 14px;
-  min-width: 240px;
-  max-width: 340px;
+  padding: 6px 12px;
+  min-width: 230px;
+  max-width: 330px;
   width: 100%;
-  flex: 0 1 320px;
+  flex: 0 1 310px;
 }
 .agent-side img {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   background: #ffffff;
   padding: 2px;
@@ -144,7 +145,7 @@ footer { visibility: hidden !important; }
   flex-shrink: 0;
 }
 .agent-side-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
   color: #0f172a;
@@ -153,19 +154,19 @@ footer { visibility: hidden !important; }
   background: #ffffff;
   border: 1.5px solid #bae6fd;
   border-radius: 12px;
-  padding: 5px 4px 3px 4px;
+  padding: 4px 4px 2px 4px;
   text-align: center;
   box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   transition: transform 0.15s ease;
 }
 .sub-agent-card:hover { transform: translateY(-2px); }
 .sub-agent-card img {
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 50%;
   object-fit: cover; object-position: top center;
   border: 2px solid #0d9488; background: #f0fdfa;
 }
-.sub-agent-name { font-size: 10.5px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+.sub-agent-name { font-size: 10px; font-weight: 800; color: #0f172a; margin-top: 2px; }
 .panel-box {
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
@@ -174,22 +175,22 @@ footer { visibility: hidden !important; }
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 .panel-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   color: #0f172a;
   margin-bottom: 6px;
   border-bottom: 2px solid #ccfbf1;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
 }
 .msg-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 8px 0;
+  margin: 7px 0;
 }
 .msg-row.user { justify-content: flex-end; }
 .avatar-ring {
-  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%;
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
   background: #ffffff; border: 2px solid #0d9488; overflow: hidden;
   box-shadow: 0 3px 10px rgba(13, 148, 136, 0.16);
 }
@@ -197,14 +198,14 @@ footer { visibility: hidden !important; }
 .cloud-msg {
   max-width: 92%; background: #ffffff; color: #0f172a;
   border: 1.5px solid #99f6e4; border-radius: 18px 18px 18px 4px;
-  padding: 9px 13px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
+  padding: 8px 12px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
   white-space: pre-wrap; word-break: break-word;
 }
-.cloud-agent { font-size: 11.5px; font-weight: 800; color: #0f766e; margin-bottom: 3px; }
-.cloud-body { font-size: 13.5px; line-height: 1.48; color: #0f172a; }
+.cloud-agent { font-size: 11px; font-weight: 800; color: #0f766e; margin-bottom: 2px; }
+.cloud-body { font-size: 13px; line-height: 1.45; color: #0f172a; }
 .user-msg {
   max-width: 75%; background: #0d9488 !important; color: #ffffff !important;
-  border-radius: 18px 18px 4px 18px; padding: 9px 13px; font-size: 13.5px;
+  border-radius: 18px 18px 4px 18px; padding: 8px 12px; font-size: 13px;
   box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22); word-break: break-word;
 }
 .report-card-box {
@@ -212,7 +213,7 @@ footer { visibility: hidden !important; }
   background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
   border: 1.5px solid #5eead4;
   border-radius: 14px;
-  padding: 10px 12px;
+  padding: 9px 11px;
   overflow-x: auto;
 }
 .report-meta {
@@ -249,13 +250,13 @@ footer { visibility: hidden !important; }
 .styled-tbl th {
   background: linear-gradient(90deg, #0d9488 0%, #0284c7 100%);
   color: #ffffff;
-  padding: 7px 9px;
+  padding: 6px 8px;
   text-align: center;
   font-weight: 800;
 }
 .styled-tbl th:first-child, .styled-tbl td:first-child { text-align: left; }
 .styled-tbl td {
-  padding: 6px 9px;
+  padding: 5px 8px;
   border-bottom: 1px solid #e2e8f0;
   color: #0f172a;
   text-align: center;
@@ -278,7 +279,7 @@ footer { visibility: hidden !important; }
   border-radius: 9px !important;
   font-weight: 700 !important;
   font-size: 12px !important;
-  padding: 0.36rem 0.5rem !important;
+  padding: 0.34rem 0.5rem !important;
   white-space: nowrap !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
@@ -292,7 +293,7 @@ footer { visibility: hidden !important; }
   border-radius: 9px !important;
 }
 .input-avatar {
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 34px; height: 34px; border-radius: 50%;
   background: #ffffff; border: 2px solid #0d9488 !important;
   overflow: hidden; margin: 2px auto 0 auto;
 }
@@ -1034,7 +1035,7 @@ with left_col:
                 st.session_state.scroll_nonce += 1
                 st.rerun()
 
-    chat_box = st.container(height=360, border=True)
+    chat_box = st.container(height=280, border=True)
     with chat_box:
         for msg in st.session_state.messages:
             agent = msg["agent"]
@@ -1084,7 +1085,7 @@ with left_col:
         st.rerun()
 
 with right_col:
-    right_scroll = st.container(height=500, border=False)
+    right_scroll = st.container(height=410, border=False)
     with right_scroll:
         st.markdown('<div class="panel-box"><div class="panel-title">School Tools & Records</div>', unsafe_allow_html=True)
         tab_bus, tab_rc, tab_uni, tab_fee, tab_leave = st.tabs(["Transport", "Reports", "Uniform", "Fees", "Leave"])
@@ -1116,7 +1117,7 @@ with right_col:
                 f"""
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<div id="bus-map" style="height:220px;width:100%;border-radius:10px;border:1px solid #cbd5e1;"></div>
+<div id="bus-map" style="height:200px;width:100%;border-radius:10px;border:1px solid #cbd5e1;"></div>
 <script>
 const stops = {stops_json};
 const map = L.map("bus-map").setView([stops[0].lat, stops[0].lng], 12);
@@ -1139,7 +1140,7 @@ stops.forEach((s, idx) => {{
 map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
 </script>
 """,
-                height=235,
+                height=215,
             )
 
         with tab_rc:
