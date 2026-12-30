@@ -27,19 +27,19 @@ st.set_page_config(
 WELCOME_GREETING = "Hi! Welcome to Sultan-ul-Uloom High School."
 
 CLASS_TEACHERS = {
-    "Nursery": {"name": "Ms. Farhana Begum", "phone": "+91 98480 11001", "email": "nursery.ct@sultanululoom.edu.in"},
-    "LKG": {"name": "Mrs. Rubina Sultana", "phone": "+91 98480 11002", "email": "lkg.ct@sultanululoom.edu.in"},
-    "UKG": {"name": "Mrs. Tasneem Fatima", "phone": "+91 98480 11003", "email": "ukg.ct@sultanululoom.edu.in"},
-    "Class 1": {"name": "Ms. Nazia Parveen", "phone": "+91 98480 11011", "email": "c1.ct@sultanululoom.edu.in"},
-    "Class 2": {"name": "Mrs. Salma Siddiqui", "phone": "+91 98480 11012", "email": "c2.ct@sultanululoom.edu.in"},
-    "Class 3": {"name": "Ms. Mehnaz Begum", "phone": "+91 98480 11013", "email": "c3.ct@sultanululoom.edu.in"},
-    "Class 4": {"name": "Mrs. Shagufta Khan", "phone": "+91 98480 11014", "email": "c4.ct@sultanululoom.edu.in"},
-    "Class 5": {"name": "Mr. Irfan Ahmed", "phone": "+91 98480 11015", "email": "c5.ct@sultanululoom.edu.in"},
-    "Class 6": {"name": "Mrs. Yasmeen Ali", "phone": "+91 98480 11016", "email": "c6.ct@sultanululoom.edu.in"},
-    "Class 7": {"name": "Mr. Sohail Qureshi", "phone": "+91 98480 11017", "email": "c7.ct@sultanululoom.edu.in"},
-    "Class 8": {"name": "Mrs. Kahkashan Mirza", "phone": "+91 98480 11018", "email": "c8.ct@sultanululoom.edu.in"},
-    "Class 9": {"name": "Mr. Nadeem Siddiqui", "phone": "+91 98480 11019", "email": "c9.ct@sultanululoom.edu.in"},
-    "Class 10": {"name": "Mrs. Humera Fatima", "phone": "+91 98480 11020", "email": "c10.ct@sultanululoom.edu.in"},
+    "Nursery": {"name": "Ms. Farhana Begum", "qualification": "NTT, B.A.", "phone": "+91 98480 11001", "email": "nursery.ct@sultanululoom.edu.in"},
+    "LKG": {"name": "Mrs. Rubina Sultana", "qualification": "B.A., B.Ed.", "phone": "+91 98480 11002", "email": "lkg.ct@sultanululoom.edu.in"},
+    "UKG": {"name": "Mrs. Tasneem Fatima", "qualification": "B.Sc., B.Ed.", "phone": "+91 98480 11003", "email": "ukg.ct@sultanululoom.edu.in"},
+    "Class 1": {"name": "Ms. Nazia Parveen", "qualification": "B.A., D.El.Ed.", "phone": "+91 98480 11011", "email": "c1.ct@sultanululoom.edu.in"},
+    "Class 2": {"name": "Mrs. Salma Siddiqui", "qualification": "B.Com., B.Ed.", "phone": "+91 98480 11012", "email": "c2.ct@sultanululoom.edu.in"},
+    "Class 3": {"name": "Ms. Mehnaz Begum", "qualification": "B.A., B.Ed.", "phone": "+91 98480 11013", "email": "c3.ct@sultanululoom.edu.in"},
+    "Class 4": {"name": "Mrs. Shagufta Khan", "qualification": "M.A., B.Ed.", "phone": "+91 98480 11014", "email": "c4.ct@sultanululoom.edu.in"},
+    "Class 5": {"name": "Mr. Irfan Ahmed", "qualification": "B.Sc., B.Ed.", "phone": "+91 98480 11015", "email": "c5.ct@sultanululoom.edu.in"},
+    "Class 6": {"name": "Mrs. Yasmeen Ali", "qualification": "M.Sc., B.Ed.", "phone": "+91 98480 11016", "email": "c6.ct@sultanululoom.edu.in"},
+    "Class 7": {"name": "Mr. Sohail Qureshi", "qualification": "M.A., B.Ed.", "phone": "+91 98480 11017", "email": "c7.ct@sultanululoom.edu.in"},
+    "Class 8": {"name": "Mrs. Kahkashan Mirza", "qualification": "M.Sc., B.Ed.", "phone": "+91 98480 11018", "email": "c8.ct@sultanululoom.edu.in"},
+    "Class 9": {"name": "Mr. Nadeem Siddiqui", "qualification": "M.A., M.Ed.", "phone": "+91 98480 11019", "email": "c9.ct@sultanululoom.edu.in"},
+    "Class 10": {"name": "Mrs. Humera Fatima", "qualification": "M.Sc., M.Ed.", "phone": "+91 98480 11020", "email": "c10.ct@sultanululoom.edu.in"},
 }
 
 st.markdown(
@@ -50,7 +50,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   max-width: 100vw !important;
 }
 .stApp, [data-testid="stAppViewContainer"] {
-  background: linear-gradient(180deg, #eef6ff 0%, #f8fafc 45%, #e6f0fa 100%) !important;
+  background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 48%, #eff6ff 100%) !important;
   color: #0f172a !important;
 }
 [data-testid="stHeader"] {
@@ -61,24 +61,27 @@ footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 2.6rem 1rem 2.2rem 1rem !important;
+  padding: 8.6rem 1rem 2.2rem 1rem !important;
 }
 .top-header-card {
-  position: sticky;
-  top: 2.5rem;
-  z-index: 50;
+  position: fixed;
+  top: 2.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 1290px;
+  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
   background: #ffffff;
-  border: 1.5px solid #bfdbfe;
-  border-left: 7px solid #15803d;
+  border: 1.5px solid #99f6e4;
+  border-left: 7px solid #0d9488;
   border-radius: 16px;
   padding: 12px 18px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-  margin-bottom: 12px;
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.10);
 }
 .school-side {
   display: flex;
@@ -92,9 +95,9 @@ footer { visibility: hidden !important; }
   height: 58px;
   object-fit: contain;
   border-radius: 12px;
-  background: #ffffff;
+  background: #f0fdfa;
   padding: 4px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #99f6e4;
   flex-shrink: 0;
 }
 .school-name {
@@ -116,8 +119,9 @@ footer { visibility: hidden !important; }
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%) !important;
+  color: #0f172a !important;
+  border: 1.5px solid #7dd3fc;
   border-radius: 14px;
   padding: 8px 14px;
   min-width: 240px;
@@ -139,20 +143,23 @@ footer { visibility: hidden !important; }
   font-size: 15px;
   font-weight: 800;
   line-height: 1.2;
+  color: #0f172a;
 }
 .sub-agent-card {
   background: #ffffff;
-  border: 1.5px solid #bfdbfe;
-  border-radius: 10px;
-  padding: 5px 3px 3px 3px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 12px;
+  padding: 6px 4px 4px 4px;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
   margin-bottom: 4px;
+  transition: transform 0.15s ease;
 }
+.sub-agent-card:hover { transform: translateY(-2px); }
 .sub-agent-card img {
   width: 38px; height: 38px; border-radius: 50%;
   object-fit: cover; object-position: top center;
-  border: 2px solid #1d4ed8; background: #f8fafc;
+  border: 2px solid #0d9488; background: #f0fdfa;
 }
 .sub-agent-name { font-size: 10.5px; font-weight: 800; color: #0f172a; margin-top: 2px; }
 .panel-box {
@@ -167,7 +174,7 @@ footer { visibility: hidden !important; }
   font-weight: 800;
   color: #0f172a;
   margin-bottom: 8px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid #ccfbf1;
   padding-bottom: 6px;
 }
 .msg-row {
@@ -179,34 +186,88 @@ footer { visibility: hidden !important; }
 .msg-row.user { justify-content: flex-end; }
 .avatar-ring {
   width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
-  background: #ffffff; border: 2px solid #2563eb; overflow: hidden;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.16);
+  background: #ffffff; border: 2px solid #0d9488; overflow: hidden;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.16);
 }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .cloud-msg {
-  max-width: 85%; background: #ffffff; color: #0f172a;
-  border: 1.5px solid #93c5fd; border-radius: 18px 18px 18px 4px;
-  padding: 10px 14px; box-shadow: 0 3px 10px rgba(30, 64, 175, 0.08);
+  max-width: 90%; background: #ffffff; color: #0f172a;
+  border: 1.5px solid #99f6e4; border-radius: 18px 18px 18px 4px;
+  padding: 10px 14px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
   white-space: pre-wrap; word-break: break-word;
 }
-.cloud-agent { font-size: 11.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 2px; }
+.cloud-agent { font-size: 11.5px; font-weight: 800; color: #0f766e; margin-bottom: 4px; }
 .cloud-body { font-size: 14px; line-height: 1.5; color: #0f172a; }
 .user-msg {
-  max-width: 75%; background: #1d4ed8; color: #ffffff;
+  max-width: 75%; background: #0d9488 !important; color: #ffffff !important;
   border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px;
-  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.18); word-break: break-word;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22); word-break: break-word;
 }
+.report-card-box {
+  margin-top: 8px;
+  background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+  border: 1.5px solid #5eead4;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.badge-ok {
+  background: #dcfce7; color: #166534; border: 1px solid #86efac;
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+}
+.badge-warn {
+  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+}
+.badge-low {
+  background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+}
+.styled-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.styled-tbl th {
+  background: linear-gradient(90deg, #0d9488 0%, #0284c7 100%);
+  color: #ffffff;
+  padding: 8px 10px;
+  text-align: center;
+  font-weight: 800;
+}
+.styled-tbl th:first-child, .styled-tbl td:first-child { text-align: left; }
+.styled-tbl td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+  text-align: center;
+}
+.styled-tbl tbody tr:nth-child(even) { background: #f0fdfa; }
+.styled-tbl tbody tr:hover { background: #e0f2fe; }
 .leave-card {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-left: 4px solid #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid #0d9488;
   border-radius: 10px;
   padding: 8px 10px;
   margin-top: 8px;
   font-size: 12.5px;
 }
 .stButton > button, .stFormSubmitButton > button {
-  background-color: #dc2626 !important;
+  background-color: #0d9488 !important;
   color: #ffffff !important;
   border: none !important;
   border-radius: 9px !important;
@@ -216,18 +277,18 @@ footer { visibility: hidden !important; }
   white-space: nowrap !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
-  background-color: #b91c1c !important;
+  background-color: #0f766e !important;
   color: #ffffff !important;
 }
 .stTextInput input {
   background: #ffffff !important;
   color: #0f172a !important;
-  border: 1.5px solid #93c5fd !important;
+  border: 1.5px solid #5eead4 !important;
   border-radius: 9px !important;
 }
 .input-avatar {
   width: 38px; height: 38px; border-radius: 50%;
-  background: #ffffff; border: 2px solid #dc2626;
+  background: #ffffff; border: 2px solid #0d9488 !important;
   overflow: hidden; margin: 2px auto 0 auto;
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -411,51 +472,11 @@ DEFAULT_DB = {
             "incharge_name": "Mrs. Shabana Kausar",
             "incharge_phone": "+91 98480 20104",
             "stops": [
-                {
-                    "place": "Bandlaguda X Roads",
-                    "pickup_time": "7:15 AM",
-                    "students_picked": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"],
-                    "drop_time": "4:12 PM",
-                    "students_dropped": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"],
-                    "lat": 17.3195,
-                    "lng": 78.4867,
-                },
-                {
-                    "place": "Hashamabad",
-                    "pickup_time": "7:28 AM",
-                    "students_picked": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"],
-                    "drop_time": "3:58 PM",
-                    "students_dropped": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"],
-                    "lat": 17.3398,
-                    "lng": 78.4748,
-                },
-                {
-                    "place": "Tolichowki",
-                    "pickup_time": "7:45 AM",
-                    "students_picked": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"],
-                    "drop_time": "3:42 PM",
-                    "students_dropped": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"],
-                    "lat": 17.3984,
-                    "lng": 78.4126,
-                },
-                {
-                    "place": "Mehdipatnam X Roads",
-                    "pickup_time": "7:58 AM",
-                    "students_picked": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"],
-                    "drop_time": "3:30 PM",
-                    "students_dropped": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"],
-                    "lat": 17.3959,
-                    "lng": 78.4312,
-                },
-                {
-                    "place": "Sultan-ul-Uloom School",
-                    "pickup_time": "8:15 AM (Reach)",
-                    "students_picked": [],
-                    "drop_time": "3:15 PM (Start)",
-                    "students_dropped": [],
-                    "lat": 17.3765,
-                    "lng": 78.4585,
-                },
+                {"place": "Bandlaguda X Roads", "pickup_time": "7:15 AM", "students_picked": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"], "drop_time": "4:12 PM", "students_dropped": ["Ayaan Khan (UKG-A)", "Hina Begum (Class 3-B)"], "lat": 17.3195, "lng": 78.4867},
+                {"place": "Hashamabad", "pickup_time": "7:28 AM", "students_picked": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"], "drop_time": "3:58 PM", "students_dropped": ["Zaid Hussain (Class 6-B)", "Bilal Qureshi (Class 5-B)"], "lat": 17.3398, "lng": 78.4748},
+                {"place": "Tolichowki", "pickup_time": "7:45 AM", "students_picked": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"], "drop_time": "3:42 PM", "students_dropped": ["Farhan Ahmed (Class 9-A)", "Sara Mirza (Class 10-A)"], "lat": 17.3984, "lng": 78.4126},
+                {"place": "Mehdipatnam X Roads", "pickup_time": "7:58 AM", "students_picked": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"], "drop_time": "3:30 PM", "students_dropped": ["Mariam Fatima (Class 7-A)", "Omar Farooq (Class 4-A)"], "lat": 17.3959, "lng": 78.4312},
+                {"place": "Sultan-ul-Uloom School", "pickup_time": "8:15 AM (Reach)", "students_picked": [], "drop_time": "3:15 PM (Start)", "students_dropped": [], "lat": 17.3765, "lng": 78.4585},
             ],
         },
         "Bus 2": {
@@ -465,42 +486,10 @@ DEFAULT_DB = {
             "incharge_name": "Ms. Asma Siddiqua",
             "incharge_phone": "+91 98480 20108",
             "stops": [
-                {
-                    "place": "Barkas",
-                    "pickup_time": "7:20 AM",
-                    "students_picked": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"],
-                    "drop_time": "3:58 PM",
-                    "students_dropped": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"],
-                    "lat": 17.3168,
-                    "lng": 78.4998,
-                },
-                {
-                    "place": "Chandrayangutta",
-                    "pickup_time": "7:34 AM",
-                    "students_picked": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"],
-                    "drop_time": "3:45 PM",
-                    "students_dropped": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"],
-                    "lat": 17.3217,
-                    "lng": 78.4789,
-                },
-                {
-                    "place": "Bahadurpura",
-                    "pickup_time": "7:52 AM",
-                    "students_picked": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"],
-                    "drop_time": "3:28 PM",
-                    "students_dropped": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"],
-                    "lat": 17.3616,
-                    "lng": 78.4557,
-                },
-                {
-                    "place": "Sultan-ul-Uloom School",
-                    "pickup_time": "8:10 AM (Reach)",
-                    "students_picked": [],
-                    "drop_time": "3:15 PM (Start)",
-                    "students_dropped": [],
-                    "lat": 17.3765,
-                    "lng": 78.4585,
-                },
+                {"place": "Barkas", "pickup_time": "7:20 AM", "students_picked": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"], "drop_time": "3:58 PM", "students_dropped": ["Zoya Siddiqui (Nursery-A)", "Tariq Mahmood (Class 4-B)"], "lat": 17.3168, "lng": 78.4998},
+                {"place": "Chandrayangutta", "pickup_time": "7:34 AM", "students_picked": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"], "drop_time": "3:45 PM", "students_dropped": ["Ayesha Fatima (Class 10-A)", "Rehan Siddiqui (Class 7-B)"], "lat": 17.3217, "lng": 78.4789},
+                {"place": "Bahadurpura", "pickup_time": "7:52 AM", "students_picked": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"], "drop_time": "3:28 PM", "students_dropped": ["Danish Ali (Class 8-A)", "Bushra Khan (Class 2-A)"], "lat": 17.3616, "lng": 78.4557},
+                {"place": "Sultan-ul-Uloom School", "pickup_time": "8:10 AM (Reach)", "students_picked": [], "drop_time": "3:15 PM (Start)", "students_dropped": [], "lat": 17.3765, "lng": 78.4585},
             ],
         },
     },
@@ -558,16 +547,19 @@ def load_knowledge():
                     merged["transport"][b_name] = b_val
             elif k == "class_teachers" and isinstance(v, dict):
                 for cls_k, val in v.items():
+                    base_info = CLASS_TEACHERS.get(cls_k, {})
                     if isinstance(val, dict):
                         merged["class_teachers"][cls_k] = {
-                            "name": val.get("name", CLASS_TEACHERS.get(cls_k, {}).get("name", "Class Teacher")),
-                            "phone": val.get("phone", CLASS_TEACHERS.get(cls_k, {}).get("phone", "+91 98480 11000")),
-                            "email": val.get("email", CLASS_TEACHERS.get(cls_k, {}).get("email", "staff@sultanululoom.edu.in")),
+                            "name": val.get("name", base_info.get("name", "Class Teacher")),
+                            "qualification": val.get("qualification", base_info.get("qualification", "B.Ed.")),
+                            "phone": val.get("phone", base_info.get("phone", "+91 98480 11000")),
+                            "email": val.get("email", base_info.get("email", "staff@sultanululoom.edu.in")),
                         }
                     else:
                         prev = merged["class_teachers"].get(cls_k, {})
                         merged["class_teachers"][cls_k] = {
                             "name": str(val),
+                            "qualification": prev.get("qualification", base_info.get("qualification", "B.Ed.")),
                             "phone": prev.get("phone", "+91 98480 11000"),
                             "email": prev.get("email", "staff@sultanululoom.edu.in"),
                         }
@@ -599,7 +591,7 @@ def img_to_uri(paths):
 def fallback_logo_uri():
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'
-        '<rect width="96" height="96" rx="20" fill="#15803d"/>'
+        '<rect width="96" height="96" rx="20" fill="#0d9488"/>'
         '<text x="48" y="57" font-size="34" font-family="Arial,sans-serif" font-weight="800" fill="#ffffff" text-anchor="middle">SU</text>'
         '</svg>'
     )
@@ -641,12 +633,17 @@ def extract_subject_label(q: str):
 def format_teachers_table(teachers_map: dict, target_cls: str = None, wants_contact: bool = False) -> str:
     if target_cls and target_cls in teachers_map:
         info = teachers_map[target_cls]
+        qual = info.get("qualification", "B.Ed.")
         if wants_contact:
-            return f"{info['name']} ({info['phone']}, {info['email']})"
-        return info["name"]
-    rows = ["| Class | Class Teacher | Phone | Email |", "| :--- | :--- | :--- | :--- |"]
+            return f"{info['name']} ({qual}) — {info['phone']}, {info['email']}"
+        return f"{info['name']} ({qual})"
+    rows = [
+        "| Class | Class Teacher | Qualification | Phone | Email |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
     for cls_name, info in teachers_map.items():
-        rows.append(f"| {cls_name} | {info['name']} | {info['phone']} | {info['email']} |")
+        qual = info.get("qualification", "B.Ed.")
+        rows.append(f"| {cls_name} | {info['name']} | {qual} | {info['phone']} | {info['email']} |")
     return "Class-Wise Teachers Directory:\n\n" + "\n".join(rows)
 
 
@@ -681,26 +678,66 @@ def decide_leave_authority(student_text: str, leave_type: str, days: int, reason
     return cls_label, authority, status, note
 
 
-def format_student_report(st_rec: dict) -> str:
+def format_student_report_html(st_rec: dict) -> str:
+    att = st_rec["attendance_pct"]
+    badge_cls = "badge-ok" if att >= 75 else ("badge-warn" if att >= 65 else "badge-low")
     short_note = (
-        f"Shortfall: {st_rec['attendance_shortfall_pct']}% (Required for Final Exam: {st_rec['required_final_att_pct']}%)"
+        f"Shortfall: {st_rec['attendance_shortfall_pct']}% (Req: {st_rec['required_final_att_pct']}%)"
         if st_rec["attendance_shortfall_pct"] > 0
-        else f"Eligible for Final Exam (Required: {st_rec['required_final_att_pct']}%)"
+        else f"Eligible for Final Exam (Req: {st_rec['required_final_att_pct']}%)"
     )
-    rows = [
-        "| Subject | FA1 | FA2 | FA3 | SA1 | Total |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: |",
-    ]
+    rows_html = []
     for sub, sc in st_rec["subjects"].items():
-        rows.append(
-            f"| {sub} | {sc['FA1']}/25 | {sc['FA2']}/25 | {sc['FA3']}/25 | {sc['SA1']}/100 | {sc['total']}/{sc['max']} |"
+        rows_html.append(
+            f"<tr>"
+            f"<td><b>{html.escape(sub)}</b></td>"
+            f"<td>{sc['FA1']}/25</td>"
+            f"<td>{sc['FA2']}/25</td>"
+            f"<td>{sc['FA3']}/25</td>"
+            f"<td>{sc['SA1']}/100</td>"
+            f"<td><b>{sc['total']}/{sc['max']}</b></td>"
+            f"</tr>"
         )
-    summary = (
-        f"Roll {st_rec['roll']} — {st_rec['name']} ({st_rec['class']})\n"
-        f"Total Marks: {st_rec['total_obtained']}/{st_rec['total_max']} ({st_rec['percentage']}%)\n"
-        f"Attendance: {st_rec['attendance_pct']}% | {st_rec['attendance_status']} | {short_note}"
+    return (
+        f'<div class="report-card-box">'
+        f'<div class="report-meta">'
+        f'<span>Roll {st_rec["roll"]} — {html.escape(st_rec["name"])} ({html.escape(st_rec["class"])})</span>'
+        f'<span>| Total: <b>{st_rec["total_obtained"]}/{st_rec["total_max"]} ({st_rec["percentage"]}%)</b></span>'
+        f'<span class="{badge_cls}">Att: {att}% • {html.escape(st_rec["attendance_status"])}</span>'
+        f'</div>'
+        f'<div style="font-size:11.5px;color:#334155;margin-bottom:8px;">{html.escape(short_note)}</div>'
+        f'<table class="styled-tbl">'
+        f'<thead><tr><th>Subject</th><th>FA1</th><th>FA2</th><th>FA3</th><th>SA1</th><th>Total</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody>'
+        f'</table>'
+        f'</div>'
     )
-    return summary + "\n\n" + "\n".join(rows)
+
+
+def format_class_report_html(cls_label: str, students: list) -> str:
+    rows_html = []
+    for s in students:
+        att = s["attendance_pct"]
+        badge_cls = "badge-ok" if att >= 75 else ("badge-warn" if att >= 65 else "badge-low")
+        rows_html.append(
+            f"<tr>"
+            f"<td>{s['roll']}</td>"
+            f"<td><b>{html.escape(s['name'])}</b></td>"
+            f"<td>{s['total_obtained']}/{s['total_max']}</td>"
+            f"<td><b>{s['percentage']}%</b></td>"
+            f"<td><span class='{badge_cls}'>{att}%</span></td>"
+            f"<td>{html.escape(s['attendance_status'])}</td>"
+            f"</tr>"
+        )
+    return (
+        f'<div class="report-card-box">'
+        f'<div class="report-meta"><span>{html.escape(cls_label)} — FA1, FA2, FA3 &amp; SA1 Result Summary</span></div>'
+        f'<table class="styled-tbl">'
+        f'<thead><tr><th>Roll</th><th>Student</th><th>Total</th><th>%</th><th>Att%</th><th>Status</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody>'
+        f'</table>'
+        f'</div>'
+    )
 
 
 if "fee_ledger" not in st.session_state:
@@ -732,66 +769,65 @@ if "scroll_nonce" not in st.session_state:
 def route_query(query: str, db: dict):
     q = (query or "").strip().lower()
     if not q:
-        return "Management Agent", WELCOME_GREETING
+        return "Management Agent", {"type": "text", "text": WELCOME_GREETING}
 
     cls_label = extract_class_label(q)
     teachers_map = db.get("class_teachers", CLASS_TEACHERS)
     wants_contact = any(w in q for w in ["contact", "phone", "number", "email", "mail"])
 
-    # Strict single-field answers for specific queries
     transport_map = db.get("transport", DEFAULT_DB["transport"])
     bus_key = "Bus 2" if ("bus 2" in q or "bus2" in q) else "Bus 1"
     if "driver" in q and ("name" in q or "kaun" in q or "who" in q):
         b = transport_map[bus_key]
-        return "Transport Agent", f"{b['driver_name']} ({b['driver_phone']})" if wants_contact else b["driver_name"]
+        return "Transport Agent", {"type": "text", "text": f"{b['driver_name']} ({b['driver_phone']})" if wants_contact else b["driver_name"]}
     if "incharge" in q and ("name" in q or "kaun" in q or "who" in q):
         b = transport_map[bus_key]
-        return "Transport Agent", f"{b['incharge_name']} ({b['incharge_phone']})" if wants_contact else b["incharge_name"]
+        return "Transport Agent", {"type": "text", "text": f"{b['incharge_name']} ({b['incharge_phone']})" if wants_contact else b["incharge_name"]}
 
-    if any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "contact"]):
-        if cls_label or any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty"]):
-            return "Principal / Staff Agent", format_teachers_table(teachers_map, cls_label, wants_contact=wants_contact)
+    if any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "contact", "qualification"]):
+        if cls_label or any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "qualification"]):
+            return "Principal / Staff Agent", {"type": "text", "text": format_teachers_table(teachers_map, cls_label, wants_contact=wants_contact)}
         p = db["principal"]
-        return "Principal / Staff Agent", f"{p['name']} ({p['contact']}, {p['email']})"
+        return "Principal / Staff Agent", {"type": "text", "text": f"{p['name']} ({p['qualification']}) — {p['contact']}, {p['email']}"}
 
     if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
         target_cls = cls_label or "Class 1"
         ct = teachers_map.get(target_cls, {}).get("name", "Class Teacher")
         return (
             "Principal / Staff Agent",
-            f"Leave Desk ({target_cls}):\n"
-            f"• 1–2 din ki leave Class Teacher ({ct}) approve karti/karte hain.\n"
-            f"• 3+ din ya medical/special leave Principal ({db['principal']['name']}) approve karti hain.\n"
-            f"• Right panel ke Leave tab mein form fill karein — automatic approval assign hoga."
+            {
+                "type": "text",
+                "text": (
+                    f"Leave Desk ({target_cls}):\n"
+                    f"• 1–2 din ki leave Class Teacher ({ct}) approve karti/karte hain.\n"
+                    f"• 3+ din ya medical/special leave Principal ({db['principal']['name']}) approve karti hain."
+                ),
+            },
         )
 
     if any(k in q for k in ["uniform", "unifrom", "dress", "tie", "belt", "shoes", "socks", "kit"]):
         target_cls = cls_label or "Class 1"
-        return "Admission Agent", format_uniform_details(target_cls)
+        return "Admission Agent", {"type": "text", "text": format_uniform_details(target_cls)}
 
     if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup", "pick up"]):
         if "bus 2" in q or "bus2" in q:
-            return "Transport Agent", format_bus_details("Bus 2", transport_map["Bus 2"])
+            return "Transport Agent", {"type": "text", "text": format_bus_details("Bus 2", transport_map["Bus 2"])}
         if "bus 1" in q or "bus1" in q:
-            return "Transport Agent", format_bus_details("Bus 1", transport_map["Bus 1"])
+            return "Transport Agent", {"type": "text", "text": format_bus_details("Bus 1", transport_map["Bus 1"])}
         all_buses = [format_bus_details(b_name, b_info) for b_name, b_info in transport_map.items()]
-        return "Transport Agent", "\n\n".join(all_buses)
+        return "Transport Agent", {"type": "text", "text": "\n\n".join(all_buses)}
 
     rc_map = db.get("report_cards", DEFAULT_DB["report_cards"])
     for cls_name, students in rc_map.items():
         for st_rec in students:
             base_n = st_rec["name"].split(" (")[0].lower()
-            if base_n in q and any(w in q for w in ["report", "card", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
-                return "Academic Agent", format_student_report(st_rec)
+            if base_n in q and any(w in q for w in ["report", "card", "result", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
+                return "Academic Agent", {"type": "html", "html": format_student_report_html(st_rec), "plain": f"{st_rec['name']} {st_rec['total_obtained']}/{st_rec['total_max']} ({st_rec['percentage']}%)"}
 
-    if any(w in q for w in ["report card", "fa1", "fa2", "fa3", "sa1", "attendance", "final exam", "marks"]):
+    if any(w in q for w in ["report card", "report", "result", "fa1", "fa2", "fa3", "sa1", "attendance", "final exam", "marks"]):
         target_cls = cls_label or "Class 10"
         students = rc_map.get(target_cls, [])
-        lines = [
-            f"• Roll {s['roll']} {s['name']}: {s['total_obtained']}/{s['total_max']} ({s['percentage']}%) | Att: {s['attendance_pct']}% (Req: {s['required_final_att_pct']}%, {s['attendance_status']})"
-            for s in students
-        ]
-        return "Academic Agent", f"{target_cls} FA1, FA2, FA3 & SA1 Report Cards (10 Students):\n" + "\n".join(lines)
+        return "Academic Agent", {"type": "html", "html": format_class_report_html(target_cls, students), "plain": f"{target_cls} report card table"}
 
     library_items = db.get("library", DEFAULT_DB["library"])
     if any(k in q for k in ["library", "book", "books", "reader", "rack", "row", "col", "issue"]):
@@ -802,48 +838,56 @@ def route_query(query: str, db: dict):
         if subj:
             matched = [b for b in matched if b.get("subject", "").lower() == subj.lower()]
         if not matched:
-            return "Library Agent", f"{cls_label or 'Is class'} ke liye {subj or 'book'} stock mein nahi hai."
-        return "Library Agent", format_library_table(matched, cls_label, subj)
+            return "Library Agent", {"type": "text", "text": f"{cls_label or 'Is class'} ke liye {subj or 'book'} stock mein nahi hai."}
+        return "Library Agent", {"type": "text", "text": format_library_table(matched, cls_label, subj)}
 
     fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
     if any(k in q for k in ["fee", "fees", "due", "discount", "yearly", "monthly"]):
         c = cls_label or "Class 10"
         info = fees_table[c]
         if "yearly" in q and "monthly" not in q:
-            return "Admission Agent", f"Rs.{info['yearly']}"
+            return "Admission Agent", {"type": "text", "text": f"Rs.{info['yearly']}"}
         if "monthly" in q and "yearly" not in q:
-            return "Admission Agent", f"Rs.{info['monthly']}"
+            return "Admission Agent", {"type": "text", "text": f"Rs.{info['monthly']}"}
         table_md = (
             "| Class | Monthly Fee | Yearly Fee | 10% One-Time Off |\n"
             "| :--- | :---: | :---: | :---: |\n"
             f"| {c} | Rs.{info['monthly']} | Rs.{info['yearly']} | Rs.{info['one_time_10pct_off']} |"
         )
-        return "Admission Agent", f"Due Date: Har mahine ki 10th tarikh\n\n{table_md}"
+        return "Admission Agent", {"type": "text", "text": f"Due Date: Har mahine ki 10th tarikh\n\n{table_md}"}
 
     if "principal" in q:
         p = db["principal"]
-        return "Principal / Staff Agent", p["name"] if not wants_contact else f"{p['name']} ({p['contact']}, {p['email']})"
+        msg = f"{p['name']} ({p['qualification']})" if not wants_contact else f"{p['name']} ({p['qualification']}) — {p['contact']}, {p['email']}"
+        return "Principal / Staff Agent", {"type": "text", "text": msg}
 
     return (
         "Management Agent",
-        "Is sawal ka exact match nahi mila. Aap yeh pooch sakte hain:\n"
-        "• Driver ka naam / Bus 1 route\n"
-        "• Class 5 teacher / Class-wise teachers\n"
-        "• Class 10 fee / Yearly fee\n"
-        "• Class 6 English reader (Library)\n"
-        "• Class 10 report card / Sameer Ahmed marks",
+        {
+            "type": "text",
+            "text": (
+                "Is sawal ka exact match nahi mila. Aap yeh pooch sakte hain:\n"
+                "• Driver ka naam / Bus 1 route\n"
+                "• Class 5 teacher / Class-wise teachers\n"
+                "• Sameer Ahmed report card / Class 10 result\n"
+                "• Class 10 fee / Yearly fee\n"
+                "• Class 6 English reader"
+            ),
+        },
     )
 
 
 db = load_knowledge()
 if "messages" not in st.session_state:
-    st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
+    st.session_state.messages = [{"agent": "Management Agent", "payload": {"type": "text", "text": WELCOME_GREETING}}]
 
 logo_uri = img_to_uri(["supssac.png", "assets/supssac.png", "school_logo.png"]) or fallback_logo_uri()
 latest = st.session_state.messages[-1]
 active_agent = latest["agent"] if latest["agent"] != "You" else "Management Agent"
 desk_uri = img_to_uri(AGENT_ASSETS.get(active_agent, ["management_agent.png.png"])) or fallback_logo_uri()
-safe_speech = json.dumps(latest["text"][:260])
+latest_payload = latest.get("payload", {"type": "text", "text": latest.get("text", "")})
+speech_src = latest_payload.get("plain") or latest_payload.get("text") or ""
+safe_speech = json.dumps(speech_src[:260])
 
 school_full = db.get("school", DEFAULT_DB["school"])
 if "," in school_full:
@@ -866,8 +910,8 @@ st.markdown(
     <div>
       <div class="agent-side-title">{html.escape(active_agent)}</div>
       <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
-        <span id="st-badge" style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;">Idle</span>
-        <button onclick="speakHeader()" style="font-size:10.5px;padding:2px 9px;border:none;border-radius:6px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;">Speak</button>
+        <span id="st-badge" style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#0d9488;color:#fff;font-weight:700;">Idle</span>
+        <button onclick="speakHeader()" style="font-size:10.5px;padding:2px 9px;border:none;border-radius:6px;background:#0284c7;color:#ffffff;font-weight:700;cursor:pointer;">Speak</button>
       </div>
     </div>
   </div>
@@ -904,9 +948,9 @@ with left_col:
         with scol:
             st.markdown(f'<div class="sub-agent-card"><img src="{a_uri}" /><div class="sub-agent-name">{short_label}</div></div>', unsafe_allow_html=True)
             if st.button(f"Ask {short_label}", key=f"sub_{short_label}", use_container_width=True):
-                st.session_state.messages.append({"agent": "You", "text": q_text})
-                ag, rep = route_query(q_text, db)
-                st.session_state.messages.append({"agent": ag, "text": rep})
+                st.session_state.messages.append({"agent": "You", "payload": {"type": "text", "text": q_text}})
+                ag, pl = route_query(q_text, db)
+                st.session_state.messages.append({"agent": ag, "payload": pl})
                 st.session_state.scroll_nonce += 1
                 st.rerun()
 
@@ -914,24 +958,30 @@ with left_col:
     with chat_box:
         for msg in st.session_state.messages:
             agent = msg["agent"]
+            pl = msg.get("payload") or {"type": "text", "text": msg.get("text", "")}
             if agent == "You":
-                st.markdown(f'<div class="msg-row user"><div class="user-msg">{html.escape(msg["text"])}</div></div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="msg-row user"><div class="user-msg">{html.escape(pl.get("text", ""))}</div></div>', unsafe_allow_html=True)
             else:
                 uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"])) or fallback_logo_uri()
-                txt = msg["text"]
-                if "\n\n|" in txt:
-                    head_part, table_part = txt.split("\n\n|", 1)
-                    table_md = "|" + table_part
+                if pl.get("type") == "html":
                     st.markdown(
-                        f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(head_part)}</div></div></div>',
+                        f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg" style="width:100%;"><div class="cloud-agent">{html.escape(agent)}</div>{pl["html"]}</div></div>',
                         unsafe_allow_html=True,
                     )
-                    st.markdown(table_md)
                 else:
-                    st.markdown(
-                        f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(txt)}</div></div></div>',
-                        unsafe_allow_html=True,
-                    )
+                    txt = pl.get("text", "")
+                    if "\n\n|" in txt:
+                        head_part, table_part = txt.split("\n\n|", 1)
+                        st.markdown(
+                            f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(head_part)}</div></div></div>',
+                            unsafe_allow_html=True,
+                        )
+                        st.markdown("|" + table_part)
+                    else:
+                        st.markdown(
+                            f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(txt)}</div></div></div>',
+                            unsafe_allow_html=True,
+                        )
         st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
 
     with st.form("chat_form", clear_on_submit=True):
@@ -942,14 +992,14 @@ with left_col:
         clear_clicked = clr_col.form_submit_button("Clear Chat", use_container_width=True)
 
     if clear_clicked:
-        st.session_state.messages = [{"agent": "Management Agent", "text": WELCOME_GREETING}]
+        st.session_state.messages = [{"agent": "Management Agent", "payload": {"type": "text", "text": WELCOME_GREETING}}]
         st.session_state.scroll_nonce += 1
         st.rerun()
 
     if submitted and user_query.strip():
-        st.session_state.messages.append({"agent": "You", "text": user_query.strip()})
-        ag, rep = route_query(user_query.strip(), db)
-        st.session_state.messages.append({"agent": ag, "text": rep})
+        st.session_state.messages.append({"agent": "You", "payload": {"type": "text", "text": user_query.strip()}})
+        ag, pl = route_query(user_query.strip(), db)
+        st.session_state.messages.append({"agent": ag, "payload": pl})
         st.session_state.scroll_nonce += 1
         st.rerun()
 
@@ -992,7 +1042,7 @@ L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
   maxZoom: 19, attribution: "&copy; OpenStreetMap"
 }}).addTo(map);
 const latlngs = stops.map(s => [s.lat, s.lng]);
-L.polyline(latlngs, {{ color: "#1d4ed8", weight: 4 }}).addTo(map);
+L.polyline(latlngs, {{ color: "#0d9488", weight: 4 }}).addTo(map);
 stops.forEach((s, idx) => {{
   const picked = (s.students_picked && s.students_picked.length) ? s.students_picked.join(", ") : "School Reach";
   const dropped = (s.students_dropped && s.students_dropped.length) ? s.students_dropped.join(", ") : "School Start";
@@ -1080,12 +1130,15 @@ map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
             })
             st.session_state.messages.append({
                 "agent": "Principal / Staff Agent",
-                "text": (
-                    f"Leave {req_id} processed for {student_clean} ({lv_type}, {int(lv_days)} day(s))\n"
-                    f"• Decision: {status}\n"
-                    f"• Authority: {authority}\n"
-                    f"• Note: {note}"
-                ),
+                "payload": {
+                    "type": "text",
+                    "text": (
+                        f"Leave {req_id} processed for {student_clean} ({lv_type}, {int(lv_days)} day(s))\n"
+                        f"• Decision: {status}\n"
+                        f"• Authority: {authority}\n"
+                        f"• Note: {note}"
+                    ),
+                },
             })
             st.session_state.scroll_nonce += 1
             st.rerun()
