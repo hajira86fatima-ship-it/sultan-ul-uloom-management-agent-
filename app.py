@@ -24,22 +24,22 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-WELCOME_GREETING = "Assalamu Alaikum! Welcome to Sultan-ul-Uloom High School."
+WELCOME_GREETING = "Hi! Welcome to Sultan-ul-Uloom High School."
 
 CLASS_TEACHERS = {
-    "Nursery": "Ms. Farhana Begum",
-    "LKG": "Mrs. Rubina Sultana",
-    "UKG": "Mrs. Tasneem Fatima",
-    "Class 1": "Ms. Nazia Parveen",
-    "Class 2": "Mrs. Salma Siddiqui",
-    "Class 3": "Ms. Mehnaz Begum",
-    "Class 4": "Mrs. Shagufta Khan",
-    "Class 5": "Mr. Irfan Ahmed",
-    "Class 6": "Mrs. Yasmeen Ali",
-    "Class 7": "Mr. Sohail Qureshi",
-    "Class 8": "Mrs. Kahkashan Mirza",
-    "Class 9": "Mr. Nadeem Siddiqui",
-    "Class 10": "Mrs. Humera Fatima",
+    "Nursery": {"name": "Ms. Farhana Begum", "phone": "+91 98480 11001", "email": "nursery.ct@sultanululoom.edu.in"},
+    "LKG": {"name": "Mrs. Rubina Sultana", "phone": "+91 98480 11002", "email": "lkg.ct@sultanululoom.edu.in"},
+    "UKG": {"name": "Mrs. Tasneem Fatima", "phone": "+91 98480 11003", "email": "ukg.ct@sultanululoom.edu.in"},
+    "Class 1": {"name": "Ms. Nazia Parveen", "phone": "+91 98480 11011", "email": "c1.ct@sultanululoom.edu.in"},
+    "Class 2": {"name": "Mrs. Salma Siddiqui", "phone": "+91 98480 11012", "email": "c2.ct@sultanululoom.edu.in"},
+    "Class 3": {"name": "Ms. Mehnaz Begum", "phone": "+91 98480 11013", "email": "c3.ct@sultanululoom.edu.in"},
+    "Class 4": {"name": "Mrs. Shagufta Khan", "phone": "+91 98480 11014", "email": "c4.ct@sultanululoom.edu.in"},
+    "Class 5": {"name": "Mr. Irfan Ahmed", "phone": "+91 98480 11015", "email": "c5.ct@sultanululoom.edu.in"},
+    "Class 6": {"name": "Mrs. Yasmeen Ali", "phone": "+91 98480 11016", "email": "c6.ct@sultanululoom.edu.in"},
+    "Class 7": {"name": "Mr. Sohail Qureshi", "phone": "+91 98480 11017", "email": "c7.ct@sultanululoom.edu.in"},
+    "Class 8": {"name": "Mrs. Kahkashan Mirza", "phone": "+91 98480 11018", "email": "c8.ct@sultanululoom.edu.in"},
+    "Class 9": {"name": "Mr. Nadeem Siddiqui", "phone": "+91 98480 11019", "email": "c9.ct@sultanululoom.edu.in"},
+    "Class 10": {"name": "Mrs. Humera Fatima", "phone": "+91 98480 11020", "email": "c10.ct@sultanululoom.edu.in"},
 }
 
 st.markdown(
@@ -399,6 +399,7 @@ DEFAULT_DB = {
         "email": "principal@sultanululoom.edu.in",
         "contact": "+91 98480 10001",
     },
+    "class_teachers": CLASS_TEACHERS,
     "library": build_full_library(),
     "report_cards": build_report_cards(),
     "transport": {
@@ -541,6 +542,7 @@ def format_bus_details(bus_name: str, bus_info: dict) -> str:
 @st.cache_data
 def load_knowledge():
     merged = dict(DEFAULT_DB)
+    merged["class_teachers"] = {k: dict(v) for k, v in CLASS_TEACHERS.items()}
     if os.path.exists("school_knowledge.json"):
         with open("school_knowledge.json", "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -553,6 +555,21 @@ def load_knowledge():
                     if "stops" in b_val and isinstance(b_val["stops"], dict):
                         continue
                     merged["transport"][b_name] = b_val
+            elif k == "class_teachers" and isinstance(v, dict):
+                for cls_k, val in v.items():
+                    if isinstance(val, dict):
+                        merged["class_teachers"][cls_k] = {
+                            "name": val.get("name", CLASS_TEACHERS.get(cls_k, {}).get("name", "Class Teacher")),
+                            "phone": val.get("phone", CLASS_TEACHERS.get(cls_k, {}).get("phone", "+91 98480 11000")),
+                            "email": val.get("email", CLASS_TEACHERS.get(cls_k, {}).get("email", "staff@sultanululoom.edu.in")),
+                        }
+                    else:
+                        prev = merged["class_teachers"].get(cls_k, {})
+                        merged["class_teachers"][cls_k] = {
+                            "name": str(val),
+                            "phone": prev.get("phone", "+91 98480 11000"),
+                            "email": prev.get("email", "staff@sultanululoom.edu.in"),
+                        }
             elif v:
                 merged[k] = v
     return merged
@@ -599,6 +616,10 @@ def extract_class_label(q: str):
     m = re.search(r"\b(?:class\s*)?(10|[1-9])(?:st|nd|rd|th)?\b", q_low)
     if m:
         return f"Class {m.group(1)}"
+    word_map = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
+    mw = re.search(r"\bclass\s+(one|two|three|four|five|six|seven|eight|nine|ten)\b", q_low)
+    if mw:
+        return f"Class {word_map[mw.group(1)]}"
     return None
 
 
@@ -616,9 +637,37 @@ def extract_subject_label(q: str):
     return None
 
 
+def format_teachers_table(teachers_map: dict, target_cls: str = None) -> str:
+    if target_cls and target_cls in teachers_map:
+        info = teachers_map[target_cls]
+        return (
+            f"{target_cls} Class Teacher Contact Details:\n\n"
+            "| Class | Class Teacher | Phone | Email |\n"
+            "| :--- | :--- | :--- | :--- |\n"
+            f"| {target_cls} | {info['name']} | {info['phone']} | {info['email']} |"
+        )
+    rows = ["| Class | Class Teacher | Phone | Email |", "| :--- | :--- | :--- | :--- |"]
+    for cls_name, info in teachers_map.items():
+        rows.append(f"| {cls_name} | {info['name']} | {info['phone']} | {info['email']} |")
+    return "Class-Wise Teachers Directory:\n\n" + "\n".join(rows)
+
+
+def format_library_table(matched: list, cls_label: str = None, subj: str = None) -> str:
+    heading = f"Library Stock ({cls_label or 'All Classes'}{f' • {subj}' if subj else ''}, showing {min(len(matched), 10)} of {len(matched)}):"
+    rows = [
+        "| Book Title | Class | Subject | Rack/Row/Col | Stock |",
+        "| :--- | :--- | :--- | :---: | :---: |",
+    ]
+    for b in matched[:10]:
+        loc = f"{b['rack']}-{b['row']}-{b['col']}"
+        rows.append(f"| {b['title']} | {b['class']} | {b['subject']} | {loc} | {b['available']}/{b['total']} |")
+    return heading + "\n\n" + "\n".join(rows)
+
+
 def decide_leave_authority(student_text: str, leave_type: str, days: int, reason: str, db: dict):
+    teachers_map = db.get("class_teachers", CLASS_TEACHERS)
     cls_label = extract_class_label(student_text) or "Class 1"
-    class_teacher = CLASS_TEACHERS.get(cls_label, "Class Teacher")
+    class_teacher = teachers_map.get(cls_label, {}).get("name", "Class Teacher")
     principal_name = db["principal"]["name"]
 
     reason_low = (reason or "").lower()
@@ -635,21 +684,25 @@ def decide_leave_authority(student_text: str, leave_type: str, days: int, reason
 
 
 def format_student_report(st_rec: dict) -> str:
-    subj_lines = [
-        f"  - {sub}: FA1={sc['FA1']}/25, FA2={sc['FA2']}/25, FA3={sc['FA3']}/25, SA1={sc['SA1']}/100 => {sc['total']}/{sc['max']}"
-        for sub, sc in st_rec["subjects"].items()
-    ]
     short_note = (
         f"Shortfall: {st_rec['attendance_shortfall_pct']}% (Required for Final Exam: {st_rec['required_final_att_pct']}%)"
         if st_rec["attendance_shortfall_pct"] > 0
         else f"Eligible for Final Exam (Required: {st_rec['required_final_att_pct']}%)"
     )
-    return (
+    rows = [
+        "| Subject | FA1 | FA2 | FA3 | SA1 | Total |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for sub, sc in st_rec["subjects"].items():
+        rows.append(
+            f"| {sub} | {sc['FA1']}/25 | {sc['FA2']}/25 | {sc['FA3']}/25 | {sc['SA1']}/100 | {sc['total']}/{sc['max']} |"
+        )
+    summary = (
         f"Roll {st_rec['roll']} — {st_rec['name']} ({st_rec['class']})\n"
         f"Total Marks: {st_rec['total_obtained']}/{st_rec['total_max']} ({st_rec['percentage']}%)\n"
-        f"Attendance: {st_rec['attendance_pct']}% | {st_rec['attendance_status']} | {short_note}\n"
-        + "\n".join(subj_lines)
+        f"Attendance: {st_rec['attendance_pct']}% | {st_rec['attendance_status']} | {short_note}"
     )
+    return summary + "\n\n" + "\n".join(rows)
 
 
 if "fee_ledger" not in st.session_state:
@@ -684,10 +737,17 @@ def route_query(query: str, db: dict):
         return "Management Agent", WELCOME_GREETING
 
     cls_label = extract_class_label(q)
+    teachers_map = db.get("class_teachers", CLASS_TEACHERS)
+
+    if any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "contact"]):
+        if cls_label or any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty"]):
+            return "Principal / Staff Agent", format_teachers_table(teachers_map, cls_label)
+        p = db["principal"]
+        return "Principal / Staff Agent", f"Principal: {p['name']} ({p['contact']}, {p['email']})"
 
     if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
         target_cls = cls_label or "Class 1"
-        ct = CLASS_TEACHERS.get(target_cls, "Class Teacher")
+        ct = teachers_map.get(target_cls, {}).get("name", "Class Teacher")
         return (
             "Principal / Staff Agent",
             f"Leave Desk ({target_cls}):\n"
@@ -735,14 +795,10 @@ def route_query(query: str, db: dict):
             matched = [b for b in matched if b.get("subject", "").lower() == subj.lower()]
         if not matched:
             return "Library Agent", f"{cls_label or 'Is class'} ke liye {subj or 'book'} stock mein nahi hai."
-        out = [
-            f"{b['title']} [{b['class']} | {b['subject']}] — {b['rack']}-{b['row']}-{b['col']} | Stock: {b['available']}/{b['total']}"
-            for b in matched[:8]
-        ]
-        return "Library Agent", "\n".join(out)
+        return "Library Agent", format_library_table(matched, cls_label, subj)
 
     fees_table = db.get("fees_table", DEFAULT_DB["fees_table"])
-    if any(k in q for k in ["fee", "fees", "due", "discount"]):
+    if any(k in q for k in ["fee", "fees", "due", "discount", "yearly", "monthly"]):
         c = cls_label or "Class 10"
         info = fees_table[c]
         table_md = (
@@ -756,7 +812,15 @@ def route_query(query: str, db: dict):
         p = db["principal"]
         return "Principal / Staff Agent", f"Name: {p['name']}\nQualification: {p['qualification']}\nEmail: {p['email']}\nContact: {p['contact']}"
 
-    return "Management Agent", WELCOME_GREETING
+    return (
+        "Management Agent",
+        "Is sawal ka exact match nahi mila. Aap yeh pooch sakte hain:\n"
+        "• Class-wise teachers / Class 1 teacher contact\n"
+        "• Class 10 fee / Yearly fee\n"
+        "• Class 6 English reader (Library)\n"
+        "• Class 10 report card / Sameer Ahmed marks\n"
+        "• Bus 1 / Bus 2 pick-up & drop-off route",
+    )
 
 
 db = load_knowledge()
@@ -820,7 +884,7 @@ with left_col:
         ("Library", "Library Agent", "Class 6 english reader"),
         ("Academic", "Academic Agent", "Class 10 report card"),
         ("Transport", "Transport Agent", "Bus 1 route"),
-        ("Principal", "Principal / Staff Agent", "Principal"),
+        ("Principal", "Principal / Staff Agent", "Class wise teachers"),
     ]
     scols = st.columns(len(sub_agents), gap="small")
     for scol, (short_label, agent_key, q_text) in zip(scols, sub_agents):
@@ -842,11 +906,20 @@ with left_col:
                 st.markdown(f'<div class="msg-row user"><div class="user-msg">{html.escape(msg["text"])}</div></div>', unsafe_allow_html=True)
             else:
                 uri = img_to_uri(AGENT_ASSETS.get(agent, ["management_agent.png.png"])) or fallback_logo_uri()
-                if "| Class |" in msg["text"]:
-                    st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div></div></div>', unsafe_allow_html=True)
-                    st.markdown(msg["text"])
+                txt = msg["text"]
+                if "\n\n|" in txt:
+                    head_part, table_part = txt.split("\n\n|", 1)
+                    table_md = "|" + table_part
+                    st.markdown(
+                        f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(head_part)}</div></div></div>',
+                        unsafe_allow_html=True,
+                    )
+                    st.markdown(table_md)
                 else:
-                    st.markdown(f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(msg["text"])}</div></div></div>', unsafe_allow_html=True)
+                    st.markdown(
+                        f'<div class="msg-row"><div class="avatar-ring"><img src="{uri}" /></div><div class="cloud-msg"><div class="cloud-agent">{html.escape(agent)}</div><div class="cloud-body">{html.escape(txt)}</div></div></div>',
+                        unsafe_allow_html=True,
+                    )
         st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
 
     with st.form("chat_form", clear_on_submit=True):
