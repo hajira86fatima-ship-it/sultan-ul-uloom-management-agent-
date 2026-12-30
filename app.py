@@ -42,11 +42,16 @@ CLASS_TEACHERS = {
     "Class 10": {"name": "Mrs. Humera Fatima", "qualification": "M.Sc., M.Ed.", "phone": "+91 98480 11020", "email": "c10.ct@sultanululoom.edu.in"},
 }
 
+DRIVER_AVAILABILITY = {
+    "Bus 1": "7:00 AM – 8:30 AM & 3:00 PM – 4:30 PM",
+    "Bus 2": "7:05 AM – 8:25 AM & 3:00 PM – 4:20 PM",
+}
+
 st.markdown(
     """
 <style>
 html, body, .stApp, [data-testid="stAppViewContainer"] {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100vw !important;
 }
 .stApp, [data-testid="stAppViewContainer"] {
@@ -61,7 +66,7 @@ footer { visibility: hidden !important; }
 .block-container {
   max-width: 1320px !important;
   width: 100% !important;
-  padding: 8.6rem 1rem 2.2rem 1rem !important;
+  padding: 8.8rem 1rem 2.2rem 1rem !important;
 }
 .top-header-card {
   position: fixed;
@@ -81,7 +86,7 @@ footer { visibility: hidden !important; }
   border-left: 7px solid #0d9488;
   border-radius: 16px;
   padding: 12px 18px;
-  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.10);
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.12);
 }
 .school-side {
   display: flex;
@@ -191,7 +196,7 @@ footer { visibility: hidden !important; }
 }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .cloud-msg {
-  max-width: 90%; background: #ffffff; color: #0f172a;
+  max-width: 92%; background: #ffffff; color: #0f172a;
   border: 1.5px solid #99f6e4; border-radius: 18px 18px 18px 4px;
   padding: 10px 14px; box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
   white-space: pre-wrap; word-break: break-word;
@@ -209,6 +214,7 @@ footer { visibility: hidden !important; }
   border: 1.5px solid #5eead4;
   border-radius: 14px;
   padding: 12px 14px;
+  overflow-x: auto;
 }
 .report-meta {
   display: flex;
@@ -292,6 +298,11 @@ footer { visibility: hidden !important; }
   overflow: hidden; margin: 2px auto 0 auto;
 }
 .input-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+@media (max-width: 768px) {
+  .block-container { padding: 12.5rem 0.6rem 2rem 0.6rem !important; }
+  .top-header-card { width: calc(100% - 1.2rem); padding: 10px 12px; gap: 8px; }
+  .school-name { font-size: 17px; }
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -511,7 +522,7 @@ def format_bus_details(bus_name: str, bus_info: dict) -> str:
     lines = [
         f"{bus_name} Details (Pick-up & Drop-off):",
         f"• Route: {bus_info['route']}",
-        f"• Driver: {bus_info['driver_name']} ({bus_info['driver_phone']})",
+        f"• Driver: {bus_info['driver_name']} ({bus_info['driver_phone']}) | Timing: {DRIVER_AVAILABILITY.get(bus_name, '7:00 AM – 4:30 PM')}",
         f"• Incharge Teacher: {bus_info['incharge_name']} ({bus_info['incharge_phone']})",
         "• Stops, Pick-up & Drop-off Details:",
     ]
@@ -526,6 +537,20 @@ def format_bus_details(bus_name: str, bus_info: dict) -> str:
             f"    • Drop-off ({d_time}): {dropped}"
         )
     lines.append(f"• Google Maps Route: {build_gmaps_url(bus_info)}")
+    return "\n".join(lines)
+
+
+def format_person_profile(designation: str, name: str, phone: str, email: str = "", qualification: str = "", scope: str = "", timing: str = "") -> str:
+    lines = [f"Designation: {designation}", f"Name: {name}"]
+    if qualification:
+        lines.append(f"Qualification: {qualification}")
+    if scope:
+        lines.append(f"Class / Bus: {scope}")
+    lines.append(f"Contact No: {phone}")
+    if email:
+        lines.append(f"Email: {email}")
+    if timing:
+        lines.append(f"Available Timing: {timing}")
     return "\n".join(lines)
 
 
@@ -630,20 +655,25 @@ def extract_subject_label(q: str):
     return None
 
 
-def format_teachers_table(teachers_map: dict, target_cls: str = None, wants_contact: bool = False) -> str:
+def format_teachers_table(teachers_map: dict, target_cls: str = None) -> str:
     if target_cls and target_cls in teachers_map:
         info = teachers_map[target_cls]
-        qual = info.get("qualification", "B.Ed.")
-        if wants_contact:
-            return f"{info['name']} ({qual}) — {info['phone']}, {info['email']}"
-        return f"{info['name']} ({qual})"
+        return format_person_profile(
+            designation="Class Teacher",
+            name=info["name"],
+            qualification=info.get("qualification", "B.Ed."),
+            scope=target_cls,
+            phone=info["phone"],
+            email=info["email"],
+            timing="8:15 AM – 3:30 PM",
+        )
     rows = [
-        "| Class | Class Teacher | Qualification | Phone | Email |",
-        "| :--- | :--- | :--- | :--- | :--- |",
+        "| Class | Class Teacher | Qualification | Phone | Email | Timing |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for cls_name, info in teachers_map.items():
         qual = info.get("qualification", "B.Ed.")
-        rows.append(f"| {cls_name} | {info['name']} | {qual} | {info['phone']} | {info['email']} |")
+        rows.append(f"| {cls_name} | {info['name']} | {qual} | {info['phone']} | {info['email']} | 8:15 AM – 3:30 PM |")
     return "Class-Wise Teachers Directory:\n\n" + "\n".join(rows)
 
 
@@ -773,22 +803,64 @@ def route_query(query: str, db: dict):
 
     cls_label = extract_class_label(q)
     teachers_map = db.get("class_teachers", CLASS_TEACHERS)
-    wants_contact = any(w in q for w in ["contact", "phone", "number", "email", "mail"])
-
     transport_map = db.get("transport", DEFAULT_DB["transport"])
     bus_key = "Bus 2" if ("bus 2" in q or "bus2" in q) else "Bus 1"
-    if "driver" in q and ("name" in q or "kaun" in q or "who" in q):
+
+    if "driver" in q:
         b = transport_map[bus_key]
-        return "Transport Agent", {"type": "text", "text": f"{b['driver_name']} ({b['driver_phone']})" if wants_contact else b["driver_name"]}
-    if "incharge" in q and ("name" in q or "kaun" in q or "who" in q):
+        return "Transport Agent", {
+            "type": "text",
+            "text": format_person_profile(
+                designation="Bus Driver",
+                name=b["driver_name"],
+                phone=b["driver_phone"],
+                scope=bus_key,
+                timing=DRIVER_AVAILABILITY.get(bus_key, "7:00 AM – 4:30 PM"),
+            ),
+        }
+
+    if "incharge" in q:
         b = transport_map[bus_key]
-        return "Transport Agent", {"type": "text", "text": f"{b['incharge_name']} ({b['incharge_phone']})" if wants_contact else b["incharge_name"]}
+        return "Transport Agent", {
+            "type": "text",
+            "text": format_person_profile(
+                designation="Bus Incharge Teacher",
+                name=b["incharge_name"],
+                phone=b["incharge_phone"],
+                scope=bus_key,
+                timing=DRIVER_AVAILABILITY.get(bus_key, "7:15 AM – 4:15 PM"),
+            ),
+        }
+
+    if "principal" in q:
+        p = db["principal"]
+        return "Principal / Staff Agent", {
+            "type": "text",
+            "text": format_person_profile(
+                designation="Principal",
+                name=p["name"],
+                qualification=p["qualification"],
+                phone=p["contact"],
+                email=p["email"],
+                timing="8:30 AM – 3:30 PM",
+            ),
+        }
 
     if any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "contact", "qualification"]):
         if cls_label or any(k in q for k in ["teacher", "teachers", "staff", "class teacher", "faculty", "qualification"]):
-            return "Principal / Staff Agent", {"type": "text", "text": format_teachers_table(teachers_map, cls_label, wants_contact=wants_contact)}
+            return "Principal / Staff Agent", {"type": "text", "text": format_teachers_table(teachers_map, cls_label)}
         p = db["principal"]
-        return "Principal / Staff Agent", {"type": "text", "text": f"{p['name']} ({p['qualification']}) — {p['contact']}, {p['email']}"}
+        return "Principal / Staff Agent", {
+            "type": "text",
+            "text": format_person_profile(
+                designation="Principal",
+                name=p["name"],
+                qualification=p["qualification"],
+                phone=p["contact"],
+                email=p["email"],
+                timing="8:30 AM – 3:30 PM",
+            ),
+        }
 
     if any(k in q for k in ["leave", "chutti", "absent", "half-day", "half day"]):
         target_cls = cls_label or "Class 1"
@@ -809,7 +881,7 @@ def route_query(query: str, db: dict):
         target_cls = cls_label or "Class 1"
         return "Admission Agent", {"type": "text", "text": format_uniform_details(target_cls)}
 
-    if any(k in q for k in ["transport", "bus", "route", "drop", "driver", "incharge", "map", "stop", "pickup", "pick up"]):
+    if any(k in q for k in ["transport", "bus", "route", "drop", "map", "stop", "pickup", "pick up"]):
         if "bus 2" in q or "bus2" in q:
             return "Transport Agent", {"type": "text", "text": format_bus_details("Bus 2", transport_map["Bus 2"])}
         if "bus 1" in q or "bus1" in q:
@@ -822,12 +894,20 @@ def route_query(query: str, db: dict):
         for st_rec in students:
             base_n = st_rec["name"].split(" (")[0].lower()
             if base_n in q and any(w in q for w in ["report", "card", "result", "marks", "fa1", "fa2", "fa3", "sa1", "attendance", "exam"]):
-                return "Academic Agent", {"type": "html", "html": format_student_report_html(st_rec), "plain": f"{st_rec['name']} {st_rec['total_obtained']}/{st_rec['total_max']} ({st_rec['percentage']}%)"}
+                return "Academic Agent", {
+                    "type": "html",
+                    "html": format_student_report_html(st_rec),
+                    "plain": f"{st_rec['name']} {st_rec['total_obtained']}/{st_rec['total_max']} ({st_rec['percentage']}%)",
+                }
 
     if any(w in q for w in ["report card", "report", "result", "fa1", "fa2", "fa3", "sa1", "attendance", "final exam", "marks"]):
         target_cls = cls_label or "Class 10"
         students = rc_map.get(target_cls, [])
-        return "Academic Agent", {"type": "html", "html": format_class_report_html(target_cls, students), "plain": f"{target_cls} report card table"}
+        return "Academic Agent", {
+            "type": "html",
+            "html": format_class_report_html(target_cls, students),
+            "plain": f"{target_cls} report card table",
+        }
 
     library_items = db.get("library", DEFAULT_DB["library"])
     if any(k in q for k in ["library", "book", "books", "reader", "rack", "row", "col", "issue"]):
@@ -856,18 +936,13 @@ def route_query(query: str, db: dict):
         )
         return "Admission Agent", {"type": "text", "text": f"Due Date: Har mahine ki 10th tarikh\n\n{table_md}"}
 
-    if "principal" in q:
-        p = db["principal"]
-        msg = f"{p['name']} ({p['qualification']})" if not wants_contact else f"{p['name']} ({p['qualification']}) — {p['contact']}, {p['email']}"
-        return "Principal / Staff Agent", {"type": "text", "text": msg}
-
     return (
         "Management Agent",
         {
             "type": "text",
             "text": (
                 "Is sawal ka exact match nahi mila. Aap yeh pooch sakte hain:\n"
-                "• Driver ka naam / Bus 1 route\n"
+                "• Driver contact no / Bus 1 route\n"
                 "• Class 5 teacher / Class-wise teachers\n"
                 "• Sameer Ahmed report card / Class 10 result\n"
                 "• Class 10 fee / Yearly fee\n"
@@ -985,7 +1060,7 @@ with left_col:
         st.markdown('<div id="chat-bottom"></div>', unsafe_allow_html=True)
 
     with st.form("chat_form", clear_on_submit=True):
-        in_col, av_col, btn_col, clr_col = st.columns([5.8, 0.8, 1.4, 1.8], gap="small")
+        in_col, av_col, btn_col, clr_col = st.columns([5.6, 0.8, 1.5, 1.9], gap="small")
         user_query = in_col.text_input("Question", value="", placeholder="Apna sawal likhein...", label_visibility="collapsed")
         av_col.markdown(f'<div class="input-avatar"><img src="{desk_uri}" /></div>', unsafe_allow_html=True)
         submitted = btn_col.form_submit_button("Send", use_container_width=True)
